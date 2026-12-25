@@ -24,16 +24,13 @@ try{if(/[?#&;\/]d=/.test(location.search+location.hash))document.documentElement
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<!-- billiyon ki photo HTML parse hote hi download shuru: loading screen
-     par hi taiyaar, andar scene me der/lag nahi (phone + laptop) -->
-<link rel="preload" as="image" href="__MUSE_ASSET_0__" fetchpriority="high">
-<!-- SAB KUCH pehle load hota hai: saare fonts, gaana, billiyon ki photo
-     aur Three.js (3D) — cute interactive loading page tab tak rehta hai
-     jab tak sab ready na ho jaye, phir card khulta hai.
-     Gaana/photo ka naam sirf EK baar likha hai (audio/img tag me) taaki
-     file me duplicate copy na bane; loading gate wahi tags ko pura
-     load hone tak rokta hai, isliye loading bilkul waisa hi rehta hai. -->
-<link rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Jost:wght@400;500;600&family=Caveat:wght@500;700&family=Patrick+Hand&family=Gaegu:wght@400;700&family=Kalam:wght@400;700&family=Shadows+Into+Light&family=Architects+Daughter&family=Indie+Flower&display=swap">
+<!-- PEHLI BAAR JALDI KHULE (badi website wala tareeka): pehle sirf
+     zaroori cheez — page + pehli screen ke fonts. Gaana (2.5MB), 3D,
+     Author photos (~7MB) aur awaaz ki lines loading par NAHI rukti;
+     page khulte hi peeche background me taiyaar hoti hain, wahi asli
+     quality me, bina compress kiye. Isliye pehli baar bhi turant
+     khulta hai aur andar lag nahi aata. -->
+<link rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Jost:wght@400;500;600&family=Caveat:wght@500;700&family=Patrick+Hand&display=swap">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Jost:wght@400;500;600&family=Caveat:wght@500;700&family=Patrick+Hand&family=Gaegu:wght@400;700&family=Kalam:wght@400;700&family=Shadows+Into+Light&family=Architects+Daughter&family=Indie+Flower&display=swap" rel="stylesheet"><style>#boot{display:none}
 
 
@@ -58,17 +55,18 @@ body{margin:0;font-family:var(--sans);color:var(--plum);overflow:hidden;
     radial-gradient(520px 420px at -10% 105%,#f7c8c8 0%,transparent 60%),var(--cream)}
 html.has-card body{background:radial-gradient(700px 520px at 50% 38%,#33203f 0%,var(--dark) 70%)}
 /* cute INTERACTIVE loading page: paints instantly (pure CSS), cake dabao /
-   gubbare phodo jab tak SAB KUCH (gaana, 3D, photo, fonts) load ho raha
-   hai; preload pura hote hi finishBoot() use fade karke card kholta hai */
+   gubbare phodo; sirf pehli screen ke fonts ka chhota intezaar, phir
+   finishBoot() kholta hai aur bhaari cheezein peeche taiyaar hoti hain */
 #boot{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;
   text-align:center;padding:24px;opacity:1;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;
   background:radial-gradient(560px 380px at 85% -5%,#fbd9b8 0%,transparent 62%),
     radial-gradient(520px 420px at -10% 105%,#f7c8c8 0%,transparent 60%),var(--cream);
-  animation:bootFailsafe .4s ease 19s forwards;transition:opacity .45s ease,transform .45s ease}
+  animation:bootFailsafe .4s ease 7s forwards;transition:opacity .45s ease,transform .45s ease}
 /* loading screen par hi har scene/step/Author page ek baar chhupkar
    paint (render) ho jata hai — andar khulte hi koi pehli-baar wala
    lag/jhatka nahi, phone par bhi laptop par bhi */
 .boot-warm{opacity:0!important;pointer-events:none!important}
+.boot-warm,.boot-warm *{animation-play-state:paused!important;transition:none!important}
 section.scene.boot-warm{display:flex!important}
 .bstep.boot-warm{display:block!important}
 #authorPage.boot-warm{display:block!important}
@@ -2680,10 +2678,10 @@ html[lang="en"] .cake-opt.on::after{content:"✓ chosen!"}
    anime phir real. Sab dabte hain, badi photo khulti hai. */
 #authorPage{background:
   linear-gradient(180deg,rgba(36,22,49,.88),rgba(27,16,38,.94)),
-  url(__MUSE_ASSET_1__) left top/52% auto no-repeat,
-  url(__MUSE_ASSET_2__) right top/52% auto no-repeat,
-  url(__MUSE_ASSET_3__) left bottom/52% auto no-repeat,
-  url(__MUSE_ASSET_4__) right bottom/52% auto no-repeat,
+  url(__MUSE_ASSET_0__) left top/52% auto no-repeat,
+  url(__MUSE_ASSET_1__) right top/52% auto no-repeat,
+  url(__MUSE_ASSET_2__) left bottom/52% auto no-repeat,
+  url(__MUSE_ASSET_3__) right bottom/52% auto no-repeat,
   linear-gradient(180deg,#33203f,#1b1026);
   background-attachment:fixed}
 .author-inner{position:relative;z-index:2}
@@ -2800,10 +2798,10 @@ html.has-card #boot p{text-shadow:0 1px 0 rgba(26,15,34,.9),0 0 14px rgba(26,15,
    inspired original heroes. */
 #authorPage{background:
   linear-gradient(180deg,rgba(10,10,24,.86),rgba(10,8,20,.94)),
-  url(__MUSE_ASSET_5__) left top/52% auto no-repeat,
-  url(__MUSE_ASSET_6__) right top/52% auto no-repeat,
-  url(__MUSE_ASSET_7__) left bottom/52% auto no-repeat,
-  url(__MUSE_ASSET_1__) right bottom/52% auto no-repeat,
+  url(__MUSE_ASSET_4__) left top/52% auto no-repeat,
+  url(__MUSE_ASSET_5__) right top/52% auto no-repeat,
+  url(__MUSE_ASSET_6__) left bottom/52% auto no-repeat,
+  url(__MUSE_ASSET_0__) right bottom/52% auto no-repeat,
   linear-gradient(180deg,#14102e,#0a0a14);background-attachment:fixed}
 .hero-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 8px}
 .hero-style{position:relative;padding:0;cursor:pointer;border:4px solid #fff;border-radius:14px;overflow:visible;
@@ -3214,8 +3212,8 @@ body{overscroll-behavior:none}
   <button type="button" data-lang="hinglish" class="on" aria-pressed="true"><span class="lb-name">Hindi-English</span><span class="lb-sample">Namaste dost ❤️</span></button>
 </div>
 <div id="madeByBar" aria-label="Website made by KRRISH MAKWANA"><span class="mb-star" aria-hidden="true">✦</span><span>Website made by</span><strong>KRRISH MAKWANA</strong><span class="mb-star" aria-hidden="true">✦</span></div>
-<!-- gaana loading page par hi pura load ho jata hai (preload gate) -->
-<audio id="bgSong" src="__MUSE_ASSET_8__" preload="auto" loop></audio>
+<!-- gaana page khulte hi peeche buffer hota hai; pehli baar khulne me rukawat nahi -->
+<audio id="bgSong" data-src="__MUSE_ASSET_7__" preload="none" loop></audio>
 <!-- pehli chuni awaaz me record ki gayi narration lines -->
 <audio id="voiceLine" preload="none"></audio>
 <canvas id="sparkles" aria-hidden="true"></canvas>
@@ -3335,7 +3333,7 @@ body{overscroll-behavior:none}
         <p class="bnote" id="photoCount" role="status" aria-live="polite">Abhi koi photo nahi hai — ye step optional hai.</p>
         <div class="memory-strip" aria-label="Memory lane ki jhalak, dabao dil udenge">
           <button type="button" class="memory-card" aria-label="Memory sticker, dabao dil udenge"><span class="mc-art">🎂</span><span>cake wala din</span></button>
-          <button type="button" class="memory-card" aria-label="Memory sticker, dabao dil udenge"><span class="mc-art"><img src="__MUSE_ASSET_0__" alt=""></span><span>party dost</span></button>
+          <button type="button" class="memory-card" aria-label="Memory sticker, dabao dil udenge"><span class="mc-art"><img src="__MUSE_ASSET_8__" alt=""></span><span>party dost</span></button>
           <button type="button" class="memory-card" aria-label="Memory sticker, dabao dil udenge"><span class="mc-art">💗</span><span>pyaari yaadein</span></button>
         </div>
       </div>
@@ -3613,7 +3611,7 @@ body{overscroll-behavior:none}
   <p class="eyebrow reveal" style="color:#f2b8a0">Memory lane</p>
   <h2 class="reveal" style="--d:.1s">Our favourite <em>moments</em></h2>
   <figure class="polaroid reveal" style="--d:.25s" id="polaroid" tabindex="0" role="button" aria-label="Agli photo dekho">
-    <img id="photoImg" src="__MUSE_ASSET_0__" alt="A favourite memory photo">
+    <img id="photoImg" src="__MUSE_ASSET_8__" alt="A favourite memory photo">
     <figcaption id="photoCap">Memory 1</figcaption>
   </figure>
   <div class="photo-dots" id="photoDots"></div>
@@ -4004,7 +4002,7 @@ body{overscroll-behavior:none}
   <h2 class="reveal" style="--d:.1s">The cats came to say<br><em>Happy Birthday!</em> 🐱</h2>
   <div class="cats-stage" id="catsStage">
     <figure class="cats-anchor" aria-hidden="true">
-      <span class="anchor-frame"><img id="catsImg" src="__MUSE_ASSET_0__" alt="" width="900" height="1600" decoding="async" fetchpriority="high"></span>
+      <span class="anchor-frame"><img id="catsImg" src="__MUSE_ASSET_8__" alt="" width="900" height="1600" decoding="async" fetchpriority="low"></span>
       <span class="anchor-speech">Happy Birthday! 🎂</span>
       <span class="anchor-note" style="--nd:.2s;left:6%;top:34%">♪</span>
       <span class="anchor-note" style="--nd:1.3s;right:6%;top:28%">♫</span>
@@ -4152,10 +4150,10 @@ body{overscroll-behavior:none}
 <!-- ===== Author page (sabse aakhri page) ===== -->
 <div id="authorPage" role="dialog" aria-modal="true" aria-labelledby="authorTitle" aria-hidden="true">
   <div class="anime-bg" aria-hidden="false">
-    <button type="button" class="anime-char c1" data-lb="20" aria-label="Anime hero pirate style — dabao, badi khulegi"><img src="__MUSE_ASSET_5__" alt="" decoding="async" fetchpriority="low"></button>
-    <button type="button" class="anime-char c2" data-lb="21" aria-label="Anime hero JoJo style pose — dabao, badi khulegi"><img src="__MUSE_ASSET_6__" alt="" decoding="async" fetchpriority="low"></button>
-    <button type="button" class="anime-char c3" data-lb="22" aria-label="Anime hero JJK style sorcerer — dabao, badi khulegi"><img src="__MUSE_ASSET_7__" alt="" decoding="async" fetchpriority="low"></button>
-    <button type="button" class="anime-char c4" data-lb="15" aria-label="Anime Author royal prince — dabao, badi khulegi"><img src="__MUSE_ASSET_4__" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" class="anime-char c1" data-lb="20" aria-label="Anime hero pirate style — dabao, badi khulegi"><img data-src="__MUSE_ASSET_4__" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>
+    <button type="button" class="anime-char c2" data-lb="21" aria-label="Anime hero JoJo style pose — dabao, badi khulegi"><img data-src="__MUSE_ASSET_5__" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>
+    <button type="button" class="anime-char c3" data-lb="22" aria-label="Anime hero JJK style sorcerer — dabao, badi khulegi"><img data-src="__MUSE_ASSET_6__" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>
+    <button type="button" class="anime-char c4" data-lb="15" aria-label="Anime Author royal prince — dabao, badi khulegi"><img data-src="__MUSE_ASSET_3__" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>
     <span class="anime-spark" style="left:6%;top:6%" aria-hidden="true">🎂</span>
     <span class="anime-spark" style="right:7%;top:8%;animation-delay:.8s" aria-hidden="true">🎈</span>
     <span class="anime-spark" style="left:8%;top:48%;animation-delay:1.6s" aria-hidden="true">⭐</span>
@@ -4167,7 +4165,7 @@ body{overscroll-behavior:none}
     <div class="author-bunting" aria-hidden="true">🎂🎈⭐💗🎉🎂🎈⭐💗🎉🎂🎈</div>
     <!-- Author ki asli main photo (close-up) — dabao, badi khulegi -->
     <button type="button" class="author-photo" id="authorPhotoBtn" aria-label="Author KRRISH MAKWANA ki photo — dabao, badi khulegi">
-      <img class="ap-img" src="__MUSE_ASSET_9__" alt="KRRISH MAKWANA — Author" width="900" height="1600" decoding="async" fetchpriority="low">
+      <img class="ap-img" data-src="__MUSE_ASSET_9__" alt="KRRISH MAKWANA — Author" width="900" height="1600" loading="lazy" decoding="async" fetchpriority="low">
       <span class="ap-cam" aria-hidden="true">👑</span>
     </button>
     <p class="author-photo-note">👑 Ye hain Author — photo dabao, badi khulegi 💗</p>
@@ -4175,9 +4173,9 @@ body{overscroll-behavior:none}
     <p class="author-role">👑 KRRISH MAKWANA 👑</p>
     <!-- Round 38: AI se bani badi poster photo hata di (user bola) — anime hero/gallery wali rakhi -->
     <div class="hero-trio" aria-label="Teen anime hero style — dabao, badi photo khulegi">
-      <button type="button" class="hero-style" data-lb="20" aria-label="One Piece inspired pirate hero style — dabao, badi khulegi"><img src="__MUSE_ASSET_5__" alt="KRRISH MAKWANA — pirate adventure anime hero style" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="hs-tag">🏴‍☠️ ONE PIECE style</span></button>
-      <button type="button" class="hero-style" data-lb="21" aria-label="JoJo inspired hero pose style — dabao, badi khulegi"><img src="__MUSE_ASSET_6__" alt="KRRISH MAKWANA — flamboyant pose anime hero style" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="hs-tag">⭐ JOJO style</span></button>
-      <button type="button" class="hero-style" data-lb="22" aria-label="JJK inspired sorcerer hero style — dabao, badi khulegi"><img src="__MUSE_ASSET_7__" alt="KRRISH MAKWANA — dark sorcerer anime hero style" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="hs-tag">🔥 JJK style</span></button>
+      <button type="button" class="hero-style" data-lb="20" aria-label="One Piece inspired pirate hero style — dabao, badi khulegi"><img data-src="__MUSE_ASSET_4__" alt="KRRISH MAKWANA — pirate adventure anime hero style" width="1120" height="2000" loading="lazy" decoding="async" fetchpriority="low"><span class="hs-tag">🏴‍☠️ ONE PIECE style</span></button>
+      <button type="button" class="hero-style" data-lb="21" aria-label="JoJo inspired hero pose style — dabao, badi khulegi"><img data-src="__MUSE_ASSET_5__" alt="KRRISH MAKWANA — flamboyant pose anime hero style" width="1120" height="2000" loading="lazy" decoding="async" fetchpriority="low"><span class="hs-tag">⭐ JOJO style</span></button>
+      <button type="button" class="hero-style" data-lb="22" aria-label="JJK inspired sorcerer hero style — dabao, badi khulegi"><img data-src="__MUSE_ASSET_6__" alt="KRRISH MAKWANA — dark sorcerer anime hero style" width="1120" height="2000" loading="lazy" decoding="async" fetchpriority="low"><span class="hs-tag">🔥 JJK style</span></button>
     </div>
     <div class="author-stickers" aria-label="Author ke sticker — dabao, dil udenge">
       <button type="button" class="author-sticker" aria-label="Cake sticker dabao">🎂</button>
@@ -4198,7 +4196,7 @@ body{overscroll-behavior:none}
       <div class="author-stat"><b>25 Dec</b><span>2026 · ek hi din, lagatar loop ⏰</span></div>
     </div>
     
-    <div class="anime-strip"><button type="button" data-lb="5" aria-label="Anime bike party — dabao, badi khulegi"><img src="__MUSE_ASSET_2__" alt="KRRISH MAKWANA anime style" decoding="async" fetchpriority="low"><span class="as-tag">✨ ANIME</span></button><button type="button" data-lb="1" aria-label="Real bike photo — dabao, badi khulegi"><img src="__MUSE_ASSET_10__" alt="KRRISH MAKWANA asli photo" decoding="async" fetchpriority="low"><span class="as-tag">📸 REAL</span></button></div>
+    <div class="anime-strip"><button type="button" data-lb="5" aria-label="Anime bike party — dabao, badi khulegi"><img data-src="__MUSE_ASSET_1__" alt="KRRISH MAKWANA anime style" loading="lazy" decoding="async" fetchpriority="low"><span class="as-tag">✨ ANIME</span></button><button type="button" data-lb="1" aria-label="Real bike photo — dabao, badi khulegi"><img data-src="__MUSE_ASSET_10__" alt="KRRISH MAKWANA asli photo" loading="lazy" decoding="async" fetchpriority="low"><span class="as-tag">📸 REAL</span></button></div>
     <div class="author-filters" role="group" aria-label="Report chhano">
       <button type="button" data-afilter="all" class="on" aria-pressed="true">📋 Poori report</button>
       <button type="button" data-afilter="trials" aria-pressed="false">🧪 Trials</button>
@@ -4263,7 +4261,7 @@ body{overscroll-behavior:none}
     </div>
 
     
-    <div class="anime-strip"><button type="button" data-lb="19" aria-label="Real mirror selfie — dabao, badi khulegi"><img src="__MUSE_ASSET_11__" alt="KRRISH MAKWANA asli photo" decoding="async" fetchpriority="low"><span class="as-tag">📸 REAL</span></button><button type="button" data-lb="10" aria-label="Anime paramparik look — dabao, badi khulegi"><img src="__MUSE_ASSET_3__" alt="KRRISH MAKWANA anime style" decoding="async" fetchpriority="low"><span class="as-tag">✨ ANIME</span></button></div>
+    <div class="anime-strip"><button type="button" data-lb="19" aria-label="Real mirror selfie — dabao, badi khulegi"><img data-src="__MUSE_ASSET_11__" alt="KRRISH MAKWANA asli photo" loading="lazy" decoding="async" fetchpriority="low"><span class="as-tag">📸 REAL</span></button><button type="button" data-lb="10" aria-label="Anime paramparik look — dabao, badi khulegi"><img data-src="__MUSE_ASSET_2__" alt="KRRISH MAKWANA anime style" loading="lazy" decoding="async" fetchpriority="low"><span class="as-tag">✨ ANIME</span></button></div>
     <div class="author-vs">
       <div class="author-card">
         <h3>🌱 Starting model</h3>
@@ -4397,34 +4395,34 @@ body{overscroll-behavior:none}
       <h3>✨ Anime + 📸 Real photos</h3>
       <p style="margin:0 0 6px;line-height:1.5">Anime photo, phir real photo — 4 anime + 16 asli photos, kisi par bhi dabao, badi khulegi 💗✨</p>
       
-    <div class="anime-strip"><button type="button" data-lb="15" aria-label="Anime royal prince — dabao, badi khulegi"><img src="__MUSE_ASSET_4__" alt="KRRISH MAKWANA anime style" decoding="async" fetchpriority="low"><span class="as-tag">✨ ANIME</span></button><button type="button" data-lb="14" aria-label="Real blazer royal look — dabao, badi khulegi"><img src="__MUSE_ASSET_12__" alt="KRRISH MAKWANA asli photo" decoding="async" fetchpriority="low"><span class="as-tag">📸 REAL</span></button></div>
+    <div class="anime-strip"><button type="button" data-lb="15" aria-label="Anime royal prince — dabao, badi khulegi"><img data-src="__MUSE_ASSET_3__" alt="KRRISH MAKWANA anime style" loading="lazy" decoding="async" fetchpriority="low"><span class="as-tag">✨ ANIME</span></button><button type="button" data-lb="14" aria-label="Real blazer royal look — dabao, badi khulegi"><img data-src="__MUSE_ASSET_12__" alt="KRRISH MAKWANA asli photo" loading="lazy" decoding="async" fetchpriority="low"><span class="as-tag">📸 REAL</span></button></div>
       <div class="author-gallery">
-        <button type="button" class="gallery-hero gh1" data-lb="20" aria-label="Pirate hero photo pakde hue — dabao, badi khulegi"><img src="__MUSE_ASSET_5__" alt="" decoding="async" fetchpriority="low"></button>
-        <button type="button" class="gallery-hero gh2" data-lb="21" aria-label="JoJo hero photo ke paas — dabao, badi khulegi"><img src="__MUSE_ASSET_6__" alt="" decoding="async" fetchpriority="low"></button>
-        <button type="button" class="gallery-hero gh3" data-lb="22" aria-label="JJK hero photo uthaye hue — dabao, badi khulegi"><img src="__MUSE_ASSET_7__" alt="" decoding="async" fetchpriority="low"></button>
-        <button type="button" class="author-tile anime-tile" data-lb="0" aria-label="Anime taaj cake — dabao, badi khulegi"><img src="__MUSE_ASSET_1__" alt="KRRISH MAKWANA — Anime taaj cake" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
-        <button type="button" class="author-tile" data-lb="1" aria-label="Author photo 1 — dabao, badi khulegi"><img src="__MUSE_ASSET_10__" alt="KRRISH MAKWANA — Bike ke saath, raat wala style" width="720" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">1</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="2" aria-label="Author photo 2 — dabao, badi khulegi"><img src="__MUSE_ASSET_13__" alt="KRRISH MAKWANA — Sunglasses aur bike, full swag" width="720" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">2</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="3" aria-label="Author photo 3 — dabao, badi khulegi"><img src="__MUSE_ASSET_9__" alt="KRRISH MAKWANA — Author ka close-up" width="900" height="1600" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">3</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="4" aria-label="Author photo 4 — dabao, badi khulegi"><img src="__MUSE_ASSET_14__" alt="KRRISH MAKWANA — Hariyali ke saath" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">4</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile anime-tile" data-lb="5" aria-label="Anime bike party — dabao, badi khulegi"><img src="__MUSE_ASSET_2__" alt="KRRISH MAKWANA — Anime bike party" width="1152" height="2048" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
-        <button type="button" class="author-tile" data-lb="6" aria-label="Author photo 5 — dabao, badi khulegi"><img src="__MUSE_ASSET_15__" alt="KRRISH MAKWANA — The Alley ke saamne" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">5</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="7" aria-label="Author photo 6 — dabao, badi khulegi"><img src="__MUSE_ASSET_16__" alt="KRRISH MAKWANA — Brick wall aur bench wala style" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">6</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="8" aria-label="Author photo 7 — dabao, badi khulegi"><img src="__MUSE_ASSET_17__" alt="KRRISH MAKWANA — Good Times wali deewaar" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">7</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="9" aria-label="Author photo 8 — dabao, badi khulegi"><img src="__MUSE_ASSET_18__" alt="KRRISH MAKWANA — Royal Enfield ke saath" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">8</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile anime-tile" data-lb="10" aria-label="Anime paramparik — dabao, badi khulegi"><img src="__MUSE_ASSET_3__" alt="KRRISH MAKWANA — Anime paramparik" width="1408" height="1760" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
-        <button type="button" class="author-tile" data-lb="11" aria-label="Author photo 9 — dabao, badi khulegi"><img src="__MUSE_ASSET_19__" alt="KRRISH MAKWANA — Bench par aaram wala pose" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">9</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="12" aria-label="Author photo 10 — dabao, badi khulegi"><img src="__MUSE_ASSET_20__" alt="KRRISH MAKWANA — Purani kala, naya style" width="739" height="1600" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">10</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="13" aria-label="Author photo 11 — dabao, badi khulegi"><img src="__MUSE_ASSET_21__" alt="KRRISH MAKWANA — Black and white bike wala mood" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">11</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="14" aria-label="Author photo 12 — dabao, badi khulegi"><img src="__MUSE_ASSET_12__" alt="KRRISH MAKWANA — Blazer aur bike, royal look" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">12</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile anime-tile" data-lb="15" aria-label="Anime royal prince — dabao, badi khulegi"><img src="__MUSE_ASSET_4__" alt="KRRISH MAKWANA — Anime royal prince" width="1344" height="1792" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
-        <button type="button" class="author-tile" data-lb="16" aria-label="Author photo 13 — dabao, badi khulegi"><img src="__MUSE_ASSET_22__" alt="KRRISH MAKWANA — Sunset wala look" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">13</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="17" aria-label="Author photo 14 — dabao, badi khulegi"><img src="__MUSE_ASSET_23__" alt="KRRISH MAKWANA — Rangeen paramparik look" width="1512" height="1512" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">14</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="18" aria-label="Author photo 15 — dabao, badi khulegi"><img src="__MUSE_ASSET_24__" alt="KRRISH MAKWANA — Gym wala junoon" width="1440" height="1440" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">15</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="19" aria-label="Author photo 16 — dabao, badi khulegi"><img src="__MUSE_ASSET_11__" alt="KRRISH MAKWANA — Mehnat wala mirror selfie" width="1600" height="1573" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">16</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile anime-tile" data-lb="20" aria-label="One Piece style hero — dabao, badi khulegi"><img src="__MUSE_ASSET_5__" alt="KRRISH MAKWANA — One Piece inspired pirate hero" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">🏴‍☠️</span><span class="at-kind" aria-hidden="true">ONE PIECE style</span></button>
-        <button type="button" class="author-tile anime-tile" data-lb="21" aria-label="JoJo style hero — dabao, badi khulegi"><img src="__MUSE_ASSET_6__" alt="KRRISH MAKWANA — JoJo inspired hero pose" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">⭐</span><span class="at-kind" aria-hidden="true">JOJO style</span></button>
-        <button type="button" class="author-tile anime-tile" data-lb="22" aria-label="JJK style hero — dabao, badi khulegi"><img src="__MUSE_ASSET_7__" alt="KRRISH MAKWANA — JJK inspired sorcerer hero" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">🔥</span><span class="at-kind" aria-hidden="true">JJK style</span></button>
+        <button type="button" class="gallery-hero gh1" data-lb="20" aria-label="Pirate hero photo pakde hue — dabao, badi khulegi"><img data-src="__MUSE_ASSET_4__" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>
+        <button type="button" class="gallery-hero gh2" data-lb="21" aria-label="JoJo hero photo ke paas — dabao, badi khulegi"><img data-src="__MUSE_ASSET_5__" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>
+        <button type="button" class="gallery-hero gh3" data-lb="22" aria-label="JJK hero photo uthaye hue — dabao, badi khulegi"><img data-src="__MUSE_ASSET_6__" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>
+        <button type="button" class="author-tile anime-tile" data-lb="0" aria-label="Anime taaj cake — dabao, badi khulegi"><img data-src="__MUSE_ASSET_0__" alt="KRRISH MAKWANA — Anime taaj cake" width="1120" height="2000" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
+        <button type="button" class="author-tile" data-lb="1" aria-label="Author photo 1 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_10__" alt="KRRISH MAKWANA — Bike ke saath, raat wala style" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">1</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="2" aria-label="Author photo 2 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_13__" alt="KRRISH MAKWANA — Sunglasses aur bike, full swag" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">2</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="3" aria-label="Author photo 3 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_9__" alt="KRRISH MAKWANA — Author ka close-up" width="900" height="1600" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">3</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="4" aria-label="Author photo 4 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_14__" alt="KRRISH MAKWANA — Hariyali ke saath" width="960" height="1280" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">4</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile anime-tile" data-lb="5" aria-label="Anime bike party — dabao, badi khulegi"><img data-src="__MUSE_ASSET_1__" alt="KRRISH MAKWANA — Anime bike party" width="1152" height="2048" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
+        <button type="button" class="author-tile" data-lb="6" aria-label="Author photo 5 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_15__" alt="KRRISH MAKWANA — The Alley ke saamne" width="960" height="1280" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">5</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="7" aria-label="Author photo 6 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_16__" alt="KRRISH MAKWANA — Brick wall aur bench wala style" width="960" height="1280" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">6</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="8" aria-label="Author photo 7 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_17__" alt="KRRISH MAKWANA — Good Times wali deewaar" width="960" height="1280" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">7</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="9" aria-label="Author photo 8 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_18__" alt="KRRISH MAKWANA — Royal Enfield ke saath" width="960" height="1280" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">8</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile anime-tile" data-lb="10" aria-label="Anime paramparik — dabao, badi khulegi"><img data-src="__MUSE_ASSET_2__" alt="KRRISH MAKWANA — Anime paramparik" width="1408" height="1760" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
+        <button type="button" class="author-tile" data-lb="11" aria-label="Author photo 9 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_19__" alt="KRRISH MAKWANA — Bench par aaram wala pose" width="960" height="1280" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">9</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="12" aria-label="Author photo 10 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_20__" alt="KRRISH MAKWANA — Purani kala, naya style" width="739" height="1600" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">10</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="13" aria-label="Author photo 11 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_21__" alt="KRRISH MAKWANA — Black and white bike wala mood" width="960" height="1280" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">11</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="14" aria-label="Author photo 12 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_12__" alt="KRRISH MAKWANA — Blazer aur bike, royal look" width="960" height="1280" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">12</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile anime-tile" data-lb="15" aria-label="Anime royal prince — dabao, badi khulegi"><img data-src="__MUSE_ASSET_3__" alt="KRRISH MAKWANA — Anime royal prince" width="1344" height="1792" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
+        <button type="button" class="author-tile" data-lb="16" aria-label="Author photo 13 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_22__" alt="KRRISH MAKWANA — Sunset wala look" width="960" height="1280" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">13</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="17" aria-label="Author photo 14 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_23__" alt="KRRISH MAKWANA — Rangeen paramparik look" width="1512" height="1512" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">14</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="18" aria-label="Author photo 15 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_24__" alt="KRRISH MAKWANA — Gym wala junoon" width="1440" height="1440" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">15</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="19" aria-label="Author photo 16 — dabao, badi khulegi"><img data-src="__MUSE_ASSET_11__" alt="KRRISH MAKWANA — Mehnat wala mirror selfie" width="1600" height="1573" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">16</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile anime-tile" data-lb="20" aria-label="One Piece style hero — dabao, badi khulegi"><img data-src="__MUSE_ASSET_4__" alt="KRRISH MAKWANA — One Piece inspired pirate hero" width="1120" height="2000" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">🏴‍☠️</span><span class="at-kind" aria-hidden="true">ONE PIECE style</span></button>
+        <button type="button" class="author-tile anime-tile" data-lb="21" aria-label="JoJo style hero — dabao, badi khulegi"><img data-src="__MUSE_ASSET_5__" alt="KRRISH MAKWANA — JoJo inspired hero pose" width="1120" height="2000" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">⭐</span><span class="at-kind" aria-hidden="true">JOJO style</span></button>
+        <button type="button" class="author-tile anime-tile" data-lb="22" aria-label="JJK style hero — dabao, badi khulegi"><img data-src="__MUSE_ASSET_6__" alt="KRRISH MAKWANA — JJK inspired sorcerer hero" width="1120" height="2000" loading="lazy" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">🔥</span><span class="at-kind" aria-hidden="true">JJK style</span></button>
       </div>
     </div>
 
@@ -4436,7 +4434,7 @@ body{overscroll-behavior:none}
 <!-- Author photo badi khulegi (lightbox) -->
 <div id="authorLB" role="dialog" aria-modal="true" aria-label="Author ki badi photo" aria-hidden="true">
   <button type="button" class="lb-btn" id="lbClose" aria-label="Badi photo band karo">✕</button>
-  <img id="lbImg" src="__MUSE_ASSET_1__" alt="KRRISH MAKWANA ki badi photo" decoding="async" fetchpriority="low">
+  <img id="lbImg" data-src="__MUSE_ASSET_0__" alt="KRRISH MAKWANA ki badi photo" loading="lazy" decoding="async" fetchpriority="low">
   <p id="lbCap" role="status" aria-live="polite"></p>
   <div class="lb-row">
     <button type="button" class="lb-btn" id="lbPrev" aria-label="Pichhli photo">←</button>
@@ -4479,17 +4477,21 @@ function whenIdle(fn,timeout){
 /* extra handwriting fonts: not needed for the first screen, so they
    arrive in idle time (or the moment a scene/step actually uses one) */
 var extraFontsLoaded=false;
-function loadExtraFonts(){extraFontsLoaded=true} /* saare fonts <head> me hi load hote hain */
-/* ===== loading page: SAB KUCH pehle load, tab tak khel =====
-   Gaana (pura buffer), Three.js 3D (+ mini cake renders warm), billiyon
-   ki photo (decode) aur saare fonts — sab ready hone par hi card khulta
-   hai. Har task ka apna timeout hai aur kul cap 8s, taaki koi ek cheez
-   atke to bhi user hamesha ke liye loading par na ruke. */
+function loadExtraFonts(){
+  if(extraFontsLoaded)return;extraFontsLoaded=true;
+  /* baaki handwriting fonts (chitthi picker wale) peeche aate hain —
+     pehli screen inka intezaar nahi karti, quality wahi rehti hai */
+  var l=document.createElement("link");l.rel="stylesheet";
+  l.href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Kalam:wght@400;700&family=Shadows+Into+Light&family=Architects+Daughter&family=Indie+Flower&display=swap";
+  document.head.appendChild(l);
+}
+/* ===== loading page: pehle sirf zaroori, baaki peeche =====
+   Gate me sirf pehli screen ke fonts (cap 2.5-3.5s). Gaana, 3D,
+   photos, awaaz, Author gallery — page khulte hi background me
+   asli quality me taiyaar; pehli baar bhi turant khulta hai. */
 var bootTasks={song:0,three:0,cats:0,fonts:0,author:0,voice:0,render:0};
-/* SAB kuch loading gate ke andar: gaana, 3D, billiyan, fonts, Author
-   ki saari photos, chuni awaaz ki saari lines aur har scene ka pehla
-   render — sab taiyaar hone par hi loading khulta hai, andar lag nahi */
-var bootWeights={song:.2,three:.08,cats:.06,fonts:.12,author:.3,voice:.14,render:.1};
+/* gate ke andar sirf fonts; baaki sab preloadBackground() me */
+var bootWeights={fonts:1}; /* gate me sirf pehli screen ke fonts */
 var bootFinished=false,bootScore=0,bootSpawner=null,bootCtx=null,bootNote=0;
 function bootSetTask(name,frac){
   bootTasks[name]=Math.max(bootTasks[name]||0,Math.min(1,frac));
@@ -4503,6 +4505,9 @@ function bootSetTask(name,frac){
   if(li&&bootTasks[name]>=1)li.classList.add("done");
 }
 function bootTimeout(ms){return new Promise(function(res){setTimeout(res,ms)})}
+/* ek frame saans lo: bhaari kaam hisso me, loading khel hamesha smooth */
+function bootYield(){return new Promise(function(res){
+  requestAnimationFrame(function(){setTimeout(res,0)})})}
 function preloadSong(){
   return new Promise(function(res){
     var el=ensureSongSrc();
@@ -4524,18 +4529,20 @@ function preloadSong(){
     el.addEventListener("error",finish);
     try{el.preload="auto";el.load()}catch(e){}
     check();
-    setTimeout(finish,10000); /* gaana pura buffer loading par hi; kul cap phir bhi page khol dega */
+    setTimeout(finish,20000); /* gaana pura buffer loading par hi; kul cap phir bhi page khol dega */
   });
 }
 function preloadThree(){ /* Round 38: saari 3D wapas (user bola) */
   return Promise.race([
     loadThree().then(function(ok){
-      if(ok){try{buildMiniCakes()}catch(e){}
+      if(!ok)return;
+      return bootYield().then(function(){try{buildMiniCakes()}catch(e){}})
+        .then(bootYield).then(function(){
         /* bada 3D cake bhi abhi taiyaar + ek frame render warm, taaki
            cake wale scene par baad me koi loading/rukawat na aaye */
-        try{if(initCake3D()&&cakeRenderer)cakeRenderer.render(cakeScene,cakeCam)}catch(e){}}
+        try{if(initCake3D()&&cakeRenderer)cakeRenderer.render(cakeScene,cakeCam)}catch(e){}});
     }),
-    bootTimeout(7000)
+    bootTimeout(10000)
   ]).then(function(){bootSetTask("three",1)});
 }
 function preloadCats(){
@@ -4548,21 +4555,20 @@ function preloadCats(){
       if(img.decode)img.decode().then(finish,finish);else finish();
     });
     img.addEventListener("error",finish);
-    setTimeout(finish,7000);
+    setTimeout(finish,12000);
   });
 }
 function preloadFonts(){
-  loadExtraFonts();
+  /* sirf pehli screen ke fonts gate me; baaki handwriting peeche.
+     Dheema net ho to 2.5s me page khul jayega, font peeche aa jayega
+     (display=swap — likha kabhi gayab nahi hota). */
   var jobs=[];
   if(document.fonts&&document.fonts.load){
     ["900 40px \"Playfair Display\"","italic 600 40px \"Playfair Display\"",
-     "600 20px Jost","700 24px Caveat","24px \"Patrick Hand\"",
-     "700 24px Gaegu","700 24px Kalam","24px \"Shadows Into Light\"",
-     "24px \"Architects Daughter\"","24px \"Indie Flower\""]
+     "600 20px Jost","700 24px Caveat","24px \"Patrick Hand\""]
      .forEach(function(f){jobs.push(document.fonts.load(f).catch(function(){}))});
-    jobs.push(document.fonts.ready.catch(function(){}));
   }
-  return Promise.race([Promise.all(jobs),bootTimeout(5000)])
+  return Promise.race([Promise.all(jobs),bootTimeout(2500)])
     .then(function(){bootSetTask("fonts",1)});
 }
 function preloadPhotos(){
@@ -4575,10 +4581,10 @@ function preloadPhotos(){
         im.onerror=res;im.src=src;
       });
     })),
-    bootTimeout(6000)
+    bootTimeout(12000)
   ]);
 }
-var AUTHOR_SRCS=["__MUSE_ASSET_1__","__MUSE_ASSET_2__","__MUSE_ASSET_3__","__MUSE_ASSET_4__","__MUSE_ASSET_10__","__MUSE_ASSET_13__","__MUSE_ASSET_9__","__MUSE_ASSET_14__","__MUSE_ASSET_15__","__MUSE_ASSET_16__","__MUSE_ASSET_17__","__MUSE_ASSET_18__","__MUSE_ASSET_19__","__MUSE_ASSET_20__","__MUSE_ASSET_21__","__MUSE_ASSET_12__","__MUSE_ASSET_22__","__MUSE_ASSET_23__","__MUSE_ASSET_24__","__MUSE_ASSET_11__","__MUSE_ASSET_5__","__MUSE_ASSET_6__","__MUSE_ASSET_7__"];
+var AUTHOR_SRCS=["__MUSE_ASSET_0__","__MUSE_ASSET_1__","__MUSE_ASSET_2__","__MUSE_ASSET_3__","__MUSE_ASSET_10__","__MUSE_ASSET_13__","__MUSE_ASSET_9__","__MUSE_ASSET_14__","__MUSE_ASSET_15__","__MUSE_ASSET_16__","__MUSE_ASSET_17__","__MUSE_ASSET_18__","__MUSE_ASSET_19__","__MUSE_ASSET_20__","__MUSE_ASSET_21__","__MUSE_ASSET_12__","__MUSE_ASSET_22__","__MUSE_ASSET_23__","__MUSE_ASSET_24__","__MUSE_ASSET_11__","__MUSE_ASSET_4__","__MUSE_ASSET_5__","__MUSE_ASSET_6__"];
 /* ek saath saari files phone par bheed/lag banati thi — chhoti line
    (queue) me load karo: loading wala khel bhi smooth, sab taiyaar bhi */
 function bootQueue(items,limit,worker,onProgress){
@@ -4608,12 +4614,20 @@ function preloadAuthor(){
   authorPreloadPromise=bootQueue(AUTHOR_SRCS,3,function(src,fin){
     var im=new Image(),called=false;
     function one(){if(called)return;called=true;fin()}
-    im.fetchPriority="low";
-    im.onload=function(){if(im.decode)im.decode().then(one,one);else one()};
+    im.fetchPriority="auto";
+    im.onload=one; /* sirf download cache me; 23 badi photos ke bitmap
+       ek saath memory me rakhne se phone atakta tha (unresponsive) */
     im.onerror=one;im.src=src;
-    setTimeout(one,12000); /* ek photo atke to line ruke nahi */
+    setTimeout(one,20000); /* ek photo atke to line ruke nahi */
   },function(f){bootSetTask("author",f)}).then(function(){bootSetTask("author",1)});
   return authorPreloadPromise;
+}
+function hydrateAuthorImgs(){
+  /* data-src wali Author photos asal src par: background taiyaari ke
+     baad ya Author page khulte hi (lazy = screen par aane wali pehle) */
+  document.querySelectorAll("#authorPage img[data-src]").forEach(function(im){
+    im.src=im.getAttribute("data-src");im.removeAttribute("data-src");
+  });
 }
 var VOICE_KEYS=["welcome","s1","s2","s3","s4","s5","sphotos","s6","s7","smid","sday","sbow","sthread","sdoor","sbouquet","scats","s8","s9","lights","wish","midnight","heart","stitched","ready"];
 /* Round 49: ladki awaaz NAYI (purani achhi nahi lagi) — Hindi aur
@@ -4644,7 +4658,7 @@ function preloadVoice(){
      Audio preload wahan aksar ruk jata tha. Line me 6 ek saath. */
   var folder=voiceFolderNow();
   if(voicePreloaded[folder])return voicePreloaded[folder];
-  voicePreloaded[folder]=bootQueue(VOICE_KEYS,6,function(k,fin){
+  voicePreloaded[folder]=bootQueue(VOICE_KEYS,3,function(k,fin){
     var url="assets/"+folder+"/"+k+".mp3",called=false;
     function one(){if(called)return;called=true;fin()}
     if(window.fetch){
@@ -4655,7 +4669,7 @@ function preloadVoice(){
       a.addEventListener("error",one);
       a.preload="auto";a.src=url;
     }
-    setTimeout(one,8000); /* ek line atke to baaki ruke nahi */
+    setTimeout(one,15000); /* ek line atke to baaki ruke nahi */
   },function(f){bootSetTask("voice",f)}).then(function(){bootSetTask("voice",1)});
   return voicePreloaded[folder];
 }
@@ -4664,55 +4678,80 @@ function preloadVoice(){
    loading wala khel atke nahi. Andar scene khulte hi pehli-baar wala
    layout/paint lag nahi aayega — phone aur laptop dono par. */
 function warmEl(el){
-  if(el.classList.contains("active")||el.classList.contains("open"))return;
-  var prevAria=el.getAttribute("aria-hidden");
-  el.setAttribute("aria-hidden","true");
-  el.classList.add("boot-warm");
-  void el.offsetHeight; /* layout abhi kar lo */
-  try{
-    if(el.id==="s3"&&typeof sizePetalCanvas==="function")sizePetalCanvas();
-    if(el.id==="sBow"&&typeof sizeBowCanvas==="function")sizeBowCanvas();
-  }catch(e){}
-  requestAnimationFrame(function(){requestAnimationFrame(function(){
-    el.classList.remove("boot-warm");
-    if(prevAria===null)el.removeAttribute("aria-hidden");
-    else el.setAttribute("aria-hidden",prevAria);
-  })});
-}
-function warmRender(){
   return new Promise(function(res){
-    var jobs=[function(){
-      try{if(typeof makePetalSprites==="function"&&typeof petalSprites!=="undefined"&&!petalSprites.length)makePetalSprites()}catch(e){}
-      try{if(typeof makeHeartSprites==="function"&&typeof bowHeartSprites!=="undefined"&&!bowHeartSprites.length)makeHeartSprites()}catch(e){}
-      try{if(typeof buildMiceChoir==="function")buildMiceChoir()}catch(e){}
-      try{if(typeof sizeBowOpenCanvas==="function")sizeBowOpenCanvas()}catch(e){}
-    }];
-    document.querySelectorAll(".scene,.bstep,#authorPage").forEach(function(el){
-      jobs.push(function(){warmEl(el)});
-    });
-    var i=0,total=jobs.length;
-    function step(){
-      var t0=window.performance?performance.now():0;
-      while(i<total&&((window.performance?performance.now():0)-t0)<12)jobs[i++]();
-      bootSetTask("render",total?i/total:1);
-      if(i<total)requestAnimationFrame(step);
-      else requestAnimationFrame(function(){requestAnimationFrame(function(){
-        bootSetTask("render",1);res();
-      })});
-    }
-    requestAnimationFrame(step);
+    if(el.classList.contains("active")||el.classList.contains("open")){res();return}
+    var prevAria=el.getAttribute("aria-hidden");
+    el.setAttribute("aria-hidden","true");
+    el.classList.add("boot-warm");
+    void el.offsetHeight; /* layout abhi kar lo */
+    try{
+      if(el.id==="s3"&&typeof sizePetalCanvas==="function")sizePetalCanvas();
+      if(el.id==="sBow"&&typeof sizeBowCanvas==="function")sizeBowCanvas();
+    }catch(e){}
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      el.classList.remove("boot-warm");
+      if(prevAria===null)el.removeAttribute("aria-hidden");
+      else el.setAttribute("aria-hidden",prevAria);
+      res();
+    })});
   });
 }
-function preloadEverything(){
-  bootSetTask("song",.02);
-  try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){} /* awaaz ki list bhi pehle taiyaar */
-  /* SAB kuch loading screen par hi taiyaar: gaana, 3D cake, billiyan,
-     fonts, user photos, Author ki saari photos, chuni awaaz ki saari
-     lines aur har scene ka pehla render. Sab pura hone par hi loading
-     khulta hai — andar lag nahi, phone par bhi laptop par bhi.
-     Bheed na ho isliye photos/awaaz chhoti line me load hoti hain. */
-  return Promise.all([preloadSong(),preloadThree(),preloadCats(),preloadFonts(),
-    preloadPhotos(),preloadAuthor(),preloadVoice(),warmRender()]);
+function warmRender(){
+  /* EK-EK karke warm karo, beech me frame ki saans: pehle saare scene
+     ek saath paint hote the, phone/laptop unresponsive ho jata tha.
+     Ab loading khel smooth rehta hai aur har scene ka pehla render
+     phir bhi loading screen ke peeche hi taiyaar ho jata hai. */
+  var jobs=[
+    function(){try{if(typeof makePetalSprites==="function"&&typeof petalSprites!=="undefined"&&!petalSprites.length)makePetalSprites()}catch(e){}},
+    function(){try{if(typeof makeHeartSprites==="function"&&typeof bowHeartSprites!=="undefined"&&!bowHeartSprites.length)makeHeartSprites()}catch(e){}},
+    function(){try{if(typeof buildMiceChoir==="function")buildMiceChoir()}catch(e){}},
+    function(){try{if(typeof sizeBowOpenCanvas==="function")sizeBowOpenCanvas()}catch(e){}}
+  ];
+  document.querySelectorAll(".scene,.bstep,#authorPage").forEach(function(el){
+    jobs.push(function(){return warmEl(el)});
+  });
+  var i=0,total=jobs.length;
+  function step(){
+    if(i>=total){bootSetTask("render",1);return Promise.resolve()}
+    var job=jobs[i++];
+    return Promise.resolve().then(job).then(function(){
+      bootSetTask("render",total?i/total:1);
+      return bootYield().then(step);
+    });
+  }
+  return bootYield().then(step);
+}
+function preloadEssential(){
+  /* GATE: sirf pehli screen ki zaroorat — fonts. Gaana/3D/photos/
+     awaaz ka intezaar NAHI, isliye pehli baar bhi page turant khulta
+     hai (pehle sab ~12MB loading par rukta tha, wahi lag tha). */
+  try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}
+  return preloadFonts();
+}
+var backgroundStarted=false;
+function preloadBackground(){
+  /* Page khulne ke BAAD peeche taiyaari, asli quality me bina
+     compress: gaana buffer, chuni awaaz, 3D cake, billiyan, user
+     photos, baaki fonts, Author photos aur har scene ka pehla
+     render — chhoti line me, idle time par, taaki andar kabhi
+     lag na aaye aur pehli screen bhi na atke. */
+  if(backgroundStarted)return;backgroundStarted=true;
+  var conn=navigator.connection||{};
+  var saveData=!!conn.saveData||/2g/.test(conn.effectiveType||"");
+  whenIdle(function(){
+    preloadSong();
+    loadExtraFonts();
+    if(!saveData)preloadVoice();
+    preloadCats();
+    preloadPhotos();
+  },1200);
+  whenIdle(function(){preloadThree()},2500);
+  if(!saveData){
+    whenIdle(function(){
+      preloadAuthor().then(hydrateAuthorImgs);
+    },4000);
+  }
+  whenIdle(function(){warmRender()},6000);
 }
 /* --- loading ke dauraan khel: cake dabao, gubbare phodo, dil udao --- */
 function bootPopSound(){
@@ -4844,6 +4883,7 @@ function finishBoot(){
     /* website khulte hi bina-copyright music: browser ijazat de to
        turant, warna pehle tap par apne aap shuru ho jayega */
     if(window.__tryOpeningMusic)window.__tryOpeningMusic();
+    preloadBackground(); /* bhaari cheezein ab peeche taiyaar hongi */
     setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},600);
   },reduced?60:180);
 }
@@ -4922,7 +4962,7 @@ var bgSong=null,songWanted=false,songFadeTimer=null,userMuted=false,pendingSongF
 var songPrimed=false,songPriming=false;
 var SONG_START=0.32; /* file ke shuru ki khamoshi (measured 0.34s) */
 function songEl(){if(!bgSong)bgSong=$("bgSong");return bgSong}
-/* gaana loading-page gate se pura buffer ho jata hai (audio tag ka src) */
+/* gaana khulne ke baad peeche buffer hota hai (data-src se) */
 function ensureSongSrc(){
   var el=songEl();if(!el)return null;
   if(!el.getAttribute("src")&&el.dataset.src)el.src=el.dataset.src;
@@ -7628,6 +7668,7 @@ $("fcReplay").addEventListener("click",function(){resetFinalCard();pop();var t=d
   });
   paintAuthorVoice();
   function openAuthor(){
+    if(typeof hydrateAuthorImgs==="function")hydrateAuthorImgs();
     page.classList.add("open");page.setAttribute("aria-hidden","false");
     document.body.classList.add("author-open");
     authorVoiceOn=false;paintAuthorVoice();stopSpeak();
@@ -7709,29 +7750,29 @@ $("fcReplay").addEventListener("click",function(){resetFinalCard();pop();var t=d
      focus bahar nikalna, bhasha badalne par caption purana rehna,
      swipe na chalna — sab yahan sambhala hai. */
   var LB=[
-    {src:"__MUSE_ASSET_1__",hinglish:"✨ Anime Author — taaj, cake aur gubbare 👑🎂",en:"✨ Anime Author — crown, cake and balloons 👑🎂",hi:"✨ एनीमे लेखक — ताज, केक और गुब्बारे 👑🎂"},
+    {src:"__MUSE_ASSET_0__",hinglish:"✨ Anime Author — taaj, cake aur gubbare 👑🎂",en:"✨ Anime Author — crown, cake and balloons 👑🎂",hi:"✨ एनीमे लेखक — ताज, केक और गुब्बारे 👑🎂"},
     {src:"__MUSE_ASSET_10__",hinglish:"Bike ke saath, raat wala style 🏍️",en:"With the bike, night style 🏍️",hi:"बाइक के साथ, रात वाला स्टाइल 🏍️"},
     {src:"__MUSE_ASSET_13__",hinglish:"Sunglasses + bike = full swag 😎",en:"Sunglasses + bike = full swag 😎",hi:"सनग्लासेस + बाइक = पूरा स्वैग 😎"},
     {src:"__MUSE_ASSET_9__",hinglish:"Author ka close-up 📸",en:"The Author, close-up 📸",hi:"लेखक का क्लोज़-अप 📸"},
     {src:"__MUSE_ASSET_14__",hinglish:"Hariyali ke saath 🌿",en:"With the greenery 🌿",hi:"हरियाली के साथ 🌿"},
-    {src:"__MUSE_ASSET_2__",hinglish:"✨ Anime Author — bike birthday party 🏍️🎈",en:"✨ Anime Author — bike birthday party 🏍️🎈",hi:"✨ एनीमे लेखक — बाइक बर्थडे पार्टी 🏍️🎈"},
+    {src:"__MUSE_ASSET_1__",hinglish:"✨ Anime Author — bike birthday party 🏍️🎈",en:"✨ Anime Author — bike birthday party 🏍️🎈",hi:"✨ एनीमे लेखक — बाइक बर्थडे पार्टी 🏍️🎈"},
     {src:"__MUSE_ASSET_15__",hinglish:"The Alley ke saamne ✨",en:"In front of The Alley ✨",hi:"The Alley के सामने ✨"},
     {src:"__MUSE_ASSET_16__",hinglish:"Brick wall, bench aur style 🧱",en:"Brick wall, bench and style 🧱",hi:"ईंट की दीवार, बेंच और स्टाइल 🧱"},
     {src:"__MUSE_ASSET_17__",hinglish:"Good Times wali deewaar ⭐",en:"The Good Times wall ⭐",hi:"Good Times वाली दीवार ⭐"},
     {src:"__MUSE_ASSET_18__",hinglish:"Royal Enfield ke saath 🏍️",en:"With the Royal Enfield 🏍️",hi:"Royal Enfield के साथ 🏍️"},
-    {src:"__MUSE_ASSET_3__",hinglish:"✨ Anime Author — paramparik rang 🌈🌼",en:"✨ Anime Author — traditional colours 🌈🌼",hi:"✨ एनीमे लेखक — पारंपरिक रंग 🌈🌼"},
+    {src:"__MUSE_ASSET_2__",hinglish:"✨ Anime Author — paramparik rang 🌈🌼",en:"✨ Anime Author — traditional colours 🌈🌼",hi:"✨ एनीमे लेखक — पारंपरिक रंग 🌈🌼"},
     {src:"__MUSE_ASSET_19__",hinglish:"Bench par aaram wala pose 🌤️",en:"Relaxed pose on the bench 🌤️",hi:"बेंच पर आराम वाला पोज़ 🌤️"},
     {src:"__MUSE_ASSET_20__",hinglish:"Purani kala, naya style 🏛️",en:"Old art, new style 🏛️",hi:"पुरानी कला, नया स्टाइल 🏛️"},
     {src:"__MUSE_ASSET_21__",hinglish:"Black & white bike wala mood 🖤",en:"Black & white bike mood 🖤",hi:"ब्लैक एंड व्हाइट बाइक वाला मूड 🖤"},
     {src:"__MUSE_ASSET_12__",hinglish:"Blazer + bike, royal look 👑",en:"Blazer + bike, royal look 👑",hi:"ब्लेज़र + बाइक, शाही लुक 👑"},
-    {src:"__MUSE_ASSET_4__",hinglish:"✨ Anime Author — royal prince, bada cake 👑🍰",en:"✨ Anime Author — royal prince, giant cake 👑🍰",hi:"✨ एनीमे लेखक — शाही राजकुमार, बड़ा केक 👑🍰"},
+    {src:"__MUSE_ASSET_3__",hinglish:"✨ Anime Author — royal prince, bada cake 👑🍰",en:"✨ Anime Author — royal prince, giant cake 👑🍰",hi:"✨ एनीमे लेखक — शाही राजकुमार, बड़ा केक 👑🍰"},
     {src:"__MUSE_ASSET_22__",hinglish:"Sunset wala look 🌇",en:"The sunset look 🌇",hi:"सूर्यास्त वाला लुक 🌇"},
     {src:"__MUSE_ASSET_23__",hinglish:"Rangeen paramparik look 🌈",en:"Colourful traditional look 🌈",hi:"रंगीन पारंपरिक लुक 🌈"},
     {src:"__MUSE_ASSET_24__",hinglish:"Gym wala junoon 💪",en:"Gym passion 💪",hi:"जिम वाला जुनून 💪"},
     {src:"__MUSE_ASSET_11__",hinglish:"Mehnat wala mirror selfie 🔥",en:"Hard-work mirror selfie 🔥",hi:"मेहनत वाली मिरर सेल्फी 🔥"},
-    {src:"__MUSE_ASSET_5__",hinglish:"🏴‍☠️ One Piece inspired pirate hero — frame todkar bahar!",en:"🏴‍☠️ One Piece inspired pirate hero — breaking out of the frame!",hi:"🏴‍☠️ One Piece से प्रेरित समुद्री डाकू हीरो — फ्रेम तोड़कर बाहर!"},
-    {src:"__MUSE_ASSET_6__",hinglish:"⭐ JoJo inspired hero pose — full attitude!",en:"⭐ JoJo inspired hero pose — full attitude!",hi:"⭐ JoJo से प्रेरित हीरो पोज़ — पूरा एटीट्यूड!"},
-    {src:"__MUSE_ASSET_7__",hinglish:"🔥 JJK inspired sorcerer hero — neeli aag wala jadoo!",en:"🔥 JJK inspired sorcerer hero — blue flame power!",hi:"🔥 JJK से प्रेरित जादूगर हीरो — नीली आग वाली शक्ति!"}
+    {src:"__MUSE_ASSET_4__",hinglish:"🏴‍☠️ One Piece inspired pirate hero — frame todkar bahar!",en:"🏴‍☠️ One Piece inspired pirate hero — breaking out of the frame!",hi:"🏴‍☠️ One Piece से प्रेरित समुद्री डाकू हीरो — फ्रेम तोड़कर बाहर!"},
+    {src:"__MUSE_ASSET_5__",hinglish:"⭐ JoJo inspired hero pose — full attitude!",en:"⭐ JoJo inspired hero pose — full attitude!",hi:"⭐ JoJo से प्रेरित हीरो पोज़ — पूरा एटीट्यूड!"},
+    {src:"__MUSE_ASSET_6__",hinglish:"🔥 JJK inspired sorcerer hero — neeli aag wala jadoo!",en:"🔥 JJK inspired sorcerer hero — blue flame power!",hi:"🔥 JJK से प्रेरित जादूगर हीरो — नीली आग वाली शक्ति!"}
   ];
   var lb=$("authorLB"),lbImg=$("lbImg"),lbCap=$("lbCap"),lbCount=$("lbCount"),
       lbIdx=0,lbTrigger=null;
@@ -9910,17 +9951,13 @@ window.addEventListener("pageshow",function(e){
       },ms);
     });
   }
-  /* SAB KUCH loading screen par hi taiyaar: gaana, 3D, photos, fonts,
-     Author photos, awaaz ki lines aur har scene ka pehla render.
-     Loading par khel chalta hai; sab ready hone par hi khulta hai,
-     andar lag nahi — phone par bhi laptop par bhi. Bahut dheema net
-     ho to cap page khol dega, baaki peeche load hota rahega. */
+  /* Pehli baar jaldi khule: gate me sirf fonts, cap 3.5s. Bhaari
+     cheezein khulne ke baad peeche taiyaar — andar lag nahi. */
   var bootT0=window.performance?performance.now():0;
   var conn=navigator.connection||{};
-  var bootCap=(conn.saveData||/2g/.test(conn.effectiveType||""))?9000:
-    (conn.effectiveType==="3g"?12000:15000);
-  Promise.race([preloadEverything(),bootTimeout(bootCap)]).then(function(){
-    var wait=Math.max(0,900-((window.performance?performance.now():900)-bootT0));
+  var bootCap=(conn.saveData||/2g/.test(conn.effectiveType||""))?2500:3500;
+  Promise.race([preloadEssential(),bootTimeout(bootCap)]).then(function(){
+    var wait=Math.max(0,450-((window.performance?performance.now():450)-bootT0));
     setTimeout(finishBoot,wait);
   });
 
