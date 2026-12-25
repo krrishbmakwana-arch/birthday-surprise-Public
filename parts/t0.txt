@@ -6453,11 +6453,15 @@ function decodeData(s){
   while(s.length%4)s+="=";
   return JSON.parse(decodeURIComponent(escape(atob(s))));
 }
-/* The card data rides in BOTH ?d= (query) and #d= (hash): share hosts
-   and in-app browsers are known to strip one or the other before the
-   inner page ever sees the URL, and whichever survives opens the card.
-   Whichever copy survives, the final link itself opens the PIN lock
-   (or the card) directly — the recipient never pastes anything. */
+/* The card data rides ONCE, in ?d= (query). It used to ride twice
+   (?d= and #d=), which made the final link about twice as long;
+   on phones the long link got truncated by chat apps / copy
+   selection, the data failed to decode and the recipient landed
+   in the 6-step builder instead of the card. One short copy now,
+   and the parser below still accepts old ?d=...#d=... links, a
+   bare #d=, and every other place the data could survive. The
+   final link itself opens the PIN lock (or the card) directly —
+   the recipient never pastes anything. */
 var DIRECT_SITE="https://krrishbmakwana-arch.github.io/birthday-surprise-Public/";
 function directBase(){
   /* Copy hamesha POORA link deta hai: website ka pakka pata + card
@@ -6468,16 +6472,16 @@ function directBase(){
   return DIRECT_SITE;
 }
 function shareCode(d){
-  var code=encodeData(d);
-  return directBase()+"?d="+code+"#d="+code;
+  return directBase()+"?d="+encodeData(d);
 }
-/* Copy ka link hamesha poora banta hai: DIRECT_SITE + ?d=...#d=...
-   dono pehle se jude hue. User ko kuch jodna nahi padta — Copy
+/* Copy ka link hamesha poora banta hai: DIRECT_SITE + ?d=... pehle
+   se juda hua, card data sirf ek baar taaki link chhota rahe aur
+   phone par kata na jaye. User ko kuch jodna nahi padta — Copy
    dabao, jahan chaaho paste karke bhej do, khulte hi seedha PIN
-   lock (agar PIN hai) ya card khulega. */
+   lock (agar PIN hai) ya card khulega, 6 step kabhi nahi. */
 function fullLink(d){return shareCode(d)}
 function finalLinkFromCode(code){
-  return directBase()+"?d="+code+"#d="+code;
+  return directBase()+"?d="+code;
 }
 function isDirectLink(link){return /^https?:\/\//.test(link||"")}
 function pinHash(pin){
@@ -6706,12 +6710,14 @@ var finalLinkState="idle"; /* idle | loading | ready | error */
 var finalLinkPromise=null;
 var COPY_LABEL="📋 Copy Full Link — seedha card khulega";
 function isFinalLink(link){
-  /* sirf POORA link valid hai (pakka pata + ?d= + #d=, dono ek jaise);
-     akela card-code kabhi box me ya clipboard me nahi jayega */
+  /* sirf POORA link valid hai (pakka pata + ?d= card data, ek baar);
+     purana ?d=...#d=... wala dohra link bhi valid hai. Akela
+     card-code kabhi box me ya clipboard me nahi jayega */
   if(typeof link!=="string")return false;
   var prefix=DIRECT_SITE+"?d=";
   if(link.indexOf(prefix)!==0)return false;
   var rest=link.slice(prefix.length).split("#d=");
+  if(rest.length===1)return /^[A-Za-z0-9_-]+$/.test(rest[0]);
   return rest.length===2&&rest[0]===rest[1]&&/^[A-Za-z0-9_-]+$/.test(rest[0]);
 }
 function setLinkStatus(msg,kind){
@@ -6784,7 +6790,18 @@ function refreshFinal(){
   /* build the ready-to-send link; with a PIN the payload is encrypted */
   var pinTyped=$("inPin").value;
   var pinRaw=/^(\d{4}|\d{6})$/.test(pinTyped)&&pinTyped.length===builderPinLen?pinTyped:"";
-  var payload={n:d.n,a:d.a,r:d.r,g:d.g||"",sg:d.sg||"",ck:d.ck,hf:d.hf||"caveat",rs:d.rs,lt:d.lt,fr:d.fr,pin:"",pinLen:0,lg:d.lg||"hinglish"}; /* bina paid lock: link band nahi hoga */
+  var payload={n:d.n}; /* bina paid lock: link band nahi hoga */
+  if(d.a)payload.a=d.a;
+  if(d.r)payload.r=d.r;
+  if(d.g)payload.g=d.g;
+  if(d.sg)payload.sg=d.sg;
+  if(d.ck&&d.ck!=="blush")payload.ck=d.ck;
+  if(d.mu&&d.mu!=="circe")payload.mu=d.mu; /* chuna gaana link me jayega; default Circe */
+  if(d.hf&&d.hf!=="caveat")payload.hf=d.hf;
+  if(JSON.stringify(d.rs)!==JSON.stringify(DEFAULT_REASONS))payload.rs=d.rs;
+  if(d.lt&&d.lt!==DEFAULT_LETTER)payload.lt=d.lt;
+  if(d.fr&&d.fr!=="Dost")payload.fr=d.fr;
+  if(d.lg&&d.lg!=="hinglish")payload.lg=d.lg;
   var key=JSON.stringify(payload)+"|"+pinTyped;
   /* same inputs: hand back the SAME promise (still encrypting, or ready).
      The old cache returned the placeholder text as if it were the link. */
@@ -10079,12 +10096,15 @@ function extractShareCodes(text){
   return out;
 }
 function parseShareCode(raw){
-  try{
-    var obj=decodeShareParam(raw);
-    if(isPinBlob(obj))return{blob:obj};
-    var parsed=sanitize(obj);
-    if(parsed)return{data:parsed};
-  }catch(e){}
+  var s=String(raw||"");
+  for(var trim=0;trim<=12&&s.length-trim>=20;trim++){
+    try{
+      var obj=decodeShareParam(trim?s.slice(0,-trim):s);
+      if(isPinBlob(obj))return{blob:obj};
+      var parsed=sanitize(obj);
+      if(parsed)return{data:parsed};
+    }catch(e){}
+  }
   return null;
 }
 function tryOpenFromText(text){
@@ -10222,18 +10242,42 @@ window.addEventListener("pageshow",function(e){
      sahi awaaz pakki ho jati hai, pehla scene bhi taiyaar rehta hai */
   var openedCard=startFromShareParam();
   if(!openedCard){
-    /* No card data reached us: this is the creator link, so show the
-       builder (never a paste gate). Keep hunting for a few seconds in
-       case the wrapper injects the final link's data late — if it
-       arrives, the lock/card replaces the builder by itself. */
-    showBuilder();
-    requestParentLink();
-    [400,1200,2500].forEach(function(ms){
+    /* Link me card data hai (d=) par padha nahi gaya: ye recipient
+       wala final link hai — phone par 6-step builder KABHI nahi
+       khulega. Thodi der late aane wale data ka intezaar karo, phir
+       bhi na mile to seedha card khol do. Bina d= wala link hi
+       creator/builder link hai, wahi builder kholega. */
+    var hasCardParam=false;
+    try{hasCardParam=/[?#&;\/]d=/.test(location.search+location.hash)}catch(e){}
+    if(hasCardParam){
+      requestParentLink();
+      [250,600].forEach(function(ms){
+        setTimeout(function(){
+          if(!awaitingShare)return;
+          if(!startFromShareParam())requestParentLink();
+        },ms);
+      });
       setTimeout(function(){
         if(!awaitingShare)return;
-        if(!startFromShareParam())requestParentLink();
-      },ms);
-    });
+        if(startFromShareParam())return;
+        var fallback=sanitize({n:"Dost"});
+        if(fallback)openShared({data:fallback});
+      },900);
+    }else{
+      /* No card data reached us: this is the creator link, so show
+         the builder (never a paste gate). Keep hunting for a few
+         seconds in case the wrapper injects the final link's data
+         late — if it arrives, the lock/card replaces the builder
+         by itself. */
+      showBuilder();
+      requestParentLink();
+      [400,1200,2500].forEach(function(ms){
+        setTimeout(function(){
+          if(!awaitingShare)return;
+          if(!startFromShareParam())requestParentLink();
+        },ms);
+      });
+    }
   }
   /* Pehli baar jaldi khule: gate me sirf fonts, cap 3.5s. Bhaari
      cheezein khulne ke baad peeche taiyaar — andar lag nahi. */
