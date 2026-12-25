@@ -3608,11 +3608,11 @@ body{overscroll-behavior:none}
 
 <!-- Photos · Memory lane -->
 <section class="scene" id="sPhotos">
-  <p class="eyebrow reveal" style="color:#f2b8a0">Memory lane</p>
-  <h2 class="reveal" style="--d:.1s">Our favourite <em>moments</em></h2>
+  <p class="eyebrow reveal" style="color:#f2b8a0" id="photoEyebrow">Author ki photos 👑</p>
+  <h2 class="reveal" style="--d:.1s" id="photoTitle">Made by <em>KRRISH MAKWANA</em></h2>
   <figure class="polaroid reveal" style="--d:.25s" id="polaroid" tabindex="0" role="button" aria-label="Agli photo dekho">
-    <img id="photoImg" src="__MUSE_ASSET_8__" alt="A favourite memory photo">
-    <figcaption id="photoCap">Memory 1</figcaption>
+    <img id="photoImg" src="__MUSE_ASSET_9__" alt="Author KRRISH MAKWANA ki photo" fetchpriority="high">
+    <figcaption id="photoCap">Author KRRISH MAKWANA 👑</figcaption>
   </figure>
   <div class="photo-dots" id="photoDots"></div>
   <button class="btn reveal" style="--d:.4s" data-go="s7">One last letter →</button>
@@ -4165,7 +4165,7 @@ body{overscroll-behavior:none}
     <div class="author-bunting" aria-hidden="true">🎂🎈⭐💗🎉🎂🎈⭐💗🎉🎂🎈</div>
     <!-- Author ki asli main photo (close-up) — dabao, badi khulegi -->
     <button type="button" class="author-photo" id="authorPhotoBtn" aria-label="Author KRRISH MAKWANA ki photo — dabao, badi khulegi">
-      <img class="ap-img" data-src="__MUSE_ASSET_9__" alt="KRRISH MAKWANA — Author" width="900" height="1600" loading="lazy" decoding="async" fetchpriority="low">
+      <img class="ap-img" src="__MUSE_ASSET_9__" alt="KRRISH MAKWANA — Author" width="900" height="1600" decoding="async" fetchpriority="high">
       <span class="ap-cam" aria-hidden="true">👑</span>
     </button>
     <p class="author-photo-note">👑 Ye hain Author — photo dabao, badi khulegi 💗</p>
@@ -4572,9 +4572,10 @@ function preloadFonts(){
     .then(function(){bootSetTask("fonts",1)});
 }
 function preloadPhotos(){
-  if(typeof photos==="undefined"||!photos.length)return Promise.resolve();
+  var list=(typeof storyPhotos==="function")?storyPhotos():((typeof photos!=="undefined")?photos:[]);
+  if(!list.length)return Promise.resolve();
   return Promise.race([
-    Promise.all(photos.map(function(src){
+    Promise.all(list.map(function(src){
       return new Promise(function(res){
         var im=new Image();
         im.onload=function(){if(im.decode)im.decode().then(res,res);else res()};
@@ -4766,6 +4767,7 @@ function preloadBackground(){
     /* Author photos jaldi peeche taiyaar shuru: der se shuru hone par
        page khulne tak photos aati hi nahi thi aur khaali dikhta tha */
     whenIdle(function(){
+      hydrateAuthorImgs();
       preloadAuthor().then(function(){hydrateAuthorImgs()});
     },1500);
   }
@@ -6054,7 +6056,7 @@ document.querySelectorAll("#fontPresets .chip").forEach(function(ch){
    else is refused, and thumbs are built with DOM APIs, never innerHTML,
    so a crafted value can never break out into markup/script */
 function safePhotoSrc(src){
-  return (typeof src==="string"&&/^data:image\/(png|jpe?g|gif|webp|avif|bmp);base64,[A-Za-z0-9+/=]+$/.test(src))?src:null;
+  return (typeof src==="string"&&(/^(data:image\/(png|jpe?g|gif|webp|avif|bmp);base64,[A-Za-z0-9+/=]+|assets\/author-[a-z0-9-]+\.(jpg|webp))$/.test(src)))?src:null;
 }
 function renderPhotos(){
   var grid=$("photoGrid");
@@ -6723,7 +6725,7 @@ $("backBtn").addEventListener("click",function(){
   if(curIdx>0)go(order[curIdx-1])});
 $("s5next").addEventListener("click",function(){go("s6")});
 $("s6next").addEventListener("click",function(){
-  go(photos.length?"sPhotos":"s7")});
+  go("sPhotos")}); /* photo scene hamesha: upload nahi to Author ki photos */
 
 /* ---- apply data to scenes ---- */
 function applyData(d){
@@ -7301,27 +7303,47 @@ $("s5").addEventListener("pointermove",function(e){
 /* ---- photos · memory lane ---- */
 var photoIdx=0,photoTimer=null,photoSwapTimer=null;
 var PHOTO_CAPS=["A favourite moment ❤️","Look at that smile! 😊","Best days ever ✨","Sweet memories 🌸","Golden moments 🎈","Pure happiness ❤️","Unforgettable! 🎉","Forever favourites 🌟"];
+/* GALTI: final link (story) me upload photos jaati hi nahi thi
+   (photos=[]), isliye photo scene skip ho jata tha aur story me
+   Author ki photo kahin dikhti hi nahi thi. SOLUTION: upload
+   photos hain to wahi, nahi to Author KRRISH MAKWANA ki asli
+   photos story me hi slideshow me dikhengi — hamesha. */
+var STORY_AUTHOR_PHOTOS=["__MUSE_ASSET_9__","__MUSE_ASSET_10__","__MUSE_ASSET_11__","__MUSE_ASSET_12__","__MUSE_ASSET_18__","__MUSE_ASSET_13__","__MUSE_ASSET_22__","__MUSE_ASSET_15__"];
+var AUTHOR_CAPS=["Author KRRISH MAKWANA 👑","Bike ke saath, raat wala style 🏍️","Mehnat wala mirror selfie 🔥","Blazer + bike, royal look 👑","Royal Enfield ke saath 🏍️","Sunglasses + bike = full swag 😎","Sunset wala look 🌇","The Alley ke saamne ✨"];
+function storyPhotos(){
+  return (typeof photos!=="undefined"&&photos.length)?photos:STORY_AUTHOR_PHOTOS;
+}
+function paintPhotoHead(){
+  var own=(typeof photos!=="undefined"&&photos.length>0);
+  var eb=$("photoEyebrow"),tt=$("photoTitle");
+  if(eb)eb.textContent=own?"Memory lane":"Author ki photos 👑";
+  if(tt)tt.innerHTML=own?'Our favourite <em>moments</em>':'Made by <em>KRRISH MAKWANA</em>';
+}
 function showPhoto(i){
-  if(!photos.length)return;
-  var next=((i%photos.length)+photos.length)%photos.length;
+  var list=storyPhotos();
+  if(!list.length)return;
+  var next=((i%list.length)+list.length)%list.length;
   photoIdx=next; /* turant set: tez tap par bhi agli photo hi aaye */
   var pol=$("polaroid");
   if(photoSwapTimer)clearTimeout(photoSwapTimer);
   pol.classList.add("fading");
   photoSwapTimer=setTimeout(function(){
-    if(!photos.length)return;
-    photoIdx=((photoIdx%photos.length)+photos.length)%photos.length;
-    var safeSrc=safePhotoSrc(photos[photoIdx]);
+    var list=storyPhotos();
+    if(!list.length)return;
+    photoIdx=((photoIdx%list.length)+list.length)%list.length;
+    var safeSrc=safePhotoSrc(list[photoIdx]);
     if(safeSrc)$("photoImg").src=safeSrc;
-    $("photoCap").textContent=PHOTO_CAPS[photoIdx%PHOTO_CAPS.length]+"  ·  "+(photoIdx+1)+"/"+photos.length;
-    $("photoDots").innerHTML=photos.map(function(_,j){
+    var own=(typeof photos!=="undefined"&&photos.length>0);
+    $("photoCap").textContent=(own?PHOTO_CAPS:AUTHOR_CAPS)[photoIdx%(own?PHOTO_CAPS:AUTHOR_CAPS).length]+"  ·  "+(photoIdx+1)+"/"+list.length;
+    $("photoDots").innerHTML=list.map(function(_,j){
       return '<i class="'+(j===photoIdx?"on":"")+'"></i>'}).join("");
     pol.classList.remove("fading","swap");void pol.offsetWidth;pol.classList.add("swap");
   },reduced?30:230);
 }
 function startPhotos(showFirst){
-  stopPhotos();if(showFirst!==false)showPhoto(photoIdx);
-  if(photos.length>1&&!reduced)
+  stopPhotos();paintPhotoHead();
+  if(showFirst!==false)showPhoto(photoIdx);
+  if(storyPhotos().length>1&&!reduced)
     photoTimer=setInterval(function(){showPhoto(photoIdx+1)},2200);
 }
 function stopPhotos(){if(photoTimer)clearInterval(photoTimer);photoTimer=null;
@@ -8154,7 +8176,8 @@ function onEnter(id){
     }
   }else stopFireworks();
   if(id==="sPhotos")startPhotos();else stopPhotos();
-  if(id==="s9"){setTimeout(function(){if(currentId!=="s9")return;
+  if(id==="s9"){if(typeof hydrateAuthorImgs==="function")hydrateAuthorImgs(true);
+    setTimeout(function(){if(currentId!=="s9")return;
     burst(window.innerWidth/2,window.innerHeight*.3,90,10);
     if(soundOn){ensureAudio();chime([659,784,988,1319])}},reduced?60:420)}
   if(id==="s5")setTimeout(function(){
@@ -9452,9 +9475,8 @@ function refreshFinaleCode(){
    for the recipient the card simply ends after fireworks + name. */
 function startPlay(){
   /* bina paid lock: purane link bhi band nahi honge */
-  order=["s2","sMid","s1","sBow","s3","sDay","s4","s5","s6"];
-  if(photos.length)order.push("sPhotos");
-  order.push("s7","sThread","sDoor","sBouquet","sCats","s8");
+  order=["s2","sMid","s1","sBow","s3","sDay","s4","s5","s6","sPhotos",
+    "s7","sThread","sDoor","sBouquet","sCats","s8","s9"];
   applyData(D);
   preloadPhotos(); /* photos pehle decode, scene me turant dikhein */
   refreshFinaleCode();
