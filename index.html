@@ -1621,6 +1621,120 @@ body.play-mode .scene.active{animation:sceneIn3D .75s cubic-bezier(.22,1,.36,1)}
 #pinScreen .doodle{filter:drop-shadow(0 7px 12px rgba(0,0,0,.45))}
 @media(max-width:560px){.scene-sticker{width:42px;height:42px;font-size:21px}.step-sticker{width:40px;height:40px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){body.play-mode .scene.active,.cert,.scene-sticker,.step-sticker{animation:none}}
+
+/* ===== v28 · Shoot the Heart — poora naya petal-dil scene =====
+   Diagonal composition: bow bottom-left, bada petal-heart top-right,
+   dil-wala teer (heart arrowhead + petal fletching), garland, garden,
+   ambient girte petals, aim-dots, shockwave + Happy Birthday banner.
+   Gaana dil phootte hi TURANT bajta hai (prime + instant volume). */
+#sBow{overflow:hidden;justify-content:safe center;padding-top:104px;
+  background:
+    radial-gradient(520px 380px at 80% 26%,rgba(255,217,140,.85) 0%,rgba(255,217,140,0) 62%),
+    radial-gradient(460px 340px at 12% 88%,rgba(242,167,179,.75) 0%,rgba(242,167,179,0) 65%),
+    radial-gradient(300px 220px at 88% 92%,rgba(201,151,47,.35) 0%,rgba(201,151,47,0) 70%),
+    linear-gradient(180deg,#fff3e4 0%,#fde3e0 52%,#f6c3c9 100%)}
+#sBow h2{font-size:clamp(36px,9vw,56px);text-shadow:0 3px 0 rgba(255,253,247,.8),0 14px 30px rgba(173,61,95,.28)}
+#sBow .sub{margin-top:8px;font-family:var(--hand);font-size:clamp(22px,5.6vw,28px);color:var(--rust-dark)}
+#bowStage{transform:none;position:relative;width:min(660px,97vw);margin-top:6px;aspect-ratio:560/360;flex:none}
+#bowSvg{position:absolute;inset:0;width:100%;height:100%}
+#bowPetalCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#bowHeart{opacity:.16;animation:none}
+#bowHeart.burst{opacity:0}
+#bowGlow{transition:opacity .25s}
+.bow-spark{animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#aimDots{opacity:0;transition:opacity .15s}
+#shockRing{opacity:0;transform-box:fill-box;transform-origin:center}
+#shockRing.go{animation:shockGo .85s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes shockGo{0%{opacity:.9;transform:scale(.35)}100%{opacity:0;transform:scale(2.6)}}
+#shockRing2{opacity:0;transform-box:fill-box;transform-origin:center}
+#shockRing2.go{animation:shockGo 1.15s .12s cubic-bezier(.22,1,.36,1) forwards}
+#bowBanner{position:absolute;z-index:6;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6) rotate(-4deg);
+  width:max-content;max-width:94%;text-align:center;pointer-events:none;opacity:0}
+#bowBanner .bb-big{display:block;font-family:var(--hand);font-weight:700;line-height:1.05;
+  font-size:clamp(38px,9.5vw,64px);color:var(--rust-dark);
+  text-shadow:0 2px 0 #fffdf7,0 0 26px rgba(255,217,140,.95),0 16px 34px rgba(173,61,95,.4)}
+#bowBanner .bb-small{display:inline-block;margin-top:8px;padding:6px 18px;border-radius:999px;
+  font-family:var(--hand);font-size:clamp(19px,5vw,25px);font-weight:700;color:#fff8ee;
+  background:linear-gradient(120deg,#e8838f,var(--rust));box-shadow:0 12px 26px rgba(173,61,95,.45)}
+#bowBanner.show{animation:bannerIn .8s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes bannerIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-6deg)}
+  60%{opacity:1;transform:translate(-50%,-50%) scale(1.06) rotate(1.5deg)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-1.5deg)}}
+.power-wrap{position:relative;width:min(440px,88vw);height:16px;margin-top:10px;overflow:visible;
+  background:rgba(255,253,247,.8);border:1.5px solid rgba(217,164,65,.55)}
+#powerFill{height:100%;border-radius:999px;transition:width .06s linear;
+  background:linear-gradient(90deg,var(--gold),#f2a7b3,#e04f6d,var(--rust))}
+#powerHeart{position:absolute;top:50%;left:0%;transform:translate(-50%,-50%);font-size:21px;line-height:1;
+  filter:drop-shadow(0 4px 8px rgba(173,61,95,.5));transition:left .06s linear;pointer-events:none}
+#bowHint{margin:10px 0 0;padding:7px 20px;border-radius:999px;font-family:var(--hand);font-weight:700;
+  font-size:clamp(20px,5.4vw,25px);color:var(--rust-dark);background:rgba(255,253,247,.85);
+  border:1.5px dashed rgba(217,95,114,.6);box-shadow:0 10px 22px rgba(173,61,95,.18);min-height:44px;
+  display:flex;align-items:center}
+.bow-actions{margin-top:12px}
+#sBowNext{animation:nextPulse 1.5s ease-in-out infinite}
+@keyframes nextPulse{0%,100%{box-shadow:0 12px 28px rgba(181,83,60,.35),0 0 0 0 rgba(232,131,143,.55)}
+  50%{box-shadow:0 12px 28px rgba(181,83,60,.35),0 0 0 13px rgba(232,131,143,0)}}
+@media(max-height:760px){
+  #sBow{padding-top:96px}
+  #sBow h2{font-size:clamp(30px,7.5vw,42px)}
+  #sBow .sub{font-size:20px;margin-top:4px}
+  #bowStage{width:min(540px,96vw)}
+  #bowHint{min-height:38px;font-size:19px;margin-top:7px;padding:4px 16px}
+  .bow-actions{margin-top:8px}
+}
+@media(max-height:640px){
+  #bowStage{width:min(440px,94vw)}
+  #sBow .eyebrow{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .bow-spark,#sBowNext{animation:none!important}
+  #bowBanner.show{animation:none;opacity:1;transform:translate(-50%,-50%) rotate(-1.5deg)}
+  #shockRing.go,#shockRing2.go{animation:none;opacity:0}
+}
+
+/* ===== v28 · Make a Wish (cake) creativity ===== */
+#s4{overflow:hidden}
+.wish-hint{font-family:var(--hand);font-size:clamp(21px,5.6vw,27px);color:#f2c9a8;margin:8px 0 0;
+  text-shadow:0 2px 14px rgba(0,0,0,.45)}
+#s4.wished .wish-hint{color:#ffd98c}
+.wish-star{position:absolute;z-index:1;color:#ffe9a8;pointer-events:none;opacity:.75;
+  animation:twinkle 2.6s ease-in-out infinite;text-shadow:0 0 12px rgba(255,217,140,.9)}
+#wishOrb{position:absolute;z-index:5;left:50%;top:46%;font-size:44px;pointer-events:none;opacity:0;
+  transform:translate(-50%,-50%);filter:drop-shadow(0 0 18px rgba(255,217,140,.95))}
+#s4.wished #wishOrb{animation:wishRise 2.4s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes wishRise{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+  18%{opacity:1;transform:translate(-50%,-90%) scale(1.25) rotate(-8deg)}
+  100%{opacity:0;transform:translate(-38%,-46vh) scale(.85) rotate(16deg)}}
+#wishStamp{position:absolute;z-index:6;right:4%;top:57%;pointer-events:none;opacity:0;
+  padding:9px 20px;border-radius:14px;border:3px dashed #ffd98c;color:#ffd98c;
+  font-family:var(--hand);font-weight:700;font-size:clamp(20px,5.4vw,27px);
+  background:rgba(43,24,48,.45);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+#s4.wished #wishStamp{animation:stampIn .7s .55s cubic-bezier(.2,1.7,.4,1) forwards}
+@keyframes stampIn{0%{opacity:0;transform:scale(2.1) rotate(6deg)}
+  100%{opacity:1;transform:scale(1) rotate(-9deg)}}
+.shoot-star{position:absolute;z-index:1;left:-12%;top:14%;width:130px;height:3px;border-radius:3px;opacity:0;
+  background:linear-gradient(90deg,transparent,#ffe9a8,#fffdf7);pointer-events:none;
+  transform:rotate(16deg);filter:drop-shadow(0 0 8px rgba(255,217,140,.9))}
+#s4.wished .shoot-star{animation:shootStar 1.5s .25s ease-out forwards}
+@keyframes shootStar{0%{opacity:0;transform:translate(0,0) rotate(16deg)}
+  12%{opacity:1}100%{opacity:0;transform:translate(118vw,32vh) rotate(16deg)}}
+#wishMsg.pop{animation:wishPop .65s cubic-bezier(.2,1.7,.4,1)}
+@keyframes wishPop{0%{transform:scale(.6) rotate(-3deg)}60%{transform:scale(1.14) rotate(1.5deg)}100%{transform:scale(1)}}
+@media(max-width:560px){#wishStamp{right:3%;top:56%}}
+/* chrome phone par bahar kat raha tha (dots+buttons > screen width) */
+.chrome>*{flex:none}
+@media(max-width:560px){
+  .chrome{padding-left:10px;padding-right:10px}
+  .dots{gap:4px;padding:8px 10px}
+  .dots i{width:6px;height:6px}
+  .chrome-right{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .wish-star{animation:none}
+  #s4.wished #wishOrb,#s4.wished .shoot-star{animation:none;opacity:0}
+  #s4.wished #wishStamp{animation:none;opacity:1;transform:rotate(-9deg)}
+  #wishMsg.pop{animation:none}
+}
 </style>
 </head>
 <body>
@@ -1929,8 +2043,16 @@ body.play-mode .scene.active{animation:sceneIn3D .75s cubic-bezier(.22,1,.36,1)}
 
 <!-- 4 · Cake -->
 <section class="scene" id="s4">
+  <span class="wish-star" style="left:8%;top:16%;font-size:20px" aria-hidden="true">✦</span>
+  <span class="wish-star" style="left:16%;top:34%;font-size:14px;animation-delay:.7s" aria-hidden="true">✦</span>
+  <span class="wish-star" style="right:10%;top:26%;font-size:17px;animation-delay:1.2s" aria-hidden="true">✦</span>
+  <span class="wish-star" style="right:18%;top:52%;font-size:13px;animation-delay:.4s" aria-hidden="true">✦</span>
+  <span class="wish-star" style="left:11%;top:62%;font-size:15px;animation-delay:1.6s" aria-hidden="true">✦</span>
+  <span class="wish-star" style="right:7%;top:70%;font-size:19px;animation-delay:.9s" aria-hidden="true">✦</span>
+  <span class="shoot-star" aria-hidden="true"></span>
   <p class="eyebrow reveal" style="color:#f2b8a0">🎂 The cake</p>
   <h2 class="reveal" style="--d:.1s">Make a wish</h2>
+  <p class="wish-hint reveal" style="--d:.18s" id="wishHint">Aankhein band karo… dil se wish maango, phir cake dabao 🕯️</p>
   <button class="cake-btn reveal" style="--d:.2s" id="cakeBtn" aria-label="Tap the cake to blow out the candles">
     <div id="cake3d" aria-hidden="true"></div>
     <svg class="cake-svg" id="cakeSvgFallback" viewBox="0 0 340 320" role="img" aria-label="A two-tier birthday cake with lit candles">
@@ -1959,6 +2081,8 @@ body.play-mode .scene.active{animation:sceneIn3D .75s cubic-bezier(.22,1,.36,1)}
       <ellipse cx="170" cy="288" rx="138" ry="14" fill="#fff6ea"/>
     </svg>
   </button>
+  <span id="wishOrb" aria-hidden="true">💫</span>
+  <span id="wishStamp" aria-hidden="true">✨ Wish granted ✨</span>
   <p id="wishMsg">Make a wish ✨</p>
   <button class="btn wait" id="s4next" data-go="s5">Your wish is on its way →</button>
   <button class="relight" id="relightBtn" hidden>Light the candles again</button>
@@ -2078,49 +2202,131 @@ body.play-mode .scene.active{animation:sceneIn3D .75s cubic-bezier(.22,1,.36,1)}
   <button class="btn reveal wait" id="sDayNext" data-go="s4">Cake time →</button>
 </section>
 
-<!-- Bow and arrow: drag the string, release to shoot -->
+<!-- Bow and arrow: petal-heart, dil-wala teer, drag the string & release -->
 <section class="scene" id="sBow">
   <p class="eyebrow reveal">Pull… and let go</p>
   <h2 class="reveal" style="--d:.1s">Shoot the heart 💘</h2>
-  <p class="sub reveal" style="--d:.2s"><span class="rname">Dost</span>, dil dhak-dhak kar raha hai… 💓</p>
-  <span class="rose-corner rc-tl" aria-hidden="true">🌹</span><span class="rose-corner rc-tr" aria-hidden="true">🌹</span><span class="rose-corner rc-bl" aria-hidden="true">🌸</span><span class="rose-corner rc-br" aria-hidden="true">🌹</span>
+  <p class="sub reveal" style="--d:.2s"><span class="rname">Dost</span>, dori peeche kheecho — dil par nishana lagao 💓</p>
+  <span class="rose-corner rc-tl" aria-hidden="true">🌹</span><span class="rose-corner rc-tr" aria-hidden="true">🌸</span><span class="rose-corner rc-bl" aria-hidden="true">🌸</span><span class="rose-corner rc-br" aria-hidden="true">🌹</span>
   <div class="bow-stage reveal" style="--d:.3s" id="bowStage">
-    <svg id="bowSvg" viewBox="0 0 560 300" tabindex="0" role="button"
-      aria-label="Bow and arrow. Drag the bowstring back with mouse or finger and release to shoot the heart. Press Enter to shoot.">
+    <svg id="bowSvg" viewBox="0 0 560 360" tabindex="0" role="button"
+      aria-label="Bow and arrow. Drag back with mouse or finger and release to shoot the petal heart. Press Enter to shoot.">
       <defs>
         <radialGradient id="bowHeartGrad" cx="38%" cy="30%">
           <stop offset="0%" stop-color="#f4a9b4"/><stop offset="100%" stop-color="#d95f72"/>
         </radialGradient>
+        <radialGradient id="bowGlowGrad">
+          <stop offset="0%" stop-color="#ffe9a8" stop-opacity=".95"/>
+          <stop offset="55%" stop-color="#f7c8c8" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#f7c8c8" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="bowWood" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#a85a3c"/><stop offset="55%" stop-color="#93402c"/><stop offset="100%" stop-color="#6e2f1f"/>
+        </linearGradient>
+        <linearGradient id="arrowGold" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#f2c66d"/><stop offset="100%" stop-color="#d9a441"/>
+        </linearGradient>
       </defs>
-      <circle cx="455" cy="150" r="92" fill="#fffdf7" opacity=".7"/>
-      <circle cx="455" cy="150" r="70" fill="#f7c8c8" opacity=".75"/>
-      <circle cx="455" cy="150" r="50" fill="#fffdf7" opacity=".85"/>
+      <!-- garland bunting across the top -->
+      <g aria-hidden="true">
+        <path d="M-6 6 Q140 58 282 14" fill="none" stroke="#ad3d5f" stroke-width="2.6" opacity=".65"/>
+        <path d="M282 14 Q424 58 566 4" fill="none" stroke="#ad3d5f" stroke-width="2.6" opacity=".65"/>
+        <g>
+          <circle cx="42" cy="24" r="9" fill="#f2a7b3"/><circle cx="42" cy="24" r="3.6" fill="#ffe9a8"/>
+          <circle cx="96" cy="36" r="10" fill="#f7c8c8"/><circle cx="96" cy="36" r="4" fill="#d9a441"/>
+          <circle cx="152" cy="38" r="9" fill="#e8838f"/><circle cx="152" cy="38" r="3.6" fill="#fff3e4"/>
+          <circle cx="208" cy="30" r="10" fill="#fbd9b8"/><circle cx="208" cy="30" r="4" fill="#ad3d5f"/>
+          <circle cx="282" cy="16" r="10" fill="#f2a7b3"/><circle cx="282" cy="16" r="4" fill="#ffe9a8"/>
+          <circle cx="356" cy="30" r="10" fill="#f7c8c8"/><circle cx="356" cy="30" r="4" fill="#d9a441"/>
+          <circle cx="412" cy="38" r="9" fill="#e8838f"/><circle cx="412" cy="38" r="3.6" fill="#fff3e4"/>
+          <circle cx="468" cy="36" r="10" fill="#fbd9b8"/><circle cx="468" cy="36" r="4" fill="#ad3d5f"/>
+          <circle cx="522" cy="22" r="9" fill="#f2a7b3"/><circle cx="522" cy="22" r="3.6" fill="#ffe9a8"/>
+        </g>
+        <path d="M124 52 c-6-7-16-2-13 6 c2 6 9 9 13 13 c4-4 11-7 13-13 c3-8-7-13-13-6Z" fill="#e04f6d"/>
+        <path d="M440 52 c-6-7-16-2-13 6 c2 6 9 9 13 13 c4-4 11-7 13-13 c3-8-7-13-13-6Z" fill="#e04f6d"/>
+      </g>
+      <!-- glow + faint heart silhouette under the petal heart -->
+      <circle id="bowGlow" cx="450" cy="112" r="128" fill="url(#bowGlowGrad)" opacity=".8"/>
+      <circle cx="450" cy="112" r="96" fill="#fffdf7" opacity=".38"/>
+      <circle cx="450" cy="112" r="74" fill="#f7c8c8" opacity=".35"/>
       <g id="bowHeart">
-        <path d="M455 212 C392 168 374 136 374 106 C374 80 392 64 414 64 C433 64 448 76 455 92 C462 76 477 64 496 64 C518 64 536 80 536 106 C536 136 518 168 455 212Z" fill="url(#bowHeartGrad)"/>
-        <ellipse cx="420" cy="96" rx="17" ry="11" fill="#fff3e4" opacity=".75" transform="rotate(-24 420 96)"/>
-        <circle cx="455" cy="140" r="12" fill="#ffe9a8"/>
+        <path d="M450 186 C392 148 376 122 376 98 C376 74 392 58 412 58 C431 58 445 70 450 86 C455 70 469 58 488 58 C508 58 524 74 524 98 C524 122 508 148 450 186Z" fill="url(#bowHeartGrad)"/>
+        <ellipse cx="416" cy="86" rx="16" ry="10" fill="#fff3e4" opacity=".8" transform="rotate(-24 416 86)"/>
       </g>
-      <path id="bowLimb" d="M150 24 C222 84 222 216 150 276" fill="none" stroke="#93402c" stroke-width="12" stroke-linecap="round"/>
-      <path id="bowLimbHi" d="M150 24 C214 84 214 216 150 276" fill="none" stroke="#c98a6b" stroke-width="4" stroke-linecap="round" opacity=".65"/>
-      <rect x="196" y="128" width="17" height="44" rx="8" fill="#65402f" transform="rotate(0 204 150)"/>
-      <polyline id="bowString" points="150,24 150,150 150,276" fill="none" stroke="#fff6ea" stroke-width="3.6" stroke-linejoin="round"/>
+      <circle id="shockRing" cx="450" cy="112" r="62" fill="none" stroke="#e04f6d" stroke-width="5"/>
+      <circle id="shockRing2" cx="450" cy="112" r="62" fill="none" stroke="#d9a441" stroke-width="4"/>
+      <!-- sparkles -->
+      <g fill="#d9a441" aria-hidden="true">
+        <text class="bow-spark" x="330" y="66" font-size="21">✦</text>
+        <text class="bow-spark" x="512" y="196" font-size="17" style="animation-delay:.6s">✦</text>
+        <text class="bow-spark" x="356" y="212" font-size="15" style="animation-delay:1.1s">✦</text>
+        <text class="bow-spark" x="66" y="84" font-size="17" style="animation-delay:.3s">✦</text>
+        <text class="bow-spark" x="238" y="96" font-size="14" style="animation-delay:1.5s">✦</text>
+      </g>
+      <!-- garden ground -->
+      <g aria-hidden="true">
+        <ellipse cx="120" cy="366" rx="240" ry="52" fill="#eec39b" opacity=".85"/>
+        <ellipse cx="452" cy="372" rx="250" ry="58" fill="#e5b48d" opacity=".8"/>
+        <ellipse cx="286" cy="378" rx="300" ry="46" fill="#f3d3ac" opacity=".9"/>
+        <g>
+          <circle cx="52" cy="330" r="8" fill="#e8838f"/><circle cx="52" cy="330" r="3.2" fill="#ffe9a8"/>
+          <circle cx="96" cy="342" r="7" fill="#f2a7b3"/><circle cx="96" cy="342" r="2.8" fill="#fff3e4"/>
+          <circle cx="300" cy="344" r="8" fill="#f7c8c8"/><circle cx="300" cy="344" r="3.2" fill="#d9a441"/>
+          <circle cx="392" cy="334" r="7" fill="#e8838f"/><circle cx="392" cy="334" r="2.8" fill="#ffe9a8"/>
+          <circle cx="486" cy="342" r="8" fill="#f2a7b3"/><circle cx="486" cy="342" r="3.2" fill="#fff3e4"/>
+          <circle cx="532" cy="328" r="7" fill="#fbd9b8"/><circle cx="532" cy="328" r="2.8" fill="#ad3d5f"/>
+        </g>
+        <g stroke="#7a9a5b" stroke-width="3.4" stroke-linecap="round" fill="none" opacity=".8">
+          <path d="M70 348 q3-14 9-20 M78 348 q-2-12-8-18"/>
+          <path d="M340 352 q3-14 9-20 M348 352 q-2-12-8-18"/>
+          <path d="M452 354 q3-14 9-20 M460 354 q-2-12-8-18"/>
+        </g>
+      </g>
+      <!-- aim guide dots: appear as you pull -->
+      <g id="aimDots" fill="#ad3d5f" aria-hidden="true">
+        <circle cx="353" cy="145" r="4"/><circle cx="374" cy="138" r="4.6"/>
+        <circle cx="395" cy="131" r="5.2"/><circle cx="416" cy="124" r="5.8"/>
+        <circle cx="437" cy="117" r="6.4"/>
+      </g>
+      <!-- bow limbs with heart finials -->
+      <path id="bowLimb" d="M116 116 C205 135 243 245 184 314" fill="none" stroke="url(#bowWood)" stroke-width="13" stroke-linecap="round"/>
+      <path id="bowLimbHi" d="M116 116 C196 136 233 243 184 314" fill="none" stroke="#d9a06b" stroke-width="4.5" stroke-linecap="round" opacity=".7"/>
+      <g aria-hidden="true">
+        <path d="M116 104 c-7-9-20-3-17 7 c2 7 11 11 17 16 c6-5 15-9 17-16 c3-10-10-16-17-7Z" fill="#e04f6d" stroke="#7c2746" stroke-width="2.4"/>
+        <path d="M184 302 c-7-9-20-3-17 7 c2 7 11 11 17 16 c6-5 15-9 17-16 c3-10-10-16-17-7Z" fill="#e04f6d" stroke="#7c2746" stroke-width="2.4"/>
+      </g>
+      <rect x="197" y="174" width="18" height="46" rx="9" fill="#65402f" transform="rotate(71 206 197)"/>
+      <rect x="197" y="188" width="18" height="6" fill="#d9a441" transform="rotate(71 206 197)" opacity=".85"/>
+      <polyline id="bowString" points="116,116 150,215 184,314" fill="none" stroke="#fff6ea" stroke-width="3.8" stroke-linejoin="round"/>
+      <!-- dil-wala teer: heart arrowhead, petal fletching -->
       <g id="bowArrow">
-        <line x1="152" y1="150" x2="318" y2="150" stroke="#b5533c" stroke-width="6" stroke-linecap="round"/>
-        <polygon points="318,136 348,150 318,164" fill="#6d5263"/>
-        <path d="M156 150 L132 128 L142 150 L132 172 Z" fill="#e8838f"/>
-        <path d="M170 150 L150 134 L158 150 L150 166 Z" fill="#d9a441"/>
+        <path d="M8 0 C-14 -22 -30 -20 -35 -7 C-22 1 -6 3 8 0Z" fill="#f2a7b3" stroke="#ad3d5f" stroke-width="2"/>
+        <path d="M8 0 C-14 22 -30 20 -35 7 C-22 -1 -6 -3 8 0Z" fill="#f7c8c8" stroke="#ad3d5f" stroke-width="2"/>
+        <path d="M22 0 C6 -16 -6 -15 -10 -6 C0 0 12 2 22 0Z" fill="#f2c66d" stroke="#9a7414" stroke-width="1.8"/>
+        <line x1="0" y1="0" x2="172" y2="0" stroke="#b5533c" stroke-width="6.5" stroke-linecap="round"/>
+        <line x1="6" y1="-1.6" x2="166" y2="-1.6" stroke="#e8a37c" stroke-width="2" stroke-linecap="round"/>
+        <path d="M204 0 C193 -17 175 -22 166 -11 C160 -5 163 3 170 0 C163 -3 160 5 166 11 C175 22 193 17 204 0Z"
+          fill="#e04f6d" stroke="#d9a441" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="180" cy="-6" r="3.2" fill="#fff3e4" opacity=".95"/>
+        <path d="M2 -7 c-4-5-12-2-10 4 c1 4 6 6 10 9 c4-3 9-5 10-9 c2-6-6-9-10-4Z" fill="#e04f6d"/>
       </g>
-      <circle id="stringHandle" cx="150" cy="150" r="17" fill="rgba(255,253,247,.9)" stroke="#d9a441" stroke-width="3.5"/>
-      <text x="150" y="157" text-anchor="middle" font-size="17" fill="#93402c" font-weight="700" pointer-events="none">◀</text>
+      <circle id="stringHandle" cx="150" cy="215" r="18" fill="rgba(255,253,247,.92)" stroke="#d9a441" stroke-width="3.5"/>
+      <text id="stringHandleTxt" x="150" y="222" text-anchor="middle" font-size="17" fill="#ad3d5f" pointer-events="none">♥</text>
     </svg>
     <canvas id="bowPetalCanvas" aria-hidden="true"></canvas>
+    <div id="bowBanner" aria-hidden="true">
+      <span class="bb-big">Happy Birthday,<br><span class="rname">Dost</span>! 🎂</span>
+      <span class="bb-small">💘 Dil phoot gaya!</span>
+    </div>
   </div>
-  <div class="power-wrap" aria-hidden="true"><div id="powerFill"></div></div>
+  <div class="power-wrap" aria-hidden="true"><div id="powerFill"></div><span id="powerHeart">💗</span></div>
+  <p id="bowHint">Dori peeche kheecho… phir chhod do! 🏹</p>
   <div class="bow-actions">
     <button class="btn ghost" id="shootBtn">🏹 Shoot</button>
     <button class="btn wait" id="sBowNext" data-go="s3">🌸 Aage →</button>
   </div>
 </section>
+
 
 <!-- Red thread stitching -->
 <section class="scene" id="sThread">
@@ -2640,10 +2846,15 @@ var previewFinished=false; /* Copy Link panel appears only after preview ends */
 
 /* ================= sound + background music ================= */
 var soundOn=false,actx=null,musicTimer=null,musicStep=0,musicGain=null,lastBuzz=0;
-/* user-supplied background song: silent before the arrow, crossfades in the moment
-   the heart bursts, then plays (looping) till the
-   card ends. It replaces the generated background music from that moment. */
+/* user-supplied background song: silent before the arrow, then starts
+   INSTANTLY — the same frame the heart bursts, at full volume — and
+   plays (looping) till the card ends. No slow fade-in: pehle 1.9s ka
+   crossfade tha, isiliye gaana der se sunai deta tha. Ab gaana aim
+   karte waqt prime ho jata hai (muted play+pause, decoder garam,
+   shuru ki 0.34s khamoshi skip), taaki hit par zero delay ho. */
 var bgSong=null,songWanted=false,songFadeTimer=null,userMuted=false,pendingSongFade=0;
+var songPrimed=false,songPriming=false;
+var SONG_START=0.32; /* file ke shuru ki khamoshi (measured 0.34s) */
 function songEl(){if(!bgSong)bgSong=$("bgSong");return bgSong}
 /* gaana loading-page gate se pura buffer ho jata hai (audio tag ka src) */
 function ensureSongSrc(){
@@ -2652,10 +2863,34 @@ function ensureSongSrc(){
   return el;
 }
 /* gaana loading page par hi pura load ho chuka hota hai; ye sirf safety
-   hai agar preload timeout par ruk gaya ho */
+   hai agar preload timeout par ruk gaya ho. load() tabhi chalao jab
+   download chal hi nahi raha ho — beech me load() buffering RESET
+   kar deta hai, ye bhi der ki ek wajah thi. */
 function warmSong(){
   var el=ensureSongSrc();
-  if(el&&el.readyState<2){try{el.load()}catch(e){}}
+  if(el&&el.readyState===0&&el.networkState!==2){try{el.load()}catch(e){}}
+}
+/* gaana taiyaar karo bina sunaye: muted play+pause se browser ka
+   autoplay unlock + decoder garam ho jata hai, aur playhead khamoshi
+   ke aage khada rehta hai. Hit par sirf unmute+play = turant awaaz. */
+function primeSong(){
+  if(songWanted||songPrimed||songPriming||userMuted)return;
+  var el=ensureSongSrc();if(!el)return;
+  songPriming=true;
+  try{
+    el.muted=true;el.volume=0;
+    if(el.readyState>=1){try{el.currentTime=SONG_START}catch(e){}}
+    var pr=el.play();
+    var done=function(){
+      songPriming=false;songPrimed=true;
+      if(!songWanted){
+        try{el.pause();el.currentTime=SONG_START}catch(e){}
+        el.muted=false;el.volume=.92;
+      }
+    };
+    if(pr&&pr.then)pr.then(done,function(){songPriming=false;el.muted=false});
+    else done();
+  }catch(e){songPriming=false;try{el.muted=false}catch(e2){}}
 }
 function fadeSongTo(target,ms){
   var el=songEl();if(!el)return;
@@ -2669,34 +2904,28 @@ function fadeSongTo(target,ms){
 }
 function playBgSong(){
   var el=ensureSongSrc();if(!el)return;
-  if(el.readyState<2&&!el.dataset.waiting){
-    /* start streaming as soon as the first chunk can play (canplay),
-       not after the whole file downloads — on a slow phone waiting for
-       canplaythrough left a long silent gap at the heart burst */
-    el.dataset.waiting="1";
-    var go=function(){
-      el.removeEventListener("canplay",go);
-      delete el.dataset.waiting;
-      if(songWanted&&!userMuted)playBgSong();
-    };
-    el.addEventListener("canplay",go);
-    setTimeout(function(){if(el.dataset.waiting)go()},4500);
-    try{el.load()}catch(e){}
-    return;
-  }
-  var pr=el.play();
-  if(pendingSongFade){fadeSongTo(.92,pendingSongFade);pendingSongFade=0}
+  /* seedha play(): browser khud stream/buffer sambhalta hai. Pehle
+     readyState ka intezaar + load() reset hota tha — wahi der thi. */
+  el.muted=false;
+  if(el.volume<.9)el.volume=.92;
+  var pr;
+  try{pr=el.play()}catch(e){pr=null}
   if(pr&&pr.catch)pr.catch(function(){
-    /* if the browser wanted a fresher tap, retry on the next one */
+    /* browser ko fresh tap chahiye to agle tap par turant chalao */
     document.addEventListener("pointerdown",function retry(){
       document.removeEventListener("pointerdown",retry);
-      if(songWanted&&!userMuted){songEl().volume=0;songEl().play().catch(function(){});fadeSongTo(.92,1200)}
+      if(songWanted&&!userMuted){
+        var s2=songEl();s2.muted=false;s2.volume=.92;
+        s2.play().catch(function(){});
+      }
     });
   });
 }
 function startBgSong(){
+  var el=songEl();
+  if(songWanted&&el&&!el.paused)return; /* replay burst: gaana dobara shuru nahi */
   songWanted=true;
-  stopMusic(1.9); /* long crossfade: music-box loop melts into the song */
+  stopMusic(.35); /* music-box loop jaldi band, gaana aage */
   if(userMuted)return; /* respect an explicit mute */
   if(!soundOn){
     soundOn=true;
@@ -2705,9 +2934,14 @@ function startBgSong(){
     btn.setAttribute("aria-label","Turn music and sound off");
   }
   ensureAudio();
-  var el=songEl();if(!el)return;
-  el.volume=0;
-  pendingSongFade=1900; /* fade in over the same span the loop fades out */
+  if(!el)return;
+  /* TURANT, poori awaaz me — koi fade-in nahi. Agar prime nahi hua tha
+     to playhead khamoshi ke aage se shuru karo (buffered seek instant). */
+  el.muted=false;
+  el.volume=.92;
+  if(!songPrimed&&el.readyState>=1&&el.currentTime<SONG_START){
+    try{el.currentTime=SONG_START}catch(e){}
+  }
   playBgSong();
 }
 function pauseBgSong(){
@@ -2716,13 +2950,13 @@ function pauseBgSong(){
 function resumeBgSong(){
   if(!songWanted)return;
   var el=songEl();if(!el)return;
+  el.muted=false;el.volume=.92;
   playBgSong();
-  fadeSongTo(.92,900);
 }
 function resetBgSong(){
   songWanted=false;pendingSongFade=0;
   var el=songEl();
-  if(el){el.pause();try{el.currentTime=0}catch(e){}el.volume=.92}
+  if(el){el.pause();try{el.currentTime=SONG_START}catch(e){}el.muted=false;el.volume=.92}
 }
 function ensureAudio(){
   if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
@@ -3920,6 +4154,8 @@ function resetScenes(){
   giftOpened=false;$("giftBtn").classList.remove("unwrap");
   lit=false;$("s2").classList.remove("lit");$("s2next").classList.add("wait");
   blown=false;$("cakeBtn").classList.remove("blown");setFlames3D(true);
+  $("s4").classList.remove("wished");
+  $("wishHint").textContent="Aankhein band karo… dil se wish maango, phir cake dabao 🕯️";
   $("wishMsg").textContent="Make a wish ✨";
   $("s4next").classList.add("wait");$("relightBtn").hidden=true;
   opened={};
@@ -3939,7 +4175,7 @@ function resetScenes(){
   $("midClock").textContent="23:59:57";$("midClock").classList.remove("zero");
   $("sMidNext").classList.add("wait");
   $("dayStamp").classList.remove("in");stamped=false;$("sDayNext").classList.add("wait");
-  resetBow();
+  resetBow(true);
   resetPetalScene();
   stitches=0;setupStitchLines();
   $("threadStage").classList.remove("stitched-all");
@@ -4343,9 +4579,20 @@ $("cakeBtn").addEventListener("click",function(){
   this.classList.add("blown");
   setFlames3D(false);
   if(voiceOn)speak("Wish made! May it all come true, "+D.n+".");
-  if(soundOn){ensureAudio();chime([784,988,1175])}
-  $("wishMsg").textContent="Happy birthday, "+D.n+" ✨";
-  burst(window.innerWidth/2,window.innerHeight*.42,90,10);
+  if(soundOn){ensureAudio();chime([784,988,1175,1568,2093])}
+  buzz([16,30,16]);
+  /* wish orb aasmaan ki taraf, shooting star, stamp aur petals */
+  var s4=$("s4");s4.classList.remove("wished");void s4.offsetWidth;s4.classList.add("wished");
+  $("wishHint").textContent="Wish bhej di gayi hai… zaroor poori hogi ✨💫";
+  var wm=$("wishMsg");
+  wm.textContent="Happy birthday, "+D.n+" ✨";
+  wm.classList.remove("pop");void wm.offsetWidth;wm.classList.add("pop");
+  burst(window.innerWidth/2,window.innerHeight*.42,110,11);
+  petalBurstAt(window.innerWidth/2,window.innerHeight*.42,reduced?10:44);
+  setTimeout(function(){
+    petalBurstAt(window.innerWidth*.24,window.innerHeight*.34,reduced?5:22);
+    petalBurstAt(window.innerWidth*.76,window.innerHeight*.34,reduced?5:22);
+  },reduced?40:260);
   setTimeout(function(){
     $("s4next").classList.remove("wait");
     $("relightBtn").hidden=false;
@@ -4353,6 +4600,8 @@ $("cakeBtn").addEventListener("click",function(){
 });
 $("relightBtn").addEventListener("click",function(){
   blown=false;$("cakeBtn").classList.remove("blown");setFlames3D(true);
+  $("s4").classList.remove("wished");
+  $("wishHint").textContent="Ek aur wish? Aankhein band karo… phir cake dabao 🕯️";
   $("wishMsg").textContent="One more wish? 🎂";
   this.hidden=true;pop();
 });
@@ -4594,7 +4843,7 @@ function onEnter(id){
   if(id==="s5")setTimeout(function(){
     burst(window.innerWidth/2,window.innerHeight*.3,50,8)},450);
   if(id==="sMid")startMidnight();
-  if(id==="sBow"){warmSong();startBowPetals()}
+  if(id==="sBow"){warmSong();primeSong();if(typeof bowShot!=="undefined"&&bowShot)resetBow();startBowPetals()}
   else stopBowPetals();
   /* song starts buffering one scene before the arrow, never on open */
   if(id==="s1")warmSong();
@@ -4654,52 +4903,121 @@ function stampDay(){
   setTimeout(function(){$("sDayNext").classList.remove("wait")},reduced?80:620);
 }
 $("dayStamp").addEventListener("click",stampDay);
-/* ---- bow and arrow: drag the string back, release to shoot ---- */
-var bowShot=false,bowPull=0,bowDragging=false,bowStartX=0,bowAnim=null;
-var BOW_MAX_PULL=96,BOW_MIN_SHOOT=26;
-function updateBow(pull,arrowX){
-  bowPull=pull;
-  var mx=150-pull;
-  $("bowString").setAttribute("points","150,24 "+mx+",150 150,276");
-  var handle=$("stringHandle");
-  handle.setAttribute("cx",mx);
-  var label=handle.nextElementSibling;
-  if(label)label.setAttribute("x",mx);
-  $("bowArrow").setAttribute("transform","translate("+(arrowX===undefined?-pull:arrowX)+",0)");
-  /* limbs bend back toward the archer as the string is drawn */
-  var flex=222-pull*.36;
-  $("bowLimb").setAttribute("d","M150 24 C"+flex+" 84 "+flex+" 216 150 276");
-  var hi=$("bowLimbHi");
-  if(hi)hi.setAttribute("d","M150 24 C"+(flex-8)+" 84 "+(flex-8)+" 216 150 276");
-  var ratio=pull/BOW_MAX_PULL;
-  $("powerFill").style.width=Math.round(ratio*100)+"%";
-  var heart=$("bowHeart");
-  heart.style.animationDuration=(1.15-ratio*.78).toFixed(2)+"s";
+/* ---- bow and arrow v28: petal-heart, dil-wala teer, instant song ----
+   Diagonal shot: bow bottom-left, bada petal-heart top-right. Drag back
+   (any direction away from the heart), release to shoot. The song is
+   primed while aiming and starts the SAME frame the heart bursts. */
+var bowShot=false,bowPull=0,bowDragging=false,bowBusy=false,bowDoneOnce=false;
+var bowStartX=0,bowStartY=0,bowAnim=null,bowMode="heart",bowBurstT=0;
+var BOW_MAX_PULL=104,BOW_MIN_SHOOT=30;
+var BOW_AX=.945,BOW_AY=-.327;              /* aim axis: up-right */
+var BOW_CX=150,BOW_CY=215;                 /* bow centre / string rest */
+var HEART_CX=450,HEART_CY=104;             /* petal-heart centre (param) */
+var bowLastHint="",bowLastTick=0,bowBeatCycle=0;
+function bowHint(txt){
+  if(txt===bowLastHint)return;bowLastHint=txt;
+  var h=$("bowHint");if(h)h.textContent=txt;
 }
-var bowPetals=[],bowPetalRaf=null,bowPointer={x:-9999,y:-9999,vx:0,vy:0,active:false},bowPetalLastT=0;
-function bowHeartTarget(pt){
-  var t=pt.baseT,sn=Math.sin(t),sc=4.55*pt.ring;
-  pt.tx=455+16*sn*sn*sn*sc;
-  pt.ty=138-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*sc;
+function updateBow(pull,flight,droop){
+  bowPull=pull;
+  flight=flight||0;droop=droop||0;
+  var nx=BOW_CX-BOW_AX*pull,ny=BOW_CY-BOW_AY*pull;
+  $("bowString").setAttribute("points","116,116 "+nx.toFixed(1)+","+ny.toFixed(1)+" 184,314");
+  var handle=$("stringHandle");
+  handle.setAttribute("cx",nx);handle.setAttribute("cy",ny);
+  var txt=$("stringHandleTxt");
+  if(txt){txt.setAttribute("x",nx);txt.setAttribute("y",ny+7)}
+  var ax=nx+BOW_AX*flight,ay=ny+BOW_AY*flight+droop*droop*.028;
+  $("bowArrow").setAttribute("transform",
+    "translate("+ax.toFixed(1)+" "+ay.toFixed(1)+") rotate("+(-19.1+droop*.55).toFixed(1)+")");
+  /* limbs flex back toward the archer as the string is drawn */
+  var bulge=78-Math.max(0,pull)*.42;
+  var c1x=BOW_CX+BOW_AX*bulge-19,c1y=BOW_CY+BOW_AY*bulge-55;
+  var c2x=BOW_CX+BOW_AX*bulge+19,c2y=BOW_CY+BOW_AY*bulge+55;
+  $("bowLimb").setAttribute("d","M116 116 C"+c1x.toFixed(1)+" "+c1y.toFixed(1)+" "+
+    c2x.toFixed(1)+" "+c2y.toFixed(1)+" 184 314");
+  var hi=$("bowLimbHi");
+  if(hi)hi.setAttribute("d","M116 116 C"+(c1x-9).toFixed(1)+" "+(c1y+1).toFixed(1)+" "+
+    (c2x-10).toFixed(1)+" "+(c2y-2).toFixed(1)+" 184 314");
+  var ratio=Math.max(0,Math.min(1,pull/BOW_MAX_PULL));
+  $("powerFill").style.width=Math.round(ratio*100)+"%";
+  var ph=$("powerHeart");
+  if(ph){ph.style.left="clamp(11px,"+(ratio*100)+"%,calc(100% - 11px))";
+    ph.textContent=ratio>=.92?"💘":ratio>=.55?"💓":ratio>=.2?"💗":"🤍"}
+  var dots=$("aimDots");
+  if(dots)dots.setAttribute("opacity",bowShot?0:(ratio*.95).toFixed(2));
+  var glow=$("bowGlow");
+  if(glow)glow.setAttribute("opacity",(.72+ratio*.28).toFixed(2));
+  if(!bowShot&&!bowBusy){
+    if(ratio>=.92)bowHint("Bas! Ab chhod do! 💘");
+    else if(ratio>=.55)bowHint("Aur… aur… dil dhak-dhak kar raha hai 💓");
+    else if(ratio>=.18)bowHint("Aur peeche kheecho… 🌸");
+    else if(!bowDragging)bowHint("Dori peeche kheecho… phir chhod do! 🏹");
+  }
+  var tick=Math.floor(ratio*4);
+  if(bowDragging&&tick>bowLastTick){bowLastTick=tick;buzz(7);
+    if(soundOn){ensureAudio();tone(300+tick*130,0,.09,"triangle",.035)}}
+  if(!bowDragging)bowLastTick=0;
+}
+var bowPetals=[],bowAmbient=[],bowTrail=[],bowPetalRaf=null;
+var bowPointer={x:-9999,y:-9999,vx:0,vy:0,active:false},bowPetalLastT=0,bowBeatPh=0;
+var bowHeartSprites=[];
+function makeHeartSprites(){
+  bowHeartSprites=["#e04f6d","#ef7d97","#f2a7b3","#d9a441"].map(function(col){
+    var s=64,cv=document.createElement("canvas");cv.width=cv.height=s*2;
+    var g=cv.getContext("2d");g.translate(s,s);g.scale(s/34,s/34);
+    g.fillStyle=col;g.beginPath();
+    g.moveTo(0,26);
+    g.bezierCurveTo(-30,4,-26,-20,-13,-24);
+    g.bezierCurveTo(-5,-26,0,-20,0,-13);
+    g.bezierCurveTo(0,-20,5,-26,13,-24);
+    g.bezierCurveTo(26,-20,30,4,0,26);
+    g.fill();
+    g.globalAlpha=.75;g.strokeStyle="rgba(124,39,70,.8)";g.lineWidth=2.6;g.stroke();
+    g.globalAlpha=.5;g.fillStyle="#fff3e4";
+    g.beginPath();g.ellipse(-11,-13,5,8,-.5,0,7);g.fill();
+    return cv;
+  });
+}
+function bowHeartTarget(pt,beat){
+  var t=pt.baseT,sn=Math.sin(t),sc=4.55*pt.ring*beat;
+  pt.tx=HEART_CX+16*sn*sn*sn*sc;
+  pt.ty=HEART_CY-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*sc;
+}
+function sizeBowCanvas(){
+  var c=$("bowPetalCanvas");if(!c)return;
+  var stage=$("bowStage"),w=stage.clientWidth||660;
+  var dpr=Math.min(window.DPR||1,1.75);
+  c.width=Math.round(w*dpr);c.height=Math.round(w*360/560*dpr);
+  c._dpr=dpr;c._scale=w/560;
 }
 function startBowPetals(){
   var c=$("bowPetalCanvas");if(!c)return;
   if(!petalSprites.length)makePetalSprites();
-  var stage=$("bowStage"),w=stage.clientWidth||620,h=stage.clientHeight||332;
-  var dpr=Math.min(window.DPR||1,2);
-  c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
-  c._dpr=dpr;c._scale=w/560;
-  var count=reduced?44:124;
-  bowPetals=[];
+  if(!bowHeartSprites.length)makeHeartSprites();
+  sizeBowCanvas();
+  var count=reduced?76:228;
+  bowPetals=[];bowTrail=[];bowMode="heart";bowBurstT=0;
   for(var i=0;i<count;i++){
-    var pt={x:455+(Math.random()-.5)*190,y:138+(Math.random()-.5)*170,
+    var outline=i%20<11; /* zyada petals outline par, baaki dil bhara hua */
+    var pt={x:HEART_CX+(Math.random()-.5)*330,y:HEART_CY+(Math.random()-.5)*270,
       vx:0,vy:0,ang:Math.random()*Math.PI*2,spin:(Math.random()-.5)*.7,
-      baseSpin:(Math.random()-.5)*.6,size:11+Math.random()*11,
-      ci:i%PETAL_COLS.length,alpha:.85+Math.random()*.15,fade:0,
-      baseT:(i/count)*Math.PI*2+(Math.random()-.5)*.14,
-      ring:.8+((i*37)%10)/10*.28,seed:Math.random()*Math.PI*2,
-      smooth:.55+Math.random()*.5,tx:0,ty:0};
-    bowHeartTarget(pt);bowPetals.push(pt);
+      baseSpin:(Math.random()-.5)*.6,
+      size:outline?12+Math.random()*7.5:9+Math.random()*6,
+      ci:i%PETAL_COLS.length,heart:i%7===3,
+      alpha:.88+Math.random()*.12,fade:0,
+      baseT:(i/count)*Math.PI*2+(Math.random()-.5)*.16,
+      ring:outline?.93+Math.random()*.1:Math.sqrt(Math.random())*.86,
+      seed:Math.random()*Math.PI*2,smooth:.5+Math.random()*.45,tx:0,ty:0};
+    bowHeartTarget(pt,1);bowPetals.push(pt);
+  }
+  bowAmbient=[];
+  var amb=reduced?0:26;
+  for(var j=0;j<amb;j++){
+    bowAmbient.push({x:Math.random()*560,y:Math.random()*360,
+      vy:11+Math.random()*19,sway:8+Math.random()*16,ph:Math.random()*7,
+      ang:Math.random()*7,spin:(Math.random()-.5)*1.1,
+      size:7+Math.random()*6,ci:j%PETAL_COLS.length,alpha:.34+Math.random()*.3});
   }
   bowPetalLastT=0;
   if(!bowPetalRaf)bowPetalRaf=requestAnimationFrame(bowPetalLoop);
@@ -4710,8 +5028,16 @@ function stopBowPetals(){
   var c=$("bowPetalCanvas");
   if(c){var g=c.getContext("2d");g&&g.clearRect(0,0,c.width,c.height)}
 }
+function drawBowSprite(g,pt,scale,dpr,alpha){
+  var sz=pt.size,cos=Math.cos(pt.ang),sin=Math.sin(pt.ang);
+  g.setTransform(dpr*scale*cos,dpr*scale*sin,-dpr*scale*sin,dpr*scale*cos,
+    dpr*scale*pt.x,dpr*scale*pt.y);
+  g.globalAlpha=Math.max(0,Math.min(1,alpha));
+  var spr=pt.heart?bowHeartSprites[pt.ci%bowHeartSprites.length]:petalSprites[pt.ci];
+  if(spr)g.drawImage(spr,-sz,-sz,sz*2,sz*2);
+}
 function bowPetalLoop(now){
-  if(currentId!=="sBow"||bowShot){bowPetalRaf=null;return}
+  if(currentId!=="sBow"){bowPetalRaf=null;return}
   bowPetalRaf=requestAnimationFrame(bowPetalLoop);
   var c=$("bowPetalCanvas");if(!c)return;
   var g=c.getContext("2d"),dpr=c._dpr||1,scale=c._scale||1;
@@ -4719,44 +5045,84 @@ function bowPetalLoop(now){
   var dt=Math.min(.05,Math.max(.001,(now-bowPetalLastT)/1000));bowPetalLastT=now;
   var t=now/1000;
   g.setTransform(dpr*scale,0,0,dpr*scale,0,0);
-  g.clearRect(0,0,560,340);
-  var pp=bowPointer,R=104,R2=R*R;
-  var ps=Math.min(900,Math.hypot(pp.vx,pp.vy));
-  for(var i=0;i<bowPetals.length;i++){
-    var pt=bowPetals[i];
-    bowHeartTarget(pt);
-    var tx=pt.tx+Math.sin(t*1.1+pt.seed)*2.4;
-    var ty=pt.ty+Math.cos(t*.95+pt.seed)*2.2;
-    dampPetal(pt,tx,ty,reduced?pt.smooth*.5:pt.smooth,dt);
-    /* pointer stirs the heart: petals scatter, then springs reform it */
-    if(pp.active){
-      var dx=pt.x-pp.x,dy=pt.y-pp.y,d2=dx*dx+dy*dy;
-      if(d2<R2&&d2>.01){
-        var d=Math.sqrt(d2),f=1-d/R;f*=f;
-        var push=(46+ps*.16)*f,swirl=(30+ps*.2)*f;
-        var ux=dx/d,uy=dy/d;
-        pt.vx+=(ux*push-uy*swirl+pp.vx*f*.35)*dt*3;
-        pt.vy+=(uy*push+ux*swirl+pp.vy*f*.35)*dt*3;
-      }
+  g.clearRect(0,0,560,360);
+  /* ambient girte petals — poora scene zinda rehta hai */
+  for(var a=0;a<bowAmbient.length;a++){
+    var am=bowAmbient[a];
+    am.y+=am.vy*dt;am.x+=Math.sin(t*1.3+am.ph)*am.sway*dt;am.ang+=am.spin*dt;
+    if(am.y>378){am.y=-16;am.x=Math.random()*560}
+    if(am.x<-20)am.x=578;if(am.x>580)am.x=-18;
+    drawBowSprite(g,am,scale,dpr,am.alpha);
+  }
+  /* arrow trail hearts */
+  for(var tr=bowTrail.length-1;tr>=0;tr--){
+    var tp=bowTrail[tr];
+    tp.life-=dt*1.9;tp.x+=tp.vx*dt;tp.y+=tp.vy*dt;tp.vy+=46*dt;tp.ang+=tp.spin*dt;
+    if(tp.life<=0){bowTrail.splice(tr,1);continue}
+    drawBowSprite(g,tp,scale,dpr,tp.life*.95);
+  }
+  var ratio=Math.max(0,Math.min(1,bowPull/BOW_MAX_PULL));
+  if(bowMode==="burst"){
+    bowBurstT+=dt;
+    for(var i=0;i<bowPetals.length;i++){
+      var pt=bowPetals[i];
+      pt.vy+=300*dt;
+      pt.vx+=Math.sin(t*7+pt.seed)*130*dt;
+      var drag=Math.exp(-dt*1.15);pt.vx*=drag;pt.vy*=Math.exp(-dt*.35);
+      pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.ang+=pt.spin*dt;
+      if(pt.y>352){pt.y=352;pt.vy*=-.28;pt.vx*=.8;pt.spin*=.6}
+      var fade=bowBurstT<1.5?1:Math.max(0,1-(bowBurstT-1.5)/1.5);
+      drawBowSprite(g,pt,scale,dpr,pt.alpha*fade);
     }
-    pt.fade+=(1-pt.fade)*(1-Math.exp(-dt*2.6));
-    pt.spin+=(pt.baseSpin+pt.vx*.0016-pt.spin)*(1-Math.exp(-dt*2.6));
-    pt.ang+=pt.spin*dt;
-    var sz=pt.size,cos=Math.cos(pt.ang),sin=Math.sin(pt.ang);
-    g.setTransform(dpr*scale*cos,dpr*scale*sin,-dpr*scale*sin,dpr*scale*cos,
-      dpr*scale*pt.x,dpr*scale*pt.y);
-    g.globalAlpha=pt.alpha*pt.fade;
-    g.drawImage(petalSprites[pt.ci],-sz,-sz,sz*2,sz*2);
+  }else{
+    /* dhak-dhak: pull badhne par dil tez dhadakta hai */
+    bowBeatPh+=dt*(1.12+ratio*1.7);
+    var beat=reduced?1:1+.05*Math.pow(Math.abs(Math.sin(bowBeatPh*Math.PI)),5);
+    var cyc=Math.floor(bowBeatPh);
+    if(cyc!==bowBeatCycle){bowBeatCycle=cyc;
+      if(bowDragging&&ratio>.5&&soundOn){ensureAudio();tone(57,0,.16,"sine",.11);buzz(9)}}
+    var pp=bowPointer,R=98,R2=R*R;
+    var ps=Math.min(900,Math.hypot(pp.vx,pp.vy));
+    for(var k=0;k<bowPetals.length;k++){
+      var p2=bowPetals[k];
+      bowHeartTarget(p2,beat);
+      var tx=p2.tx+Math.sin(t*1.15+p2.seed)*2.3;
+      var ty=p2.ty+Math.cos(t*.95+p2.seed)*2.1;
+      dampPetal(p2,tx,ty,reduced?p2.smooth*.5:p2.smooth,dt);
+      if(pp.active&&!bowDragging){
+        var dx=p2.x-pp.x,dy=p2.y-pp.y,d2=dx*dx+dy*dy;
+        if(d2<R2&&d2>.01){
+          var d=Math.sqrt(d2),f=1-d/R;f*=f;
+          var push=(48+ps*.16)*f,swirl=(32+ps*.2)*f;
+          var ux=dx/d,uy=dy/d;
+          p2.vx+=(ux*push-uy*swirl+pp.vx*f*.35)*dt*3;
+          p2.vy+=(uy*push+ux*swirl+pp.vy*f*.35)*dt*3;
+        }
+      }
+      p2.fade+=(1-p2.fade)*(1-Math.exp(-dt*2.8));
+      p2.spin+=(p2.baseSpin+p2.vx*.0016-p2.spin)*(1-Math.exp(-dt*2.6));
+      p2.ang+=p2.spin*dt;
+      drawBowSprite(g,p2,scale,dpr,p2.alpha*p2.fade);
+    }
   }
   g.globalAlpha=1;g.setTransform(1,0,0,1,0,0);
 }
-function resetBow(){
-  bowShot=false;bowDragging=false;
+function resetBow(full){
+  bowShot=false;bowDragging=false;bowBusy=false;bowMode="heart";bowBurstT=0;
+  if(full)bowDoneOnce=false;
   bowPointer.active=false;bowPointer.x=bowPointer.y=-9999;
   if(bowAnim)cancelAnimationFrame(bowAnim);bowAnim=null;
   var heart=$("bowHeart");if(heart)heart.classList.remove("burst");
-  var next=$("sBowNext");if(next)next.classList.add("wait");
+  var banner=$("bowBanner");if(banner)banner.classList.remove("show");
+  ["shockRing","shockRing2"].forEach(function(id){
+    var r=$(id);if(r)r.classList.remove("go")});
+  var arrow=$("bowArrow");if(arrow)arrow.setAttribute("opacity","1");
+  var next=$("sBowNext");
+  if(next)next.classList.toggle("wait",!bowDoneOnce);
+  var sb=$("shootBtn");if(sb)sb.textContent="🏹 Shoot";
+  bowPetals.forEach(function(pt){pt.fade=Math.max(pt.fade,.25)});
   if($("bowString"))updateBow(0,0);
+  bowHint("Dori peeche kheecho… phir chhod do! 🏹");
 }
 function animatePull(to,dur,done){
   if(bowAnim)cancelAnimationFrame(bowAnim);
@@ -4770,53 +5136,109 @@ function animatePull(to,dur,done){
   }
   bowAnim=requestAnimationFrame(frame);
 }
+function weakShot(){
+  if(bowBusy||bowShot)return;bowBusy=true;
+  var startPull=Math.max(bowPull,10),start=performance.now();
+  var dur=reduced?120:520;
+  buzz(12);
+  if(soundOn){ensureAudio();whoosh()}
+  if(bowAnim)cancelAnimationFrame(bowAnim);
+  function frame(now){
+    var t=Math.min(1,(now-start)/dur);
+    var flight=52*Math.sin(Math.min(1,t*1.15)*Math.PI*.62);
+    updateBow(startPull*(1-t),flight,t*t*30);
+    if(t<1){bowAnim=requestAnimationFrame(frame);return}
+    bowAnim=null;bowBusy=false;
+    updateBow(0,0);
+    bowHint("Thoda aur zor se kheecho! 💪🌸");
+    if(soundOn){ensureAudio();tone(330,0,.22,"triangle",.06);tone(262,.13,.3,"triangle",.05)}
+  }
+  bowAnim=requestAnimationFrame(frame);
+}
 function shootBow(){
-  if(bowShot)return;bowShot=true;
-  /* pre-arrow music-box loop keeps playing while the arrow flies;
-     the crossfade into the song happens at the burst below */
-  var startPull=Math.max(bowPull,40),start=performance.now();
-  var dur=reduced?90:430;
+  if(bowShot||bowBusy)return;bowShot=true;bowBusy=true;
+  primeSong(); /* last-moment safety: decoder garam, gaana turant chalega */
+  var startPull=Math.max(bowPull,44),start=performance.now();
+  var dur=reduced?100:305;
   buzz(18);
   if(soundOn){ensureAudio();whoosh()}
   if(bowAnim)cancelAnimationFrame(bowAnim);
   function frame(now){
     var t=Math.min(1,(now-start)/dur);
-    var arrowX=-startPull+(122+startPull)*(t*t);
-    var stringPull=startPull*Math.cos(t*22)*Math.exp(-t*5);
-    updateBow(Math.max(0,stringPull),arrowX);
+    var flight=112*Math.pow(t,1.55);
+    var stringPull=startPull*Math.cos(t*24)*Math.exp(-t*5.5);
+    updateBow(stringPull,flight);
+    /* dil-wala trail: teer ke peeche chhote dil/petals */
+    if(!reduced){
+      var tipX=BOW_CX-BOW_AX*startPull+BOW_AX*(flight+196);
+      var tipY=BOW_CY-BOW_AY*startPull+BOW_AY*(flight+196);
+      bowTrail.push({x:tipX-14,y:tipY+5,vx:-BOW_AX*36+(Math.random()-.5)*36,
+        vy:16+Math.random()*30,ang:Math.random()*7,spin:(Math.random()-.5)*5,
+        size:6.5+Math.random()*5.5,ci:Math.floor(Math.random()*PETAL_COLS.length),
+        heart:Math.random()<.55,life:1});
+      if(bowTrail.length>46)bowTrail.shift();
+    }
     if(t<1){bowAnim=requestAnimationFrame(frame);return}
-    bowAnim=null;updateBow(0,122);
-    startBgSong(); /* heart bursts: loop crossfades into the user's song */
-    stopBowPetals();
+    bowAnim=null;bowBusy=false;bowDoneOnce=true;
+    updateBow(0,112);
+    $("powerFill").style.width="100%";
+    var ph2=$("powerHeart");
+    if(ph2){ph2.style.left="calc(100% - 11px)";ph2.textContent="💘"}
+    /* ===== DIL PHOOTA — GAANA ISI FRAME ME, TURANT ===== */
+    startBgSong();
+    bowMode="burst";bowBurstT=0;
+    bowPetals.forEach(function(pt){
+      var dx=pt.x-HEART_CX,dy=pt.y-(HEART_CY+8);
+      var d=Math.max(14,Math.hypot(dx,dy));
+      var sp=130+Math.random()*270;
+      pt.vx=dx/d*sp+(Math.random()-.5)*70;
+      pt.vy=dy/d*sp-95-Math.random()*80;
+      pt.spin=(Math.random()-.5)*9;pt.fade=1;
+    });
     $("bowHeart").classList.add("burst");
-    buzz([24,40,24]);
+    ["shockRing","shockRing2"].forEach(function(id){
+      var r=$(id);if(r){r.classList.remove("go");void r.getBBox;r.classList.add("go")}});
+    var banner=$("bowBanner");
+    if(banner){banner.classList.remove("show");void banner.offsetWidth;banner.classList.add("show")}
+    buzz([26,42,26]);
     if(soundOn){ensureAudio();heartBurstSound()}
     if(voiceOn)speak("Bullseye! Right in the heart. The petals are flying!");
+    bowHint(userMuted?"Dil phoot gaya! 💘🌸":"Dil phoot gaya — gaana baj gaya! 🎵💘");
     var svg=$("bowSvg").getBoundingClientRect();
-    var hx=svg.left+(455/560)*svg.width,hy=svg.top+(150/300)*svg.height;
-    burst(hx,hy,95,11);
-    petalBurstAt(hx,hy,reduced?14:52);
-    [.12,.3,.5,.7,.88].forEach(function(fx,i){
+    var hx=svg.left+(HEART_CX/560)*svg.width,hy=svg.top+((HEART_CY+8)/360)*svg.height;
+    burst(hx,hy,110,12);
+    petalBurstAt(hx,hy,reduced?14:56);
+    [.1,.28,.46,.64,.82,.94].forEach(function(fx,i){
       setTimeout(function(){
-        petalBurstAt(window.innerWidth*fx,window.innerHeight*(.22+((i*29)%40)/100),reduced?6:26);
-        burst(window.innerWidth*fx,window.innerHeight*.3,36,8);
-      },reduced?30:120+i*130);
+        if(currentId!=="sBow")return;
+        petalBurstAt(window.innerWidth*fx,window.innerHeight*(.2+((i*29)%42)/100),reduced?6:28);
+        burst(window.innerWidth*fx,window.innerHeight*.3,40,8.5);
+      },reduced?30:110+i*125);
     });
-    setTimeout(function(){petalBurstAt(hx,hy,reduced?8:30)},260);
     var next=$("sBowNext");next.classList.remove("wait");
-    setTimeout(function(){next.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"})},80);
+    var sb=$("shootBtn");if(sb)sb.textContent="🏹 Phir se chalao";
+    setTimeout(function(){
+      if(currentId==="sBow")next.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+    },120);
   }
   bowAnim=requestAnimationFrame(frame);
 }
 function autoShoot(){
-  if(bowShot)return;
-  animatePull(84,reduced?60:620,function(){shootBow()});
+  if(bowBusy)return;
+  if(bowShot){ /* phir se: petals wapas dil banein, phir teer chale */
+    resetBow();
+    setTimeout(function(){if(currentId==="sBow"&&!bowShot)autoShoot()},reduced?120:720);
+    return;
+  }
+  primeSong();
+  animatePull(88,reduced?70:600,function(){shootBow()});
 }
 (function(){
   var svg=$("bowSvg");if(!svg)return;
   svg.addEventListener("pointerdown",function(e){
-    if(bowShot)return;
-    bowDragging=true;bowStartX=e.clientX;
+    if(bowShot||bowBusy)return;
+    primeSong(); /* ungli lagte hi gaana taiyaar — hit par zero delay */
+    bowDragging=true;bowStartX=e.clientX;bowStartY=e.clientY;
     try{svg.setPointerCapture(e.pointerId)}catch(err){}
     if(bowAnim)cancelAnimationFrame(bowAnim);
     e.preventDefault();
@@ -4825,7 +5247,7 @@ function autoShoot(){
   if(stage){
     stage.addEventListener("pointermove",function(e){
       var r=svg.getBoundingClientRect();if(!r.width)return;
-      var nx=(e.clientX-r.left)/r.width*560,ny=(e.clientY-r.top)/r.height*300;
+      var nx=(e.clientX-r.left)/r.width*560,ny=(e.clientY-r.top)/r.height*360;
       if(bowPointer.x>-9000){
         bowPointer.vx=(nx-bowPointer.x)*8;
         bowPointer.vy=(ny-bowPointer.y)*8;
@@ -4835,26 +5257,42 @@ function autoShoot(){
     stage.addEventListener("pointerleave",function(){bowPointer.active=false});
   }
   svg.addEventListener("pointermove",function(e){
-    if(!bowDragging||bowShot)return;
+    if(!bowDragging||bowShot||bowBusy)return;
     var scale=svg.getBoundingClientRect().width/560||1;
-    var pull=Math.max(0,Math.min(BOW_MAX_PULL,(bowStartX-e.clientX)/scale));
+    /* peeche kheechna = dil se door: axis par projection, har direction
+       (left, neeche, diagonal) kaam karta hai */
+    var dx=(bowStartX-e.clientX)/scale,dy=(bowStartY-e.clientY)/scale;
+    var pull=Math.max(0,Math.min(BOW_MAX_PULL,(dx*BOW_AX+dy*BOW_AY)*1.2));
     updateBow(pull);
-    if(pull>8&&Math.round(pull)%24===0)buzz(6);
   });
   function release(){
     if(!bowDragging)return;bowDragging=false;
-    if(bowShot)return;
+    if(bowShot||bowBusy)return;
     if(bowPull>=BOW_MIN_SHOOT)shootBow();
+    else if(bowPull>=9)weakShot();
     else animatePull(0,300);
   }
   svg.addEventListener("pointerup",release);
   svg.addEventListener("pointercancel",release);
-  svg.addEventListener("keydown",function(e){
+  function bowKeys(e){
+    if(currentId!=="sBow"||bowShot||bowBusy)return;
+    if(e.target&&e.target.closest&&
+       e.target.closest("button,input,textarea,select"))return;
     if(e.key==="Enter"||e.key===" "){e.preventDefault();autoShoot()}
-    if(e.key==="ArrowLeft"){e.preventDefault();updateBow(Math.min(BOW_MAX_PULL,bowPull+14))}
+    if(e.key==="ArrowLeft"||e.key==="ArrowDown"){
+      e.preventDefault();primeSong();
+      if(bowAnim)cancelAnimationFrame(bowAnim);
+      updateBow(Math.min(BOW_MAX_PULL,bowPull+14))}
     if(e.key==="ArrowRight"&&bowPull>=BOW_MIN_SHOOT){e.preventDefault();shootBow()}
+  }
+  svg.addEventListener("keydown",bowKeys);
+  document.addEventListener("keydown",function(e){
+    if(e.target!==svg)bowKeys(e); /* svg wala bubble double na ho */
   });
   $("shootBtn").addEventListener("click",autoShoot);
+  window.addEventListener("resize",function(){
+    if(currentId==="sBow")sizeBowCanvas();
+  });
 })();
 
 /* ---- red thread stitching: six stitches sew two humans + heart ---- */
@@ -5581,7 +6019,10 @@ addDoodle("#sCats","star","width:42px;right:5%;bottom:18%;animation-delay:.9s");
 addDoodle("#s2","star","width:44px;left:5%;bottom:15%;animation-delay:.5s");
 addDoodle("#sMid","heart","width:48px;right:6%;top:14%");
 addDoodle("#sDay","flower","width:52px;left:5%;top:13%;animation-delay:.7s");
-addDoodle("#sBow","star","width:42px;right:5%;top:13%");
+addDoodle("#sBow","flower","width:48px;left:3%;top:16.5%;animation-delay:.5s");
+addDoodle("#sBow","heart","width:44px;right:4%;bottom:15%;animation-delay:1s");
+addDoodle("#s3","heart","width:46px;right:5%;top:13%;animation-delay:.6s");
+addDoodle("#s4","star","width:44px;left:5%;bottom:15%;animation-delay:.8s");
 addDoodle("#s5","flower","width:50px;left:4%;bottom:15%;animation-delay:.4s");
 addDoodle("#sPhotos","star","width:44px;right:5%;top:13%");
 addDoodle("#sDoor","heart","width:46px;left:5%;top:13%;animation-delay:.9s");
@@ -5600,6 +6041,9 @@ addDoodle("#pinScreen","heart","width:48px;right:6%;bottom:14%;animation-delay:.
     step.appendChild(sp);
   });
   [["#s1","🎁","right:5%;top:13%;--sr:10deg"],
+   ["#sBow","💘","right:5%;top:12%;--sr:10deg;--sd:.4s"],
+   ["#s3","🌸","left:5%;bottom:14%;--sr:-9deg;--sd:.7s"],
+   ["#s4","💫","right:5%;top:12%;--sr:10deg;--sd:.5s"],
    ["#s4","🧁","left:5%;top:12%;--sr:-10deg;--sd:.5s"],
    ["#s6","💌","right:5%;bottom:14%;--sr:8deg;--sd:.8s"],
    ["#sThread","🧵","right:5%;top:13%;--sr:-8deg"],
