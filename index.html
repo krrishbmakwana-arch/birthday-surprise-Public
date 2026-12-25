@@ -1799,6 +1799,73 @@ body.preview-mode .scene{padding-bottom:calc(96px + max(env(safe-area-inset-bott
   #s4.wished #wishStamp{animation:none;opacity:1;transform:rotate(-9deg)}
   #wishMsg.pop{animation:none}
 }
+/* ===== zero-problem loop round: phone + laptop fixes ===== */
+/* heading ki wavy underline neeche wale text ko kaat-ti thi */
+.bstep h2{margin-bottom:14px;text-underline-offset:7px}
+.bstep .bdesc{margin-top:2px}
+/* umar label do line me tootkar dono input alag unchai par the */
+.frow .field label{white-space:nowrap}
+@media(max-width:900px){
+  /* upar wala hissa compact: logo + saare 6 step + form pehli screen par */
+  .bside{padding-top:calc(100px + env(safe-area-inset-top,0px));padding-bottom:12px}
+  .bside h1{display:none}
+  .bside .logo{font-size:18px;margin-bottom:10px}
+  .bside .logo .lg{width:34px;height:34px;font-size:18px}
+  .bstep h2{font-size:26px;padding-right:54px}
+  .frow .field label{font-size:12px;letter-spacing:.07em}
+  .chips{gap:7px}
+  .chip{padding:8px 12px}
+  .reason-row input::placeholder{font-size:14px}
+  .field textarea{height:228px;min-height:228px}
+  /* neeche wala bar choices ke upar tair raha tha: sahi kinare par */
+  body.builder-mode .bnav{bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bmain{padding-bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+/* laptop: sajawat ke gubbare sidebar text ke upar bhaari the */
+@media(min-width:901px){.bside .orb{opacity:.45;transform:scale(.82)}}
+/* ===== loop round 2 + improvement: compact phone, variety, motion ===== */
+.frow{grid-template-columns:1fr 146px}
+.frow .field label{font-size:12.5px;letter-spacing:.07em}
+.cake-opts{perspective:900px}
+.cake-opt svg{animation:cakeFloat 3.6s ease-in-out infinite}
+.cake-opt:nth-child(2) svg{animation-delay:.7s}.cake-opt:nth-child(3) svg{animation-delay:1.3s}.cake-opt:nth-child(4) svg{animation-delay:1.9s}
+@keyframes cakeFloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-6px) rotateX(7deg)}}
+.chip.shuffle{background:var(--plum);color:#fff3e4;border-color:var(--plum)}
+.tap-sticker{position:fixed;z-index:80;pointer-events:none;font-size:19px;line-height:1;will-change:transform,opacity}
+@media(max-width:900px){
+  .bside{padding-top:calc(56px + env(safe-area-inset-top,0px));padding-bottom:10px}
+  .bside .logo{margin-bottom:8px}
+  .bside .doodle{display:none}
+  #stepList{gap:5px}
+  #stepList button{min-height:34px;padding:4px 9px 4px 5px;font-size:11.5px;gap:6px}
+  #stepList button .sn{width:20px;height:20px;font-size:11px}
+  .bmain{padding-top:16px}
+  .bstep .bdesc{margin-bottom:10px}
+  .field{margin-bottom:10px}
+  .field input[type=text],.field input[type=number]{padding:11px 13px}
+  .frow{grid-template-columns:1fr 126px;gap:10px}
+  .frow .field label{font-size:11px;letter-spacing:.04em}
+  .chip-label{margin:12px 0 8px}
+}
+@media(prefers-reduced-motion:reduce){.cake-opt svg{animation:none}}
+/* ===== loop round 3: phone par dono choice row bar ke upar ===== */
+@media(max-width:900px){
+  .bside .logo{font-size:16px;margin-bottom:6px}
+  .bside .logo .lg{width:28px;height:28px;font-size:15px}
+  #stepList{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  #stepList li{min-width:0}
+  #stepList button{width:100%;min-height:40px;font-size:11px;line-height:1.15;padding:4px 6px 4px 4px;gap:5px}
+  #stepList button .sn{width:18px;height:18px;font-size:10.5px}
+  .bprog{margin-bottom:12px}
+  .bstep h2{font-size:24px;margin-bottom:10px}
+  .bstep .bdesc{font-size:13.5px;line-height:1.4;margin-bottom:8px}
+  .field label{margin-bottom:6px}
+  .field input[type=text],.field input[type=number]{padding:10px 12px}
+  .chip-label{margin:10px 0 7px}
+  .chip{min-height:38px}
+  body.builder-mode .bnav{padding:6px}
+  .bnav .btn{min-height:46px;padding:10px 16px}
+}
 </style>
 </head>
 <body>
@@ -1818,13 +1885,6 @@ body.preview-mode .scene{padding-bottom:calc(96px + max(env(safe-area-inset-bott
     <span class="boot-bar" aria-hidden="true"><i id="bootFill"></i></span>
     <span class="boot-pct" id="bootPct">0%</span>
   </span>
-  <ul class="boot-checks" aria-hidden="true">
-    <li data-boot-task="song">🎵 Gaana</li>
-    <li data-boot-task="three">🎂 3D cake</li>
-    <li data-boot-task="cats">🐱 Billiyan</li>
-    <li data-boot-task="fonts">✍️ Likhawat</li>
-  </ul>
-  <p class="boot-hint" id="bootHint">Tab tak cake dabao aur gubbare phodo! 🎈</p>
 </div>
 
 <div id="madeByBar" aria-label="Website made by KRRISH MAKWANA"><span class="mb-star" aria-hidden="true">✦</span><span>Website made by</span><strong>KRRISH MAKWANA</strong><span class="mb-star" aria-hidden="true">✦</span></div>
@@ -1864,11 +1924,11 @@ body.preview-mode .scene{padding-bottom:calc(96px + max(env(safe-area-inset-bott
         <div class="frow">
           <div class="field">
             <label for="inName">Naam *</label>
-            <input type="text" id="inName" maxlength="24" autocomplete="off" value="" placeholder="Jiska birthday hai, uska naam likho">
+            <input type="text" id="inName" maxlength="24" autocomplete="off" value="" placeholder="Naam likho">
           </div>
           <div class="field">
             <label for="inAge">Umar (optional)</label>
-            <input type="number" id="inAge" min="1" max="120" inputmode="numeric" autocomplete="off" value="" placeholder="Umar likho (optional)">
+            <input type="number" id="inAge" min="1" max="120" inputmode="numeric" autocomplete="off" value="" placeholder="Umar">
           </div>
         </div>
         <div class="field">
@@ -3715,11 +3775,7 @@ function showStep(n){
   $("bNext").textContent=n===1?"Let's begin →":n===6?"✓ Ho gaya":"Continue →";
   $("bBack").textContent="← Back";
   $("bNav").style.display=n===6?"none":"flex";
-  if(window.innerWidth<=900){
-    var bm=document.querySelector(".bmain");
-    if(bm&&bm.offsetTop)$("builder").scrollTop=Math.max(0,bm.offsetTop-104);
-    else $("builder").scrollTop=0;
-  }else $("builder").scrollTop=0;
+  $("builder").scrollTop=0; /* phone par bhi upar se: saare step dikhein */
   if(n===2){buildMiniCakes();placeLiveMiniCake()}
   if(n===5)loadExtraFonts(); /* handwriting picker lives on this step */
   if(n===6){
@@ -6464,6 +6520,48 @@ window.addEventListener("pageshow",function(){
       if(!startFromShareParam())requestParentLink();
     },ms);
   });
+
+/* ===== improvement: variety shuffle + tap stickers + Enter = next ===== */
+(function(){
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  var rp=$("reasonPresets");
+  if(rp){var b=document.createElement("button");b.type="button";b.className="chip small shuffle";
+    b.textContent="🎲 Kuch naya bhar do";
+    b.addEventListener("click",function(){
+      var picks=shuffle(REASON_PRESETS).slice(0,5);
+      document.querySelectorAll(".reason-in").forEach(function(inp,i){inp.value=picks[i]||""});
+      pop();var r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,18,5);
+    });rp.insertBefore(b,rp.firstChild);}
+  var lp=$("letterPresets");
+  if(lp){var b2=document.createElement("button");b2.type="button";b2.className="chip small shuffle";
+    b2.textContent="🎲 Random chitthi";
+    b2.addEventListener("click",function(){
+      var name=$("inName").value.trim()||"Dost";
+      var pick=LETTER_PRESETS[Math.floor(Math.random()*LETTER_PRESETS.length)];
+      $("inLetter").value=pick.text(name);pop();
+      var r=b2.getBoundingClientRect();burst(r.left+r.width/2,r.top,18,5);
+    });lp.insertBefore(b2,lp.firstChild);}
+  /* tap par chhote sticker-dil udte hain (motion, bina kaam roke) */
+  if(!reduced)document.addEventListener("pointerdown",function(e){
+    var t=e.target.closest?e.target.closest(".chip,.cake-opt,#stepList button,.sticker"):null;
+    if(!t)return;
+    ["💗","⭐","✨","🎈"].forEach(function(em,i){
+      var sp=document.createElement("span");sp.className="tap-sticker";sp.textContent=em;
+      sp.style.left=(e.clientX-9)+"px";sp.style.top=(e.clientY-9)+"px";
+      document.body.appendChild(sp);
+      var dx=(i-1.5)*34+(Math.random()*16-8),dy=-58-Math.random()*36;
+      sp.animate([{transform:"translate(0,0) scale(.6) rotate(0deg)",opacity:1},
+        {transform:"translate("+dx+"px,"+dy+"px) scale(1.15) rotate("+(dx>0?24:-24)+"deg)",opacity:0}],
+        {duration:780,easing:"cubic-bezier(.22,1,.36,1)"}).onfinish=function(){sp.remove()};
+    });
+  },{passive:true});
+  /* step 1 me Enter = aage badho (aasan) */
+  ["inName","inAge","inFrom1"].forEach(function(id){
+    var el=$(id);if(el)el.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){e.preventDefault();$("bNext").click()}
+    });
+  });
+})();
 })();
 })();
 </script>
