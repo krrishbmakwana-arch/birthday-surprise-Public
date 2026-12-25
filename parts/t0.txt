@@ -4584,7 +4584,10 @@ function preloadPhotos(){
     bootTimeout(12000)
   ]);
 }
-var AUTHOR_SRCS=["__MUSE_ASSET_0__","__MUSE_ASSET_1__","__MUSE_ASSET_2__","__MUSE_ASSET_3__","__MUSE_ASSET_10__","__MUSE_ASSET_13__","__MUSE_ASSET_9__","__MUSE_ASSET_14__","__MUSE_ASSET_15__","__MUSE_ASSET_16__","__MUSE_ASSET_17__","__MUSE_ASSET_18__","__MUSE_ASSET_19__","__MUSE_ASSET_20__","__MUSE_ASSET_21__","__MUSE_ASSET_12__","__MUSE_ASSET_22__","__MUSE_ASSET_23__","__MUSE_ASSET_24__","__MUSE_ASSET_11__","__MUSE_ASSET_4__","__MUSE_ASSET_5__","__MUSE_ASSET_6__"];
+/* order wahi jo Author page par pehle dikhta hai: gol main photo,
+   teen hero, kone wale, beech wali strips, phir gallery — taaki
+   page khulte hi upar ki photos taiyaar milein, khaali na dikhein */
+var AUTHOR_SRCS=["__MUSE_ASSET_9__","__MUSE_ASSET_4__","__MUSE_ASSET_5__","__MUSE_ASSET_6__","__MUSE_ASSET_3__","__MUSE_ASSET_1__","__MUSE_ASSET_10__","__MUSE_ASSET_11__","__MUSE_ASSET_2__","__MUSE_ASSET_12__","__MUSE_ASSET_0__","__MUSE_ASSET_13__","__MUSE_ASSET_14__","__MUSE_ASSET_15__","__MUSE_ASSET_16__","__MUSE_ASSET_17__","__MUSE_ASSET_18__","__MUSE_ASSET_19__","__MUSE_ASSET_20__","__MUSE_ASSET_21__","__MUSE_ASSET_22__","__MUSE_ASSET_23__","__MUSE_ASSET_24__"];
 /* ek saath saari files phone par bheed/lag banati thi — chhoti line
    (queue) me load karo: loading wala khel bhi smooth, sab taiyaar bhi */
 function bootQueue(items,limit,worker,onProgress){
@@ -4622,11 +4625,24 @@ function preloadAuthor(){
   },function(f){bootSetTask("author",f)}).then(function(){bootSetTask("author",1)});
   return authorPreloadPromise;
 }
-function hydrateAuthorImgs(){
-  /* data-src wali Author photos asal src par: background taiyaari ke
-     baad ya Author page khulte hi (lazy = screen par aane wali pehle) */
-  document.querySelectorAll("#authorPage img[data-src]").forEach(function(im){
-    im.src=im.getAttribute("data-src");im.removeAttribute("data-src");
+function hydrateAuthorImgs(force){
+  /* data-src wali Author photos asal src par. GALTI thi: background
+     taiyaari ke baad photos lazy + low-priority par hi reh jaati thi,
+     isliye Author page khulte hi khaali jagah dikhti thi, photos nahi.
+     Ab page khulte hi (force) upar dikhne wali photos eager + high
+     priority par turant aati hain, gallery scroll par aati hai par
+     low-priority par nahi atki rehti. Pehle se lagi par tooti hui
+     photo ek baar phir mangayi jati hai. */
+  document.querySelectorAll("#authorPage img").forEach(function(im,i){
+    if(force){
+      im.loading=i<14?"eager":"lazy";
+      try{im.fetchPriority=i<8?"high":"auto"}catch(e){}
+    }
+    var ds=im.getAttribute("data-src");
+    if(ds){im.src=ds;im.removeAttribute("data-src")}
+    else if(force&&im.getAttribute("src")&&im.complete&&!im.naturalWidth){
+      var s=im.getAttribute("src");im.removeAttribute("src");im.src=s;
+    }
   });
 }
 var VOICE_KEYS=["welcome","s1","s2","s3","s4","s5","sphotos","s6","s7","smid","sday","sbow","sthread","sdoor","sbouquet","scats","s8","s9","lights","wish","midnight","heart","stitched","ready"];
@@ -4747,9 +4763,11 @@ function preloadBackground(){
   },1200);
   whenIdle(function(){preloadThree()},2500);
   if(!saveData){
+    /* Author photos jaldi peeche taiyaar shuru: der se shuru hone par
+       page khulne tak photos aati hi nahi thi aur khaali dikhta tha */
     whenIdle(function(){
-      preloadAuthor().then(hydrateAuthorImgs);
-    },4000);
+      preloadAuthor().then(function(){hydrateAuthorImgs()});
+    },1500);
   }
   whenIdle(function(){warmRender()},6000);
 }
@@ -7668,7 +7686,8 @@ $("fcReplay").addEventListener("click",function(){resetFinalCard();pop();var t=d
   });
   paintAuthorVoice();
   function openAuthor(){
-    if(typeof hydrateAuthorImgs==="function")hydrateAuthorImgs();
+    /* photos turant dikhein: lazy/low par chhodne se khaali dikhti thi */
+    if(typeof hydrateAuthorImgs==="function")hydrateAuthorImgs(true);
     page.classList.add("open");page.setAttribute("aria-hidden","false");
     document.body.classList.add("author-open");
     authorVoiceOn=false;paintAuthorVoice();stopSpeak();
@@ -7778,6 +7797,8 @@ $("fcReplay").addEventListener("click",function(){resetFinalCard();pop();var t=d
       lbIdx=0,lbTrigger=null;
   function paintLB(){
     var it=LB[lbIdx],lm=window.__langMode||"hinglish";
+    lbImg.loading="eager";try{lbImg.fetchPriority="high"}catch(e){}
+    lbImg.removeAttribute("data-src");
     lbImg.src=it.src;
     lbCap.textContent=it[lm]||it.hinglish;
     lbCount.textContent=(lbIdx+1)+" / "+LB.length;
