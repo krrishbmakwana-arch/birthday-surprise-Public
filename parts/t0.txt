@@ -3608,11 +3608,11 @@ body{overscroll-behavior:none}
 
 <!-- Photos · Memory lane -->
 <section class="scene" id="sPhotos">
-  <p class="eyebrow reveal" style="color:#f2b8a0" id="photoEyebrow">Author ki photos 👑</p>
-  <h2 class="reveal" style="--d:.1s" id="photoTitle">Made by <em>KRRISH MAKWANA</em></h2>
+  <p class="eyebrow reveal" style="color:#f2b8a0" id="photoEyebrow">Memory lane</p>
+  <h2 class="reveal" style="--d:.1s" id="photoTitle">Our favourite <em>moments</em></h2>
   <figure class="polaroid reveal" style="--d:.25s" id="polaroid" tabindex="0" role="button" aria-label="Agli photo dekho">
-    <img id="photoImg" src="__MUSE_ASSET_9__" alt="Author KRRISH MAKWANA ki photo" fetchpriority="high">
-    <figcaption id="photoCap">Author KRRISH MAKWANA 👑</figcaption>
+    <img id="photoImg" src="__MUSE_ASSET_8__" alt="Tumhari pyaari yaad wali photo" fetchpriority="high">
+    <figcaption id="photoCap">A favourite moment ❤️</figcaption>
   </figure>
   <div class="photo-dots" id="photoDots"></div>
   <button class="btn reveal" style="--d:.4s" data-go="s7">One last letter →</button>
@@ -6056,7 +6056,7 @@ document.querySelectorAll("#fontPresets .chip").forEach(function(ch){
    else is refused, and thumbs are built with DOM APIs, never innerHTML,
    so a crafted value can never break out into markup/script */
 function safePhotoSrc(src){
-  return (typeof src==="string"&&(/^(data:image\/(png|jpe?g|gif|webp|avif|bmp);base64,[A-Za-z0-9+/=]+|assets\/author-[a-z0-9-]+\.(jpg|webp))$/.test(src)))?src:null;
+  return (typeof src==="string"&&(/^(data:image\/(png|jpe?g|gif|webp|avif|bmp);base64,[A-Za-z0-9+/=]+)$/.test(src)))?src:null;
 }
 function renderPhotos(){
   var grid=$("photoGrid");
@@ -6725,7 +6725,8 @@ $("backBtn").addEventListener("click",function(){
   if(curIdx>0)go(order[curIdx-1])});
 $("s5next").addEventListener("click",function(){go("s6")});
 $("s6next").addEventListener("click",function(){
-  go("sPhotos")}); /* photo scene hamesha: upload nahi to Author ki photos */
+  /* customer ki photos hain tabhi memory lane, warna seedha chitthi */
+  go((typeof photos!=="undefined"&&photos.length)?"sPhotos":"s7")});
 
 /* ---- apply data to scenes ---- */
 function applyData(d){
@@ -7303,21 +7304,18 @@ $("s5").addEventListener("pointermove",function(e){
 /* ---- photos · memory lane ---- */
 var photoIdx=0,photoTimer=null,photoSwapTimer=null;
 var PHOTO_CAPS=["A favourite moment ❤️","Look at that smile! 😊","Best days ever ✨","Sweet memories 🌸","Golden moments 🎈","Pure happiness ❤️","Unforgettable! 🎉","Forever favourites 🌟"];
-/* GALTI: final link (story) me upload photos jaati hi nahi thi
-   (photos=[]), isliye photo scene skip ho jata tha aur story me
-   Author ki photo kahin dikhti hi nahi thi. SOLUTION: upload
-   photos hain to wahi, nahi to Author KRRISH MAKWANA ki asli
-   photos story me hi slideshow me dikhengi — hamesha. */
-var STORY_AUTHOR_PHOTOS=["__MUSE_ASSET_9__","__MUSE_ASSET_10__","__MUSE_ASSET_11__","__MUSE_ASSET_12__","__MUSE_ASSET_18__","__MUSE_ASSET_13__","__MUSE_ASSET_22__","__MUSE_ASSET_15__"];
-var AUTHOR_CAPS=["Author KRRISH MAKWANA 👑","Bike ke saath, raat wala style 🏍️","Mehnat wala mirror selfie 🔥","Blazer + bike, royal look 👑","Royal Enfield ke saath 🏍️","Sunglasses + bike = full swag 😎","Sunset wala look 🌇","The Alley ke saamne ✨"];
+/* Author (KRRISH MAKWANA) ki photo kahani/card me NAHI aayegi —
+   wo sirf Author button dabakar Author page khulne par dikhegi.
+   Kahani ke photo hisse me sirf customer ki apni daali hui photos
+   chalengi; customer ne photo nahi daali to ye hissa chhoot jayega
+   (neeche s6next + startPlay ka order wahi sambhalte hain). */
 function storyPhotos(){
-  return (typeof photos!=="undefined"&&photos.length)?photos:STORY_AUTHOR_PHOTOS;
+  return (typeof photos!=="undefined"&&photos.length)?photos:[];
 }
 function paintPhotoHead(){
-  var own=(typeof photos!=="undefined"&&photos.length>0);
   var eb=$("photoEyebrow"),tt=$("photoTitle");
-  if(eb)eb.textContent=own?"Memory lane":"Author ki photos 👑";
-  if(tt)tt.innerHTML=own?'Our favourite <em>moments</em>':'Made by <em>KRRISH MAKWANA</em>';
+  if(eb)eb.textContent="Memory lane";
+  if(tt)tt.innerHTML='Our favourite <em>moments</em>';
 }
 function showPhoto(i){
   var list=storyPhotos();
@@ -7333,8 +7331,7 @@ function showPhoto(i){
     photoIdx=((photoIdx%list.length)+list.length)%list.length;
     var safeSrc=safePhotoSrc(list[photoIdx]);
     if(safeSrc)$("photoImg").src=safeSrc;
-    var own=(typeof photos!=="undefined"&&photos.length>0);
-    $("photoCap").textContent=(own?PHOTO_CAPS:AUTHOR_CAPS)[photoIdx%(own?PHOTO_CAPS:AUTHOR_CAPS).length]+"  ·  "+(photoIdx+1)+"/"+list.length;
+    $("photoCap").textContent=PHOTO_CAPS[photoIdx%PHOTO_CAPS.length]+"  ·  "+(photoIdx+1)+"/"+list.length;
     $("photoDots").innerHTML=list.map(function(_,j){
       return '<i class="'+(j===photoIdx?"on":"")+'"></i>'}).join("");
     pol.classList.remove("fading","swap");void pol.offsetWidth;pol.classList.add("swap");
@@ -7342,6 +7339,10 @@ function showPhoto(i){
 }
 function startPhotos(showFirst){
   stopPhotos();paintPhotoHead();
+  /* customer ki photo turant lage, beech me placeholder na jhalke */
+  var list0=storyPhotos();
+  if(list0.length){var s0=safePhotoSrc(list0[photoIdx%list0.length]);
+    if(s0)$("photoImg").src=s0}
   if(showFirst!==false)showPhoto(photoIdx);
   if(storyPhotos().length>1&&!reduced)
     photoTimer=setInterval(function(){showPhoto(photoIdx+1)},2200);
@@ -9475,8 +9476,9 @@ function refreshFinaleCode(){
    for the recipient the card simply ends after fireworks + name. */
 function startPlay(){
   /* bina paid lock: purane link bhi band nahi honge */
-  order=["s2","sMid","s1","sBow","s3","sDay","s4","s5","s6","sPhotos",
-    "s7","sThread","sDoor","sBouquet","sCats","s8","s9"];
+  order=["s2","sMid","s1","sBow","s3","sDay","s4","s5","s6"]
+    .concat((typeof photos!=="undefined"&&photos.length)?["sPhotos"]:[])
+    .concat(["s7","sThread","sDoor","sBouquet","sCats","s8","s9"]);
   applyData(D);
   preloadPhotos(); /* photos pehle decode, scene me turant dikhein */
   refreshFinaleCode();
