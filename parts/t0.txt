@@ -61,7 +61,7 @@ html.has-card body{background:radial-gradient(700px 520px at 50% 38%,#33203f 0%,
   text-align:center;padding:24px;opacity:1;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;
   background:radial-gradient(560px 380px at 85% -5%,#fbd9b8 0%,transparent 62%),
     radial-gradient(520px 420px at -10% 105%,#f7c8c8 0%,transparent 60%),var(--cream);
-  animation:bootFailsafe .4s ease 7s forwards;transition:opacity .45s ease,transform .45s ease}
+  transition:opacity .45s ease,transform .45s ease}
 /* loading screen par hi har scene/step/Author page ek baar chhupkar
    paint (render) ho jata hai — andar khulte hi koi pehli-baar wala
    lag/jhatka nahi, phone par bhi laptop par bhi */
@@ -2865,6 +2865,42 @@ html.has-card #boot p{text-shadow:0 1px 0 rgba(26,15,34,.9),0 0 14px rgba(26,15,
 @media(max-width:430px){#musicPanel{right:8px;top:calc(104px + env(safe-area-inset-top,0px))}}
 @media(prefers-reduced-motion:reduce){#musicPanel{transform:none}}
 
+/* ===== round 55: loading par pehle Select Your Song =====
+   Page khulte hi loading screen par gaana chuno — dabate hi wahi
+   background me chalega; teer lagte hi purana wala gaana bajega. Gaana
+   chune bina page nahi khulta (Koi music nahi bhi ek choice hai). */
+#boot{justify-content:safe center;overflow-y:auto;gap:10px;
+  padding-top:calc(18px + env(safe-area-inset-top,0px));
+  padding-bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#boot .boot-stage{width:150px;height:104px}
+#boot .boot-cake{font-size:54px}
+#bootSongPick{position:relative;z-index:3;width:min(520px,94vw);text-align:center;
+  background:rgba(255,253,247,.96);color:var(--plum);border:2.5px dashed rgba(173,61,95,.6);
+  border-radius:26px 10px 24px 12px/12px 24px 10px 26px;
+  box-shadow:0 18px 38px rgba(61,36,54,.28);padding:14px 14px 12px}
+#bootSongPick h2{font-family:var(--hand);font-size:32px;line-height:1;color:var(--rust-dark)}
+#bootSongPick .bsp-sub{font-size:13.5px;line-height:1.45;color:var(--plum-soft);margin:5px auto 11px;max-width:42ch}
+.bsp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bsp-opt{display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;min-height:52px;
+  background:#fff6ea;border:2px dashed rgba(173,61,95,.5);border-radius:14px;padding:7px 11px;color:#3d2436;
+  transition:transform .18s,background .18s,border-color .18s}
+.bsp-opt:hover{transform:translateY(-2px);border-color:var(--gold)}
+.bsp-opt:active{transform:scale(.97)}
+.bsp-opt .bsp-name{font-weight:700;font-size:15px;line-height:1.25}
+.bsp-opt .bsp-desc{font-size:11.5px;line-height:1.3;color:#6d4356}
+.bsp-opt.on{background:linear-gradient(135deg,#e8838f,#ad3d5f);border-style:solid;border-color:#7c2746;color:#fff;
+  box-shadow:0 10px 22px rgba(173,61,95,.4)}
+.bsp-opt.on .bsp-desc{color:#ffe3ea}
+.bsp-opt.wide{grid-column:1/-1;align-items:center;text-align:center}
+.bsp-opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:380px){.bsp-opt .bsp-name{font-size:14px}#bootSongPick h2{font-size:29px}}
+@media(max-height:640px){#boot .boot-stage{height:78px}#boot .boot-cake{font-size:42px}
+  #bootSongPick{padding:10px 12px}.bsp-opt{min-height:46px}}
+@media(prefers-reduced-motion:reduce){.bsp-opt{transition:none}.bsp-opt:hover{transform:none}}
+/* loading + gaana chunne tak bhasha patti nahi — wo cake dhak rahi
+   thi; gaana chunte hi page khulega aur patti wapas aa jayegi */
+body:has(#boot:not(.done)) #langBar{display:none!important}
+
 /* ===== round 42: bhasha sirf Step 1 first page par =====
    Uske baad (step 2-6, card scenes, PIN, Author) teen option
    kahin nahi dikhenge; chuni bhasha poori website par chalegi. */
@@ -3199,11 +3235,24 @@ body{overscroll-behavior:none}
     <span class="boot-cake" aria-hidden="true">🎂</span>
     <span class="boot-shadow" aria-hidden="true"></span>
   </button>
-  <p>Loading ho rahi hai, thodi der ruk jaiye<span class="boot-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
+  <p id="bootMsg">Loading ho rahi hai, thodi der ruk jaiye<span class="boot-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
   <span class="boot-progress">
     <span class="boot-bar" aria-hidden="true"><i id="bootFill"></i></span>
     <span class="boot-pct" id="bootPct">0%</span>
   </span>
+  <div id="bootSongPick" role="group" aria-label="Select Your Song — pehle apna gaana chuno">
+    <h2>🎵 Select Your Song</h2>
+    <p class="bsp-sub">Pehle apna gaana chuno — dabate hi wahi background me chalega, teer lagte hi purana wala gaana bajega 💘</p>
+    <div class="bsp-grid">
+      <button type="button" class="bsp-opt on" data-music="soft" aria-pressed="true"><span class="bsp-name">🎹 Halki dhun</span><span class="bsp-desc">piano + music-box, shaant</span></button>
+      <button type="button" class="bsp-opt" data-music="party" aria-pressed="false"><span class="bsp-name">🎉 Khushi dhun</span><span class="bsp-desc">tez, party wali khushi</span></button>
+      <button type="button" class="bsp-opt" data-music="stars" aria-pressed="false"><span class="bsp-name">✨ Taare dhun</span><span class="bsp-desc">dheemi, chamakti taare jaisi</span></button>
+      <button type="button" class="bsp-opt" data-music="song" aria-pressed="false"><span class="bsp-name">🎂 Birthday gaana</span><span class="bsp-desc">poora gaana, abhi se</span></button>
+      <button type="button" class="bsp-opt" data-music="circe" aria-pressed="false"><span class="bsp-name">🌙 Circe gaana</span><span class="bsp-desc">naya English gaana, poora</span></button>
+      <button type="button" class="bsp-opt" data-music="tap" aria-pressed="false"><span class="bsp-name">👆 Sirf tap awaaz</span><span class="bsp-desc">music band, tap chalu</span></button>
+      <button type="button" class="bsp-opt wide" data-music="off" aria-pressed="false"><span class="bsp-name">🔇 Koi music nahi</span><span class="bsp-desc">sab band, bilkul shaant</span></button>
+    </div>
+  </div>
 </div>
 
 <div id="langBar" role="group" aria-label="Bhasha chuno — Language / भाषा">
@@ -3235,7 +3284,7 @@ body{overscroll-behavior:none}
   <button type="button" class="mp-opt" data-music="circe" aria-pressed="false"><span class="mp-name">🌙 Circe gaana</span><span class="mp-desc">Zak Azoury — naya English gaana, poora abhi se</span></button>
   <button type="button" class="mp-opt" data-music="tap" aria-pressed="false"><span class="mp-name">👆 Sirf tap awaaz</span><span class="mp-desc">music band, dabane ki awaaz chalu</span></button>
   <button type="button" class="mp-opt" data-music="off" aria-pressed="false"><span class="mp-name">🔇 Koi music nahi</span><span class="mp-desc">sab band, bilkul shaant</span></button>
-  <p class="mp-note">Halki / Khushi / Taare dhun me dil khulne par birthday gaana bajega — Circe chuno to wahi gaana chalega 💘</p>
+  <p class="mp-note">Teer lagte hi purana birthday gaana bajega — Circe sirf background me chalega 💘</p>
 </div>
 <div id="floaters" aria-label="Tairte hue cake phool sitaare — dabao, maza aayega">
   <button type="button" class="floater" style="left:-12px;top:24%;--fd:6.2s" aria-label="Tairta cake dabao, dil udenge">🎂</button>
@@ -4496,11 +4545,17 @@ var bootTasks={song:0,three:0,cats:0,fonts:0,author:0,voice:0,render:0};
 /* gate ke andar sirf fonts; baaki sab preloadBackground() me */
 var bootWeights={fonts:1}; /* gate me sirf pehli screen ke fonts */
 var bootFinished=false,bootScore=0,bootSpawner=null,bootCtx=null,bootNote=0;
+/* round 55: loading par pehle Select Your Song — bootReady matlab
+   loading poori, bootSongChosen matlab gaana chun liya. Dono ho
+   tabhi page khulega; chuna gaana hi background me chalega. */
+var bootReady=false,bootSongChosen=false;
 function bootSetTask(name,frac){
   bootTasks[name]=Math.max(bootTasks[name]||0,Math.min(1,frac));
   var total=0,k;
   for(k in bootWeights)total+=bootWeights[k]*(bootTasks[k]||0);
-  var pct=Math.min(99,Math.round(total*100)); /* 100% tabhi jab sach me khulne wala ho */
+  /* loading poori (bootReady) ho to 100% pakka — peeche ke kaam
+     use wapas 99% par nahi kheench sakte */
+  var pct=bootReady?100:Math.min(99,Math.round(total*100));
   var fill=$("bootFill"),pctEl=$("bootPct");
   if(fill)fill.style.width=pct+"%";
   if(pctEl)pctEl.textContent=pct+"%";
@@ -4513,6 +4568,15 @@ function bootYield(){return new Promise(function(res){
   requestAnimationFrame(function(){setTimeout(res,0)})})}
 function preloadSong(){
   return new Promise(function(res){
+    /* round 55: chuna gaana pehle se background me baj raha ho to
+       load() use rok/reset kar dega — baj raha ho to chhedo mat.
+       Dhun chuni ho to purana gaana teer ke liye peeche taiyaar
+       hoga, jaisa pehle hota tha. */
+    var el0=(typeof songEl==="function")?songEl():null;
+    if(el0&&!el0.paused){
+      if(typeof warmArrowSong==="function")warmArrowSong();
+      bootSetTask("song",1);res();return;
+    }
     var el=ensureSongSrc();
     if(!el){bootSetTask("song",1);res();return}
     var done=false;
@@ -4867,6 +4931,8 @@ function startBootPlay(){
     bootPopSound();buzz(10);bootAddScore(1);
   });
   boot.addEventListener("pointerdown",function(e){
+    /* gaana chunte waqt pop awaaz chune gaane se takraye nahi */
+    if(e.target&&e.target.closest&&e.target.closest("#bootSongPick"))return;
     bootParticles(e.clientX,e.clientY,["💗","✨","❤️"],5);
     bootPopSound();
   });
@@ -4876,7 +4942,19 @@ function startBootPlay(){
   }
 }
 function finishBoot(){
-  var b=$("boot");if(!b||bootFinished)return;bootFinished=true;
+  var b=$("boot");if(!b||bootFinished)return;
+  /* round 55: loading poori ho gayi par gaana nahi chuna — page
+     abhi nahi khulega, pehle Select Your Song se gaana chuno.
+     Gaana dabate hi (chooseBootSong) yahi finishBoot chalega. */
+  if(!bootSongChosen){
+    bootReady=true;
+    ["song","three","cats","fonts","author","voice","render"].forEach(function(k){bootSetTask(k,1)});
+    var fill0=$("bootFill"),pct0=$("bootPct"),msg0=$("bootMsg");
+    if(fill0)fill0.style.width="100%";if(pct0)pct0.textContent="100%";
+    if(msg0)msg0.textContent="Taiyaar hai! Pehle apna gaana chuno 🎵👇";
+    return;
+  }
+  bootFinished=true;
   if(bootSpawner){clearInterval(bootSpawner);bootSpawner=null}
   ["song","three","cats","fonts","author","voice","render"].forEach(function(k){bootSetTask(k,1)});
   var cake=$("bootCake");
@@ -4993,7 +5071,18 @@ var SONG_TRACKS={
   birthday:{src:"__MUSE_ASSET_7__",start:0.32},
   circe:{src:"__MUSE_ASSET_25__",start:0.24}
 };
-function wantedSongKey(){return selMusic==="circe"?"circe":"birthday"}
+/* round 55 (user correction): chuna gaana sirf background me —
+   teer lagte hi purana wala birthday gaana hi bajega, Circe
+   background me chuna ho tab bhi. arrowSong teer ke baad true. */
+var arrowSong=false,arrowSongWarmed=false;
+function wantedSongKey(){return arrowSong?"birthday":(selMusic==="circe"?"circe":"birthday")}
+function warmArrowSong(){
+  /* Circe background me baj raha ho to purana birthday gaana
+     peeche cache me taiyaar kar lo, teer par bina der baje */
+  if(arrowSongWarmed||selMusic!=="circe"||!window.fetch)return;
+  arrowSongWarmed=true;
+  try{fetch(SONG_TRACKS.birthday.src).then(function(r){return r.arrayBuffer()}).catch(function(){})}catch(e){}
+}
 function songStart(){return SONG_TRACKS[wantedSongKey()].start}
 function songEl(){if(!bgSong)bgSong=$("bgSong");return bgSong}
 /* chuna gaana khulne ke baad peeche buffer hota hai; dusra gaana
@@ -5016,6 +5105,7 @@ function ensureSongSrc(){
    download chal hi nahi raha ho — beech me load() buffering RESET
    kar deta hai, ye bhi der ki ek wajah thi. */
 function warmSong(){
+  warmArrowSong();
   var el=ensureSongSrc();
   if(el&&el.readyState===0&&el.networkState!==2){try{el.load()}catch(e){}}
 }
@@ -5106,7 +5196,7 @@ function resumeBgSong(){
   playBgSong();
 }
 function resetBgSong(){
-  songWanted=false;pendingSongFade=0;
+  songWanted=false;pendingSongFade=0;arrowSong=false;
   var el=songEl();
   if(el){el.pause();try{el.currentTime=songStart()}catch(e){}el.muted=false;el.volume=.92}
 }
@@ -5350,7 +5440,9 @@ window.__tryOpeningMusic=startOpeningMusic;
 ["pointerdown","keydown"].forEach(function(ev){
   document.addEventListener(ev,function(e){
     if(userMuted||songWanted||musicTimer)return;
-    if(e.target&&e.target.closest&&e.target.closest("#soundBtn,#musicPanel"))return;
+    /* round 55: loading par cake/gubbara dabane se gaana khud nahi
+       chalega — pehle Select Your Song se chunna hoga */
+    if(e.target&&e.target.closest&&e.target.closest("#soundBtn,#musicPanel,#boot"))return;
     startOpeningMusic();
   },true);
 });
@@ -5369,7 +5461,9 @@ document.addEventListener("visibilitychange",function(){
 /* round 41: music options — dabate hi preview sunegi, choice
    final link me bhi jayegi (mu), taaki card wahi dhun bajaye */
 function paintMusicOpts(){
-  document.querySelectorAll("#musicPanel .mp-opt").forEach(function(b){
+  /* music panel aur loading wala Select Your Song — dono par
+     chuna gaana ek jaisa dikhega */
+  document.querySelectorAll("#musicPanel .mp-opt,#bootSongPick .bsp-opt").forEach(function(b){
     var on=b.getAttribute("data-music")===selMusic;
     b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));
   });
@@ -5378,6 +5472,7 @@ function setMusicMode(mode,preview){
   if(["soft","party","stars","song","circe","tap","off"].indexOf(mode)<0)mode="soft";
   var changed=mode!==selMusic;
   selMusic=mode;paintMusicOpts();
+  arrowSong=false; /* khud gaana badla to wahi background me chalega */
   if(mode==="off"){
     soundOn=false;userMuted=true;stopMusic(.2);pauseBgSong();setSoundBtnUI(false);
   }else if(mode==="tap"){
@@ -5416,6 +5511,25 @@ function toggleMusicPanel(force){
 $("soundBtn").addEventListener("click",function(){toggleMusicPanel();buzz(8)});
 document.querySelectorAll("#musicPanel .mp-opt").forEach(function(b){
   b.addEventListener("click",function(){setMusicMode(b.getAttribute("data-music"),true)});
+});
+/* ===== round 55: loading par Select Your Song =====
+   Gaana dabate hi wahi background me chal padta hai (setMusicMode
+   preview) aur loading poori ho to page khul jata hai. Chuna gaana
+   background me chalega — teer lagte hi purana wala gaana
+   bajega, jo pehle tha. Builder me yahi choice
+   final link me bhi jayegi (collect ka mu = selMusic). */
+function chooseBootSong(mode){
+  bootSongChosen=true;
+  setMusicMode(mode,true);
+  buzz(12);
+  var msg=$("bootMsg");
+  if(msg)msg.textContent=mode==="off"
+    ?"Theek hai, bina music ke khul raha hai 🔇"
+    :"Gaana lag gaya 🎵 Website khul rahi hai…";
+  if(bootReady)setTimeout(finishBoot,reduced?60:420);
+}
+document.querySelectorAll("#bootSongPick .bsp-opt").forEach(function(b){
+  b.addEventListener("click",function(){chooseBootSong(b.getAttribute("data-music"))});
 });
 document.addEventListener("pointerdown",function(e){
   var panel=$("musicPanel");
@@ -6771,8 +6885,11 @@ function applyData(d){
   selSender=(d.sg==="g"||d.sg==="b")?d.sg:((d.g==="g"||d.g==="b")?d.g:"");
   if(typeof setSender==="function")setSender(selSender);
   if(typeof setGender==="function")setGender(d.g||"");
-  /* round 41: link wali music choice card par pakki */
-  if(typeof setMusicMode==="function")setMusicMode(d.mu||"soft",false);
+  /* round 41: link wali music choice card par pakki.
+     round 55: par loading par khud gaana chuna ho to wahi chalega —
+     PIN khulne par link wali choice use badlegi nahi. Link wali
+     choice sirf Select Your Song par pehle se chuni dikhti hai. */
+  if(typeof setMusicMode==="function"&&!bootSongChosen)setMusicMode(d.mu||"soft",false);
   if(d.lg&&window.__setLang)window.__setLang(d.lg,true); /* link wali language me card khule */
   document.title="Birthday Surprise for "+d.n;
   document.querySelectorAll(".rname").forEach(function(el){el.textContent=d.n});
@@ -8790,7 +8907,11 @@ function shootBow(){
     $("powerFill").style.width="100%";
     var ph2=$("powerHeart");
     if(ph2){ph2.style.left="calc(100% - 11px)";ph2.textContent="💘"}
-    /* ===== DIL KHULA — GAANA ISI FRAME ME, TURANT ===== */
+    /* ===== DIL KHULA — GAANA ISI FRAME ME, TURANT =====
+       round 55 (user correction): loading par chuna gaana sirf
+       background me chalega — teer lagte hi PURANA wala birthday
+       gaana hi bajega, jo pehle tha, Circe chuna ho tab bhi. */
+    arrowSong=true;
     startBgSong();
     bowMode="burst";bowBurstT=0;
     bowPetals.forEach(function(pt){
