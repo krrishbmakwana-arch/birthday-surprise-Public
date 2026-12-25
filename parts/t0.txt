@@ -3278,6 +3278,9 @@ body{overscroll-behavior:none}
 <div id="madeByBar" aria-label="Website made by KRRISH MAKWANA"><span class="mb-star" aria-hidden="true">✦</span><span>Website made by</span><strong>KRRISH MAKWANA</strong><span class="mb-star" aria-hidden="true">✦</span></div>
 <!-- gaana page khulte hi peeche buffer hota hai; pehli baar khulne me rukawat nahi -->
 <audio id="bgSong" src="__MUSE_ASSET_25__" data-track="circe" preload="auto" autoplay loop></audio>
+<!-- round 60: choohon wala Happy Birthday gaana — pehli screen par load nahi,
+     darwaze se pehle wale scene par peeche taiyaar ho jata hai -->
+<audio id="miceSong" src="__MUSE_ASSET_26__" preload="none"></audio>
 <!-- pehli chuni awaaz me record ki gayi narration lines -->
 <audio id="voiceLine" preload="none"></audio>
 <canvas id="sparkles" aria-hidden="true"></canvas>
@@ -5068,6 +5071,12 @@ var selMusic="circe";
    karte waqt prime ho jata hai (muted play+pause, decoder garam,
    shuru ki 0.34s khamoshi skip), taaki hit par zero delay ho. */
 var bgSong=null,songWanted=false,songFadeTimer=null,userMuted=false,pendingSongFade=0;
+/* round 60 (user): choohe Happy Birthday gaayein tab peeche wala
+   gaana/dhun dheemi ho jayegi, gaana khatm hote hi wapas poori.
+   miceDuck true rehne tak har jagah background ki awaaz dheemi
+   wali hi lagegi — beech me gaana badlo tab bhi. */
+var miceDuck=false;
+function bgVolume(){return miceDuck?0.12:0.92}
 var songPrimed=false,songPriming=false;
 /* dono poore gaane ek hi audio player par chalte hain: choice ke
    hisaab se src badalta hai, isliye ek time par ek hi gaana bajta
@@ -5140,7 +5149,7 @@ function primeSong(){
       songPriming=false;songPrimed=true;
       if(!songWanted){
         try{el.pause();el.currentTime=start}catch(e){}
-        el.muted=false;el.volume=.92;
+        el.muted=false;el.volume=bgVolume();
       }
     };
     if(pr&&pr.then)pr.then(done,function(){
@@ -5164,7 +5173,7 @@ function playBgSong(){
   /* seedha play(): browser khud stream/buffer sambhalta hai. Pehle
      readyState ka intezaar + load() reset hota tha — wahi der thi. */
   el.muted=false;
-  if(el.volume<.9)el.volume=.92;
+  el.volume=bgVolume();
   var pr;
   try{pr=el.play()}catch(e){pr=null}
   if(pr&&pr.catch)pr.catch(function(){
@@ -5173,7 +5182,7 @@ function playBgSong(){
       document.removeEventListener("pointerdown",retry);
       if(songWanted&&!userMuted){
         var s2=ensureSongSrc();if(!s2)return;
-        s2.muted=false;s2.volume=.92;
+        s2.muted=false;s2.volume=bgVolume();
         s2.play().catch(function(){});
       }
     });
@@ -5194,7 +5203,7 @@ function startBgSong(){
   /* TURANT, poori awaaz me — koi fade-in nahi. Agar prime nahi hua tha
      to playhead khamoshi ke aage se shuru karo (buffered seek instant). */
   el.muted=false;
-  el.volume=.92;
+  el.volume=bgVolume();
   if(!songPrimed&&el.readyState>=1&&el.currentTime<songStart()){
     try{el.currentTime=songStart()}catch(e){}
   }
@@ -5206,7 +5215,7 @@ function pauseBgSong(){
 function resumeBgSong(){
   if(!songWanted)return;
   var el=ensureSongSrc();if(!el)return;
-  el.muted=false;el.volume=.92;
+  el.muted=false;el.volume=bgVolume();
   playBgSong();
 }
 /* round 58 (user): background music kayam rahe, click par band na
@@ -5226,7 +5235,7 @@ function keepBackgroundMusic(){
 function resetBgSong(){
   songWanted=false;pendingSongFade=0;arrowSong=false;
   var el=songEl();
-  if(el){el.pause();try{el.currentTime=songStart()}catch(e){}el.muted=false;el.volume=.92}
+  if(el){el.pause();try{el.currentTime=songStart()}catch(e){}el.muted=false;el.volume=bgVolume()}
 }
 function ensureAudio(){
   if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
@@ -5422,8 +5431,8 @@ function startMusic(fast){
   musicBar=0;musicNextTime=actx.currentTime+.09;
   var t=actx.currentTime;
   musicGain.gain.cancelScheduledValues(t);
-  musicGain.gain.setValueAtTime(Math.min(musicGain.gain.value,.35),t);
-  musicGain.gain.linearRampToValueAtTime(1,t+(fast?.35:2.4)); /* preview turant, opening halka */
+  musicGain.gain.setValueAtTime(Math.min(musicGain.gain.value,miceDuck?.16:.35),t);
+  musicGain.gain.linearRampToValueAtTime(miceDuck?.16:1,t+(fast?.35:2.4)); /* preview turant, opening halka; choohe gaayein to dheema */
   musicScheduler();
   musicTimer=setInterval(musicScheduler,90);
 }
@@ -5478,16 +5487,21 @@ window.__tryOpeningMusic=startOpeningMusic;
     startOpeningMusic();
   },true);
 });
-var wasSongPlaying=false,wasMusicPlaying=false;
+var wasSongPlaying=false,wasMusicPlaying=false,wasMicePlaying=false;
 document.addEventListener("visibilitychange",function(){
   if(document.hidden){
     var el=songEl();wasSongPlaying=!!(el&&!el.paused);
     wasMusicPlaying=!!musicTimer;
+    var me=$("miceSong");wasMicePlaying=!!(me&&!me.paused);
+    if(me&&!me.paused)me.pause();
     pauseBgSong();if(musicTimer)stopMusic(.15);stopSpeak();
   }else{
+    if(wasMicePlaying&&typeof miceSinging!=="undefined"&&miceSinging&&!userMuted&&selMusic!=="off"){
+      var me2=$("miceSong");if(me2&&me2.paused&&!me2.ended)me2.play().catch(function(){});
+    }
     if(wasSongPlaying&&songWanted&&soundOn&&!userMuted)resumeBgSong();
     else if(wasMusicPlaying&&soundOn&&!userMuted)startMusic();
-    wasSongPlaying=false;wasMusicPlaying=false;
+    wasSongPlaying=false;wasMusicPlaying=false;wasMicePlaying=false;
   }
 });
 /* round 41: music options — dabate hi preview sunegi, choice
@@ -5538,6 +5552,13 @@ function setMusicMode(mode,preview){
          peeche na bajta rahe — dhun hi background me chalegi */
       pauseBgSong();songWanted=false;
     }
+  }
+  /* round 60: choohe ga rahe hon aur "Koi music nahi" chuna to unka
+     gaana bhi rukega; wapas koi gaana/dhun chuna to wahi se chalega,
+     peeche wala gaana tab bhi dheema hi rahega */
+  if(typeof miceSinging!=="undefined"&&miceSinging){
+    var me=$("miceSong");
+    if(me){if(mode==="off")me.pause();else if(me.paused&&!me.ended)me.play().catch(function(){})}
   }
   if(preview&&typeof refreshFinal==="function"&&document.body.classList.contains("builder-mode"))refreshFinal();
 }
@@ -8395,6 +8416,9 @@ function onEnter(id){
   if(id==="s1")warmSong();
   /* cats photo (small webp) warms during the mice song, ready by sCats */
   if(id==="sDoor"||id==="sBouquet"||id==="sCats")loadCatsImg();
+  /* round 60: choohon wala gaana darwaze se ek scene pehle peeche
+     taiyaar — darwaza khulte hi bina der baje, pehli screen halki */
+  if(id==="sThread"||id==="sDoor")warmMiceSong();
   /* Three.js warms on the light stamp scene, so the 3D cake scene that
      follows opens instantly instead of waiting on the CDN */
   if(id==="sDay")whenIdle(function(){loadThree()},1800);
@@ -9297,9 +9321,50 @@ function buildMiceChoir(){
     return '<span class="mini-mouse" style="--mi:'+i+';--mr:'+m[3]+'">'+miniMouseSVG(m[0],m[1],m[2])+'</span>';
   }).join("");
 }
+/* round 60 (user): choohon ke liye poora Happy Birthday gaana laga
+   diya — choohon ki choir awaaz, piano, taal aur aakhir me khushi
+   wali squeak ke saath (__MUSE_ASSET_26__, 15 second).
+   Gaana bajte samay peeche wala background gaana/dhun dheemi ho
+   jayegi taaki choohon ka gaana saaf sune; khatm hote hi peeche
+   wala wapas poori awaaz me chalega. File kisi wajah se na baje to
+   purani squeaky dhun hi bajegi — khamoshi kabhi nahi. */
+var MICE_SONG_MS=15050,MICE_INTRO_MS=920,MICE_BEAT=.46;
+var miceSongEl=null,miceWarmed=false;
+function miceEl(){if(!miceSongEl)miceSongEl=$("miceSong");return miceSongEl}
+function warmMiceSong(){
+  var el=miceEl();if(!el||miceWarmed)return;miceWarmed=true;
+  try{el.preload="auto";el.load()}catch(e){}
+  el.addEventListener("ended",function(){if(miceSinging)finishSinging()});
+}
+function duckBackground(){
+  miceDuck=true;
+  fadeSongTo(0.12,450); /* peeche wala gaana dheema */
+  if(actx&&musicGain&&musicTimer){ /* peeche wali dhun bhi dheemi */
+    var t=actx.currentTime;
+    musicGain.gain.cancelScheduledValues(t);
+    musicGain.gain.setValueAtTime(musicGain.gain.value,t);
+    musicGain.gain.linearRampToValueAtTime(.16,t+.45);
+  }
+}
+function unduckBackground(){
+  if(!miceDuck)return;miceDuck=false;
+  if(!userMuted&&selMusic!=="off"&&selMusic!=="tap")fadeSongTo(0.92,900);
+  if(actx&&musicGain&&musicTimer){
+    var t=actx.currentTime;
+    musicGain.gain.cancelScheduledValues(t);
+    musicGain.gain.setValueAtTime(musicGain.gain.value,t);
+    musicGain.gain.linearRampToValueAtTime(1,t+.9);
+  }
+}
+function stopMiceSong(){
+  var el=miceEl();if(!el)return;
+  try{el.pause();el.currentTime=0}catch(e){}
+}
 function stopSinging(){
   singTimers.forEach(clearTimeout);singTimers=[];
   miceSinging=false;
+  stopMiceSong();
+  unduckBackground(); /* peeche wala gaana wapas poori awaaz me */
   var choir=$("miceChoir");if(choir)choir.classList.remove("singing");
   var wait=$("singWait");if(wait)wait.classList.remove("show");
   var bar=$("singBar");if(bar)bar.style.width="0%";
@@ -9315,7 +9380,10 @@ function showSingWait(){
   var wait=$("singWait");if(wait)wait.classList.add("show");
 }
 function finishSinging(){
+  singTimers.forEach(clearTimeout);singTimers=[];
   miceSinging=false;
+  stopMiceSong();
+  unduckBackground(); /* choohon ka gaana khatm — peeche wala wapas poora */
   var choir=$("miceChoir");if(choir)choir.classList.remove("singing");
   var wait=$("singWait");if(wait)wait.classList.remove("show");
   var bar=$("singBar");if(bar)bar.style.width="0%";
@@ -9359,25 +9427,40 @@ function singHappyBirthday(){
   ensureAudio();
   stopSinging();
   buildMiceChoir();
+  warmMiceSong();
   var choir=$("miceChoir"),notesBox=$("singNotes");
   choir.classList.add("out","singing");
   /* lock the scene until the last note: no Next, no skip */
   showSingWait();
-  /* round 58: choohe gaayein tab bhi background music kayam —
-     dheema ya band bilkul nahi hoga */
-  var beat=.42,elapsed=120;
-  var totalMs=HB_MELODY.reduce(function(a,n){return a+n[1]},0)*beat*1000+120;
-  var t=actx?actx.currentTime+.12:0;
+  /* round 60 (user): peeche wala gaana/dhun dheema, choohon ka
+     Happy Birthday gaana poori awaaz me aage bajega */
+  duckBackground();
+  var totalMs=MICE_SONG_MS,elapsed=MICE_INTRO_MS;
+  /* purani squeaky dhun sirf tab, jab gaana file kisi wajah se na
+     baje — "Koi music nahi" chuna ho to choohe chup-chaap naachenge,
+     jaise pehle hota tha */
+  var squeakFallback=function(){
+    if(!actx||userMuted||selMusic==="off")return;
+    var t=actx.currentTime+MICE_INTRO_MS/1000;
+    HB_MELODY.forEach(function(note){
+      var dur=note[1]*MICE_BEAT;
+      squeakTone(note[0],t,dur*.96,.11,0);
+      squeakTone(note[0]*1.2599,t+.015,dur*.96,.045,7);
+      squeakTone(note[0]*2,t+.03,dur*.9,.028,-6);
+      t+=dur;
+    });
+  };
+  var el=miceEl();
+  if(el&&!userMuted&&selMusic!=="off"){
+    try{
+      el.pause();el.currentTime=0;el.volume=1;
+      var pr=el.play();
+      if(pr&&pr.catch)pr.catch(function(){if(miceSinging)squeakFallback()});
+    }catch(e){squeakFallback()}
+  }else if(!el){squeakFallback()}
+  /* gaane ke suron par hi notes udenge aur bar badhega */
   HB_MELODY.forEach(function(note,i){
-    var freq=note[0],dur=note[1]*beat;
-    /* three little voices: lead, a harmony third above, one an octave
-       squeakier. Even with sound off / no audio the mice still sing
-       visually for the full song, and Next waits for it to finish. */
-    if(actx&&soundOn){
-      squeakTone(freq,t,dur*.96,.11,0);
-      squeakTone(freq*1.2599,t+.015,dur*.96,.045,7);
-      squeakTone(freq*2,t+.03,dur*.9,.028,-6);
-    }
+    var durMs=note[1]*MICE_BEAT*1000;
     (function(ms,idx){
       singTimers.push(setTimeout(function(){
         var bar=$("singBar");
@@ -9394,10 +9477,17 @@ function singHappyBirthday(){
         setTimeout(function(){n.remove()},1800);
       },ms));
     })(elapsed,i);
-    t+=dur;elapsed+=dur*1000;
+    elapsed+=durMs;
   });
-  /* only when the whole song has finished does Next appear */
-  singTimers.push(setTimeout(finishSinging,elapsed+250));
+  /* bar aakhir tak bhi badhta rahe; gaana khatm hote hi (ended) ya
+     is timer par — jo pehle ho — Next aayega aur peeche wala gaana
+     wapas poori awaaz me chalega */
+  [0.86,0.93,0.985].forEach(function(f){
+    singTimers.push(setTimeout(function(){
+      var bar=$("singBar");if(bar)bar.style.width=(f*100)+"%";
+    },totalMs*f));
+  });
+  singTimers.push(setTimeout(finishSinging,totalMs+350));
 }
 function knockDoor(){
   ensureAudio(); /* unlock audio inside the tap so the mice can sing */
