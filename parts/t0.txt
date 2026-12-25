@@ -2862,6 +2862,14 @@ html.has-card #boot p{text-shadow:0 1px 0 rgba(26,15,34,.9),0 0 14px rgba(26,15,
 .mp-opt.on .mp-desc{color:#ffe3ea}
 .mp-opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #musicPanel .mp-note{font-size:12px;color:#6d4356;margin:2px 2px 4px}
+/* round 57 (user): purana birthday gaana teer chhootne tak list me
+   NAHI dikhega — Select Your Song aur music panel dono me chhupa.
+   Teer lagte hi body par old-song-added lagta hai, gaana list me
+   add ho jata hai aur wahi bajta hai. */
+#bootSongPick .bsp-opt[data-music="song"],
+#musicPanel .mp-opt[data-music="song"]{display:none!important}
+body.old-song-added #bootSongPick .bsp-opt[data-music="song"],
+body.old-song-added #musicPanel .mp-opt[data-music="song"]{display:flex!important}
 @media(max-width:430px){#musicPanel{right:8px;top:calc(104px + env(safe-area-inset-top,0px))}}
 @media(prefers-reduced-motion:reduce){#musicPanel{transform:none}}
 
@@ -2897,6 +2905,8 @@ html.has-card #boot p{text-shadow:0 1px 0 rgba(26,15,34,.9),0 0 14px rgba(26,15,
 @media(max-height:640px){#boot .boot-stage{height:78px}#boot .boot-cake{font-size:42px}
   #bootSongPick{padding:10px 12px}.bsp-opt{min-height:46px}}
 @media(prefers-reduced-motion:reduce){.bsp-opt{transition:none}.bsp-opt:hover{transform:none}}
+/* round 56: teer wala stage — ungli kheechne par page scroll nahi hoga */
+#bowStage{touch-action:none}
 /* loading + gaana chunne tak bhasha patti nahi — wo cake dhak rahi
    thi; gaana chunte hi page khulega aur patti wapas aa jayegi */
 body:has(#boot:not(.done)) #langBar{display:none!important}
@@ -3242,13 +3252,13 @@ body{overscroll-behavior:none}
   </span>
   <div id="bootSongPick" role="group" aria-label="Select Your Song — pehle apna gaana chuno">
     <h2>🎵 Select Your Song</h2>
-    <p class="bsp-sub">Pehle apna gaana chuno — dabate hi wahi background me chalega, teer lagte hi purana wala gaana bajega 💘</p>
+    <p class="bsp-sub">🌙 Circe gaana default chuna hai — wahi dabao, ya apna gaana chuno. Dabate hi background me chalega, teer lagte hi ek khaas gaana list me add hokar bajega 💘</p>
     <div class="bsp-grid">
-      <button type="button" class="bsp-opt on" data-music="soft" aria-pressed="true"><span class="bsp-name">🎹 Halki dhun</span><span class="bsp-desc">piano + music-box, shaant</span></button>
+      <button type="button" class="bsp-opt" data-music="soft" aria-pressed="false"><span class="bsp-name">🎹 Halki dhun</span><span class="bsp-desc">piano + music-box, shaant</span></button>
       <button type="button" class="bsp-opt" data-music="party" aria-pressed="false"><span class="bsp-name">🎉 Khushi dhun</span><span class="bsp-desc">tez, party wali khushi</span></button>
       <button type="button" class="bsp-opt" data-music="stars" aria-pressed="false"><span class="bsp-name">✨ Taare dhun</span><span class="bsp-desc">dheemi, chamakti taare jaisi</span></button>
       <button type="button" class="bsp-opt" data-music="song" aria-pressed="false"><span class="bsp-name">🎂 Birthday gaana</span><span class="bsp-desc">poora gaana, abhi se</span></button>
-      <button type="button" class="bsp-opt" data-music="circe" aria-pressed="false"><span class="bsp-name">🌙 Circe gaana</span><span class="bsp-desc">naya English gaana, poora</span></button>
+      <button type="button" class="bsp-opt on" data-music="circe" aria-pressed="true"><span class="bsp-name">🌙 Circe gaana</span><span class="bsp-desc">naya English gaana, poora</span></button>
       <button type="button" class="bsp-opt" data-music="tap" aria-pressed="false"><span class="bsp-name">👆 Sirf tap awaaz</span><span class="bsp-desc">music band, tap chalu</span></button>
       <button type="button" class="bsp-opt wide" data-music="off" aria-pressed="false"><span class="bsp-name">🔇 Koi music nahi</span><span class="bsp-desc">sab band, bilkul shaant</span></button>
     </div>
@@ -3272,19 +3282,19 @@ body{overscroll-behavior:none}
 <div class="chrome">
   <div style="width:44px;height:44px"><button class="icon-btn hidden" id="backBtn" aria-label="Go back">←</button></div>
   <div class="dots" id="dots" aria-hidden="true"></div>
-  <div class="chrome-right"><button class="icon-btn" id="voiceBtn" aria-pressed="false" aria-label="Turn voice narration on" title="Voice narration">🗣️</button><button class="icon-btn" id="soundBtn" aria-haspopup="true" aria-expanded="false" aria-controls="musicPanel" aria-label="Music options kholo" title="Music options">🎵</button></div>
+  <div class="chrome-right"><button class="icon-btn" id="soundBtn" aria-haspopup="true" aria-expanded="false" aria-controls="musicPanel" aria-label="Music options kholo" title="Music options">🌙</button></div>
 </div>
 <div id="musicPanel" role="dialog" aria-label="Music options" hidden>
   <h3>🎵 Music options</h3>
   <p class="mp-sub">Apni pasand ki dhun chuno — dabate hi sunegi 🎧</p>
-  <button type="button" class="mp-opt on" data-music="soft" aria-pressed="true"><span class="mp-name">🎹 Halki dhun</span><span class="mp-desc">piano + music-box, shaant</span></button>
+  <button type="button" class="mp-opt" data-music="soft" aria-pressed="false"><span class="mp-name">🎹 Halki dhun</span><span class="mp-desc">piano + music-box, shaant</span></button>
   <button type="button" class="mp-opt" data-music="party" aria-pressed="false"><span class="mp-name">🎉 Khushi dhun</span><span class="mp-desc">tez, party wali khushi</span></button>
   <button type="button" class="mp-opt" data-music="stars" aria-pressed="false"><span class="mp-name">✨ Taare dhun</span><span class="mp-desc">dheemi, chamakti taare jaisi</span></button>
   <button type="button" class="mp-opt" data-music="song" aria-pressed="false"><span class="mp-name">🎂 Birthday gaana</span><span class="mp-desc">poora gaana abhi se</span></button>
-  <button type="button" class="mp-opt" data-music="circe" aria-pressed="false"><span class="mp-name">🌙 Circe gaana</span><span class="mp-desc">Zak Azoury — naya English gaana, poora abhi se</span></button>
+  <button type="button" class="mp-opt on" data-music="circe" aria-pressed="true"><span class="mp-name">🌙 Circe gaana</span><span class="mp-desc">Zak Azoury — naya English gaana, poora abhi se</span></button>
   <button type="button" class="mp-opt" data-music="tap" aria-pressed="false"><span class="mp-name">👆 Sirf tap awaaz</span><span class="mp-desc">music band, dabane ki awaaz chalu</span></button>
   <button type="button" class="mp-opt" data-music="off" aria-pressed="false"><span class="mp-name">🔇 Koi music nahi</span><span class="mp-desc">sab band, bilkul shaant</span></button>
-  <p class="mp-note">Teer lagte hi purana birthday gaana bajega — Circe sirf background me chalega 💘</p>
+  <p class="mp-note">Teer lagte hi ek khaas gaana list me add hota hai aur wahi bajta hai 💘</p>
 </div>
 <div id="floaters" aria-label="Tairte hue cake phool sitaare — dabao, maza aayega">
   <button type="button" class="floater" style="left:-12px;top:24%;--fd:6.2s" aria-label="Tairta cake dabao, dil udenge">🎂</button>
@@ -3342,11 +3352,6 @@ body{overscroll-behavior:none}
         <div class="chips" id="genderChips">
           <button type="button" class="chip" data-gender="g" aria-pressed="false">👧 Ladki · pink titli 🦋</button>
           <button type="button" class="chip" data-gender="b" aria-pressed="false">👦 Ladka · neela rocket 🚀</button>
-        </div>
-        <p class="chip-label">Aur tum? Card ki awaaz kiski hogi? 🗣️</p>
-        <div class="chips" id="senderChips">
-          <button type="button" class="chip" data-sender="g" aria-pressed="false">👧 Main ladki 🗣️</button>
-          <button type="button" class="chip" data-sender="b" aria-pressed="false">👦 Main ladka 🗣️</button>
         </div>
       </div>
 
@@ -3453,7 +3458,7 @@ body{overscroll-behavior:none}
         <button class="btn ghost" id="bBack" disabled>← Back</button>
         <button class="btn" id="bNext">Let's begin →</button>
       </div>
-      <p class="bnote">🎵 Music options: upar right 🎵 button</p>
+      <p class="bnote">🌙 Music options: upar right 🌙 button — Circe gaana default hai</p>
       <div id="livePreview" role="button" tabindex="0" aria-label="Live preview card, dabao dil udenge">
         <span class="pv-sticker" aria-hidden="true">🎂</span>
         <p class="pv-tag">Tumhara card aisa dikhega</p>
@@ -4825,7 +4830,6 @@ function preloadBackground(){
   whenIdle(function(){
     preloadSong();
     loadExtraFonts();
-    if(!saveData)preloadVoice();
     preloadCats();
     preloadPhotos();
   },1200);
@@ -5044,18 +5048,20 @@ function applyHandFont(id){
   document.querySelectorAll("#fontPresets .chip").forEach(function(ch){
     var on=ch.getAttribute("data-font")===f.id;ch.classList.toggle("on",on);ch.setAttribute("aria-pressed",String(on))});
 }
-var D={n:"Dost",a:"",r:"",g:"",sg:"",ck:"blush",hf:"caveat",mu:"soft",rs:DEFAULT_REASONS.slice(),lt:DEFAULT_LETTER,fr:"Dost",pin:"",pinLen:0};
+var D={n:"Dost",a:"",r:"",g:"",sg:"",ck:"blush",hf:"caveat",mu:"circe",rs:DEFAULT_REASONS.slice(),lt:DEFAULT_LETTER,fr:"Dost",pin:"",pinLen:0};
 var photos=[];           /* dataURLs, preview-only */
 var sharedMode=false;
 var previewFinished=false;var publishOk=true; /* preview muft, link pack se */ /* Copy Link panel appears only after preview ends */
 
 /* ================= sound + background music ================= */
 var soundOn=false,actx=null,musicTimer=null,musicStep=0,musicGain=null,lastBuzz=0;
-/* round 41 + 54: music options — soft/party/stars dhun, birthday
-   gaana, Circe gaana, tap, off. Circe sirf tab load hota hai jab
-   chuna jaye ya final link me wahi choice aaye; warna page halka
-   rehta hai aur birthday gaana pehle jaisa peeche taiyaar hota hai. */
-var selMusic="soft";
+/* round 41 + 54 + 56: music options — soft/party/stars dhun,
+   birthday gaana, Circe gaana, tap, off. User bola: Circe gaana
+   DEFAULT rahe, options bhi rahein. Isliye selMusic ki shuruaat
+   "circe" se hai — Select Your Song aur music panel dono me Circe
+   pehle se chuna dikhega, aur bina badle wahi background me
+   chalega. Teer lagte hi purana wala gaana hi bajega (round 55). */
+var selMusic="circe";
 /* user-supplied background song: silent before the arrow, then starts
    INSTANTLY — the same frame the heart opens, at full volume — and
    plays (looping) till the card ends. No slow fade-in: pehle 1.9s ka
@@ -5073,8 +5079,17 @@ var SONG_TRACKS={
 };
 /* round 55 (user correction): chuna gaana sirf background me —
    teer lagte hi purana wala birthday gaana hi bajega, Circe
-   background me chuna ho tab bhi. arrowSong teer ke baad true. */
-var arrowSong=false,arrowSongWarmed=false;
+   background me chuna ho tab bhi. arrowSong teer ke baad true.
+   round 57 (user): purana gaana teer chhootne tak list me na
+   dikhe; teer ke baad list me add ho aur wahi baje. Ek baar add
+   hua to is page me list me rahega. */
+var arrowSong=false,arrowSongWarmed=false,oldSongAdded=false;
+function addOldSongToList(){
+  if(oldSongAdded)return;oldSongAdded=true;
+  document.body.classList.add("old-song-added");
+  if(typeof paintMusicOpts==="function")paintMusicOpts();
+  if(typeof setSoundBtnUI==="function")setSoundBtnUI(true);
+}
 function wantedSongKey(){return arrowSong?"birthday":(selMusic==="circe"?"circe":"birthday")}
 function warmArrowSong(){
   /* Circe background me baj raha ho to purana birthday gaana
@@ -5194,6 +5209,20 @@ function resumeBgSong(){
   var el=ensureSongSrc();if(!el)return;
   el.muted=false;el.volume=.92;
   playBgSong();
+}
+/* round 58 (user): background music kayam rahe, click par band na
+   ho. Edit / phir-se dabane par music rukega nahi — teer wala
+   purana gaana chhodkar chuna background gaana/dhun bina ruke
+   chalti rahegi. Sirf khud "Koi music nahi / Sirf tap" chuna ho
+   to wahi shaanti rahegi. */
+function keepBackgroundMusic(){
+  arrowSong=false;
+  if(oldSongAdded)document.body.classList.add("old-song-added");
+  if(typeof paintMusicOpts==="function")paintMusicOpts();
+  if(typeof setSoundBtnUI==="function")setSoundBtnUI(true);
+  if(userMuted||selMusic==="off"||selMusic==="tap")return;
+  if(selMusic==="circe"||selMusic==="song"){startBgSong();return}
+  pauseBgSong();songWanted=false;startMusic();
 }
 function resetBgSong(){
   songWanted=false;pendingSongFade=0;arrowSong=false;
@@ -5417,7 +5446,8 @@ function stopMusic(fadeSec){
    gaana waise hi bajta hai jaisa pehle tha — usme koi badlav nahi. */
 function setSoundBtnUI(on){
   var btn=$("soundBtn");if(!btn)return;
-  btn.textContent=selMusic==="off"?"🔇":selMusic==="tap"?"👆":selMusic==="song"?"🎂":selMusic==="circe"?"🌙":"🎵";
+  var eff=(arrowSong&&selMusic!=="off"&&selMusic!=="tap")?"song":selMusic;
+  btn.textContent=eff==="off"?"🔇":eff==="tap"?"👆":eff==="song"?"🎂":eff==="circe"?"🌙":"🎵";
   var open=btn.getAttribute("aria-expanded")==="true";
   btn.setAttribute("aria-label",chromeAria("sound",open));
 }
@@ -5462,17 +5492,24 @@ document.addEventListener("visibilitychange",function(){
    final link me bhi jayegi (mu), taaki card wahi dhun bajaye */
 function paintMusicOpts(){
   /* music panel aur loading wala Select Your Song — dono par
-     chuna gaana ek jaisa dikhega */
+     chuna gaana ek jaisa dikhega. Teer ke baad purana gaana baj
+     raha hai, to list me wahi chuna dikhega (shaanti chuni ho to
+     wahi chuni rahegi). */
+  var eff=(arrowSong&&selMusic!=="off"&&selMusic!=="tap")?"song":selMusic;
   document.querySelectorAll("#musicPanel .mp-opt,#bootSongPick .bsp-opt").forEach(function(b){
-    var on=b.getAttribute("data-music")===selMusic;
+    var on=b.getAttribute("data-music")===eff;
     b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));
   });
 }
 function setMusicMode(mode,preview){
-  if(["soft","party","stars","song","circe","tap","off"].indexOf(mode)<0)mode="soft";
+  if(["soft","party","stars","song","circe","tap","off"].indexOf(mode)<0)mode="circe"; /* galat/khaali choice = default Circe */
+  /* round 57: purana gaana teer se pehle list me hai hi nahi — purane
+     link se bhi aaye to default Circe hi chalega, teer ke baad add hoga */
+  if(mode==="song"&&!oldSongAdded)mode="circe";
   var changed=mode!==selMusic;
-  selMusic=mode;paintMusicOpts();
+  selMusic=mode;
   arrowSong=false; /* khud gaana badla to wahi background me chalega */
+  paintMusicOpts();
   if(mode==="off"){
     soundOn=false;userMuted=true;stopMusic(.2);pauseBgSong();setSoundBtnUI(false);
   }else if(mode==="tap"){
@@ -5595,6 +5632,10 @@ function pickVoice(){
 }
 function authorPageOpen(){return document.body.classList.contains("author-open")}
 function speak(text){
+  /* round 58 (user): ladka/ladki AI voice story se hata di —
+     kahani me ab koi narration nahi bolegi, sirf background
+     music kayam chalega. (Author page ki alag awaaz waise hi hai.) */
+  return;
   if(!voiceOn||!text)return;
   if(authorPageOpen())return; /* Author page par koi awaaz nahi (round 32) */
   var vl=$("voiceLine");if(vl&&!vl.paused)vl.pause();
@@ -5659,8 +5700,8 @@ function playVoiceFile(src,fallbackText){
   if(pr&&pr.catch)pr.catch(function(){});
 }
 function speakKey(key,force){
-  /* force = Step 1 par awaaz sunkar check karna (round 47) —
-     voice button band ho tab bhi chuni awaaz sunegi */
+  /* round 58: story ki AI awaaz hata di — ye hamesha chup rahega */
+  return;
   if(!voiceOn&&!force)return;
   if(authorPageOpen())return; /* Author page par koi awaaz nahi (round 32) */
   var line=VOICE_LINES[key];if(!line)return;
@@ -5686,19 +5727,8 @@ function playAuthorBoyVoice(){
 }
 /* bhasha ya bhejne wala badle to usi awaaz ka set background me
    taiyaar — voice dabate hi turant bolegi, loading lag nahi */
-document.addEventListener("langchange",function(){
-  if(typeof preloadVoice==="function")setTimeout(preloadVoice,400);
-});
-$("voiceBtn").addEventListener("click",function(){
-  voiceOn=!voiceOn;
-  this.classList.toggle("on",voiceOn);
-  this.setAttribute("aria-label",chromeAria("voice",voiceOn));this.setAttribute("aria-pressed",String(voiceOn));
-  if(voiceOn){
-    ensureAudio();chime([784,1047]);
-    if(document.body.classList.contains("play-mode"))narrate(currentId);
-    else speakKey("welcome");
-  }else stopSpeak();
-});
+/* round 58: voice button story se hata diya — background music hi
+   kayam chalega, click par band nahi hoga */
 if(window.speechSynthesis&&speechSynthesis.onvoiceschanged!==undefined)
   speechSynthesis.onvoiceschanged=function(){pickVoice()};
 
@@ -5866,8 +5896,6 @@ function setSender(g){
   if(typeof updateLivePreview==="function")updateLivePreview();
   /* Round 46: bhejne wala badla to usi ladka/ladki awaaz ka set
      (chuni bhasha me) background me taiyaar ho jaye */
-  if(selSender&&typeof preloadVoice==="function")
-    setTimeout(preloadVoice,400);
 }
 document.querySelectorAll("#senderChips .chip").forEach(function(ch){
   ch.addEventListener("click",function(){
@@ -6104,21 +6132,21 @@ function updateLivePreview(){
       girl:"👧 pink titli final card",boy:"👦 neela rocket final card",
       sg:"👧 ladki awaaz 🗣️",sb:"👦 ladka awaaz 🗣️",cake:" cake 🎂",ready:"% taiyaar",
       next:["Naam likho, dil bharna shuru hoga 💗","Apna naam likho ✍️","Rishta chuno ❤️",
-        "Ladka ya ladki chuno 🎮","Apni awaaz chuno — ladki ya ladka 🗣️",
+        "Ladka ya ladki chuno 🎮",
         "Paanch wajahen bharo 🎈","Chitthi likho 💌"],
       done:"Sab taiyaar hai — surprise banao! 🎉"},
     en:{name:"Write a name…",fromYou:"— from you ❤️",from:"",fromPre:"— from ",
       girl:"👧 pink butterfly final card",boy:"👦 blue rocket final card",
       sg:"👧 girl voice 🗣️",sb:"👦 boy voice 🗣️",cake:" cake 🎂",ready:"% ready",
       next:["Write the name, hearts will start filling 💗","Write your name ✍️","Choose the relation ❤️",
-        "Choose boy or girl 🎮","Choose your voice — girl or boy 🗣️",
+        "Choose boy or girl 🎮",
         "Fill the five reasons 🎈","Write the letter 💌"],
       done:"All ready — make the surprise! 🎉"},
     hi:{name:"नाम लिखो…",fromYou:"— तुम्हारी तरफ़ से ❤️",from:" की तरफ़ से ❤️",
       girl:"👧 गुलाबी तितली फ़ाइनल कार्ड",boy:"👦 नीला रॉकेट फ़ाइनल कार्ड",
       sg:"👧 लड़की आवाज़ 🗣️",sb:"👦 लड़का आवाज़ 🗣️",cake:" केक 🎂",ready:"% तैयार",
       next:["नाम लिखो, दिल भरना शुरू होगा 💗","अपना नाम लिखो ✍️","रिश्ता चुनो ❤️",
-        "लड़का या लड़की चुनो 🎮","अपनी आवाज़ चुनो — लड़की या लड़का 🗣️",
+        "लड़का या लड़की चुनो 🎮",
         "पाँच वजहें भरो 🎈","चिट्ठी लिखो 💌"],
       done:"सब तैयार है — सरप्राइज़ बनाओ! 🎉"}
   }[LM]||null;
@@ -6134,8 +6162,6 @@ function updateLivePreview(){
   if(selRel)bits.push(RELT[selRel]||selRel);
   if(selGender==="g")bits.push(LT.girl);
   else if(selGender==="b")bits.push(LT.boy);
-  if(selSender==="g")bits.push(LT.sg);
-  else if(selSender==="b")bits.push(LT.sb);
   bits.push((CAKET[cake.name]||cake.name)+LT.cake);
   $("pvMeta").textContent=bits.join("  ·  ");
   $("pvFrom").textContent=from?((LT.fromPre||"— ")+from+LT.from+(LT.fromPre?" ❤️":"")):LT.fromYou;
@@ -6144,7 +6170,7 @@ function updateLivePreview(){
   var reasonsFilled=0;
   document.querySelectorAll(".reason-in").forEach(function(r){if(r.value.trim())reasonsFilled++});
   var letterEl=$("inLetter");
-  var flags=[!!name,!!from,!!selRel,!!selGender,!!selSender,reasonsFilled>=5,
+  var flags=[!!name,!!from,!!selRel,!!selGender,reasonsFilled>=5,
     !!(letterEl&&letterEl.value.trim().length>=10)];
   var checks=flags.map(function(f,i){return [f,LT.next[i]]});
   var doneN=checks.filter(function(c){return c[0]}).length;
@@ -6889,7 +6915,7 @@ function applyData(d){
      round 55: par loading par khud gaana chuna ho to wahi chalega —
      PIN khulne par link wali choice use badlegi nahi. Link wali
      choice sirf Select Your Song par pehle se chuni dikhti hai. */
-  if(typeof setMusicMode==="function"&&!bootSongChosen)setMusicMode(d.mu||"soft",false);
+  if(typeof setMusicMode==="function"&&!bootSongChosen)setMusicMode(d.mu||"circe",false);
   if(d.lg&&window.__setLang)window.__setLang(d.lg,true); /* link wali language me card khule */
   document.title="Birthday Surprise for "+d.n;
   document.querySelectorAll(".rname").forEach(function(el){el.textContent=d.n});
@@ -8077,6 +8103,8 @@ $("fcReplay").addEventListener("click",function(){resetFinalCard();pop();var t=d
 "poora gaana abhi se":["the full song from the start","पूरा गाना अभी से"],
 "🌙 Circe gaana":["🌙 Circe song","🌙 Circe गाना"],
 "Zak Azoury — naya English gaana, poora abhi se":["Zak Azoury — the new English song, in full from the start","Zak Azoury — नया English गाना, पूरा अभी से"],
+"🌙 Circe gaana default chuna hai — wahi dabao, ya apna gaana chuno. Dabate hi background me chalega, teer lagte hi ek khaas gaana list me add hokar bajega 💘":["🌙 The Circe song is chosen by default — tap it, or pick your own song. It plays in the background right away, and when the arrow lands a special song joins the list and plays 💘","🌙 Circe गाना default चुना है — वही दबाओ, या अपना गाना चुनो। दबाते ही background में चलेगा, तीर लगते ही एक ख़ास गाना list में add होकर बजेगा 💘"],
+"Teer lagte hi ek khaas gaana list me add hota hai aur wahi bajta hai 💘":["When the arrow lands, a special song joins the list and that is what plays 💘","तीर लगते ही एक ख़ास गाना list में add होता है और वही बजता है 💘"],
 "👆 Sirf tap awaaz":["👆 Tap sounds only","👆 सिर्फ़ टैप आवाज़"],
 "music band, dabane ki awaaz chalu":["music off, tap sounds on","संगीत बंद, दबाने की आवाज़ चालू"],
 "🔇 Koi music nahi":["🔇 No music","🔇 कोई संगीत नहीं"],
@@ -8084,7 +8112,7 @@ $("fcReplay").addEventListener("click",function(){resetFinalCard();pop();var t=d
 "Halki / Khushi / Taare dhun me dil khulne par birthday gaana bajega — Circe chuno to wahi gaana chalega 💘":["With the Soft / Happy / Star tune, the birthday song plays when the heart opens — choose Circe and that song plays instead 💘","हल्की / खुशी / तारे धुन में दिल खुलने पर जन्मदिन गाना बजेगा — Circe चुनो तो वही गाना चलेगा 💘"],
 "Music options kholo":["Open music options","संगीत विकल्प खोलो","Music options kholo"],
 "Music options band karo":["Close music options","संगीत विकल्प बंद करो","Music options band karo"],
-"🎵 Music options: upar right 🎵 button":["🎵 Music options: the top-right 🎵 button","🎵 संगीत विकल्प: ऊपर दाएँ 🎵 बटन"],
+"🌙 Music options: upar right 🌙 button — Circe gaana default hai":["🌙 Music options: the top-right 🌙 button — the Circe song is the default","🌙 संगीत विकल्प: ऊपर दाएँ 🌙 बटन — Circe गाना default है"],
 "Round 41: Music options aa gaye — upar right 🎵 button dabao: Halki dhun, Khushi dhun, Taare dhun, Birthday gaana, Sirf tap awaaz, ya Koi music nahi. Dabate hi preview sunegi, choice card-code me bhi jayegi taaki card wahi dhun bajaye. Cake step, phone-ghumao dil page, Thank You card, Author button aur corner English/Hindi/Hindi-English phone + PC phir check 🎵📱💻":["Round 41: Music options are here — tap the top-right 🎵 button: Soft tune, Happy tune, Star tune, Birthday song, Tap sounds only, or No music. Tap to hear a preview, and the choice travels in the card code so the card plays the same tune. Cake step, rotate-phone heart page, Thank You card, Author button and corner English/Hindi/Hindi-English checked again on phone + PC 🎵📱💻","राउंड 41: संगीत विकल्प आ गए — ऊपर दाएँ 🎵 बटन दबाओ: हल्की धुन, खुशी धुन, तारे धुन, जन्मदिन गाना, सिर्फ़ टैप आवाज़, या कोई संगीत नहीं। दबाते ही preview सुनोगे, पसंद कार्ड-कोड में भी जाएगी ताकि कार्ड वही धुन बजाए। केक कदम, फ़ोन-घुमाओ दिल पेज, धन्यवाद कार्ड, लेखक बटन और कोने की English/हिंदी/Hindi-English फ़ोन + PC फिर जाँच 🎵📱💻"],
 "Music options — Halki / Khushi / Taare dhun, Birthday gaana, Circe gaana, Sirf tap awaaz, Koi music nahi; dabate hi preview, choice poore link me bhi 🎵🎧":["Music options — Soft / Happy / Star tune, Birthday song, Circe song, Tap sounds only, No music; tap for a preview, choice travels in the full link too 🎵🎧","संगीत विकल्प — हल्की / खुशी / तारे धुन, जन्मदिन गाना, Circe गाना, सिर्फ़ टैप आवाज़, कोई संगीत नहीं; दबाते ही preview, पसंद पूरे लिंक में भी 🎵🎧"],
 "Round 54: Naya Circe gaana music options me aa gaya — dabate hi preview sunegi, choice final link me bhi jayegi taaki card me wahi gaana baje. Bina chune ye gaana load nahi hota, page pehle jaisa halka rehta hai 🌙🎵":["Round 54: The new Circe song joined the music options — tap to hear a preview, and the choice travels in the final link so the card plays that song. Until it is chosen the song does not load, so the page stays as light as before 🌙🎵","राउंड 54: नया Circe गाना संगीत विकल्पों में आ गया — दबाते ही preview सुनोगे, पसंद final link में भी जाएगी ताकि कार्ड में वही गाना बजे। बिना चुने यह गाना load नहीं होता, page पहले जैसा हल्का रहता है 🌙🎵"],
@@ -8272,8 +8300,8 @@ $("fcReplay").addEventListener("click",function(){resetFinalCard();pop();var t=d
   });
   var again=$("tyAgainBtn");
   if(again)again.addEventListener("click",function(){
-    resetBgSong();resetScenes();go("s2");
-    if(soundOn&&!userMuted)startMusic();
+    resetScenes();go("s2");
+    keepBackgroundMusic(); /* round 58: music kayam, band nahi */
   });
   paint();
 })();
@@ -8340,7 +8368,7 @@ function onEnter(id){
   if(id==="s5")setTimeout(function(){
     burst(window.innerWidth/2,window.innerHeight*.3,50,8)},450);
   if(id==="sMid")startMidnight();
-  if(id==="sBow"){warmSong();primeSong();if(typeof bowShot!=="undefined"&&bowShot)resetBow();startBowPetals()}
+  if(id==="sBow"){warmSong();primeSong();if(typeof bowShot!=="undefined"&&(bowShot||bowBusy))resetBow();startBowPetals()}
   else stopBowPetals();
   /* song starts buffering one scene before the arrow, never on open */
   if(id==="s1")warmSong();
@@ -8407,10 +8435,11 @@ $("dayStamp").addEventListener("click",stampDay);
    phail jaate hain. Gaana aim karte waqt prime hota hai aur dil
    khulte hi usi frame me turant bajta hai. */
 var bowShot=false,bowPull=0,bowDragging=false,bowBusy=false,bowDoneOnce=false;
+var bowBusySince=0,bowDragId=null; /* round 56: atka bow + kaunsi ungli kheech rahi hai */
 var bowStartX=0,bowStartY=0,bowAnim=null,bowMode="heart",bowBurstT=0;
 var bowHeartPlay=false,bowHeartPointerId=null,bowHeartHintAt=0;
 var bowOpenPetals=[],bowOpenRaf=null,bowOpenElapsed=0,bowOpenLastT=0,bowOpenToken=0;
-var BOW_MAX_PULL=52,BOW_MIN_SHOOT=20;
+var BOW_MAX_PULL=52,BOW_MIN_SHOOT=14; /* round 56: thoda kheecho, teer pakka chhootega */
 var BOW_AX=.719,BOW_AY=-.694;              /* aim axis: door bow se beech wale dil tak */
 var BOW_CX=70,BOW_CY=388;                  /* round 50: bow aur door neeche-baayein */
 var HEART_CX=280,HEART_CY=185;             /* petal-dil bilkul beech me (param) */
@@ -8829,7 +8858,7 @@ function startBowOpenCelebration(cx,cy){
 }
 function resetBow(full){
   stopBowOpenCelebration();
-  bowShot=false;bowDragging=false;bowBusy=false;bowMode="heart";bowBurstT=0;
+  bowShot=false;bowDragging=false;bowBusy=false;bowBusySince=0;bowDragId=null;bowMode="heart";bowBurstT=0;
   bowHeartPlay=false;bowHeartPointerId=null;
   var bowScene=$("sBow");if(bowScene)bowScene.classList.remove("heart-play","bow-opening","bow-frame","bow-leaving");
   if(full)bowDoneOnce=false;
@@ -8847,6 +8876,14 @@ function resetBow(full){
   if($("bowString"))updateBow(0,0);
   bowHint("start");
 }
+/* round 56 galti: teer chhoot hi nahi raha tha. Ek wajah ye ho
+   sakti hai ki bowBusy kisi adhoori animation par atka reh jaye
+   (tab badla, frame ruka) — phir har drag/Shoot chup-chaap ruk
+   jata tha. 2.6s se zyada busy = atka hua, reset karke aage badho. */
+function bowStuckReset(){
+  if(bowBusy&&bowBusySince&&Date.now()-bowBusySince>2600){resetBow();return true}
+  return false;
+}
 function animatePull(to,dur,done){
   if(bowAnim)cancelAnimationFrame(bowAnim);
   var from=bowPull,start=performance.now();
@@ -8860,7 +8897,7 @@ function animatePull(to,dur,done){
   bowAnim=requestAnimationFrame(frame);
 }
 function weakShot(){
-  if(bowBusy||bowShot)return;bowBusy=true;
+  if(bowBusy||bowShot)return;bowBusy=true;bowBusySince=Date.now();
   var startPull=Math.max(bowPull,10),start=performance.now();
   var dur=reduced?120:520;
   buzz(12);
@@ -8879,7 +8916,7 @@ function weakShot(){
   bowAnim=requestAnimationFrame(frame);
 }
 function shootBow(){
-  if(bowShot||bowBusy)return;bowShot=true;bowBusy=true;
+  if(bowShot||bowBusy)return;bowShot=true;bowBusy=true;bowBusySince=Date.now();
   primeSong(); /* last-moment safety: decoder garam, gaana turant chalega */
   var startPull=Math.max(bowPull,40),start=performance.now();
   var dur=reduced?100:1180;
@@ -8912,7 +8949,8 @@ function shootBow(){
        background me chalega — teer lagte hi PURANA wala birthday
        gaana hi bajega, jo pehle tha, Circe chuna ho tab bhi. */
     arrowSong=true;
-    startBgSong();
+    addOldSongToList(); /* round 57: purana gaana ab list me add */
+    startBgSong();      /* aur wahi bajega, isi frame me */
     bowMode="burst";bowBurstT=0;
     bowPetals.forEach(function(pt){
       var dx=pt.x-HEART_CX,dy=pt.y-(HEART_CY+8);
@@ -8950,6 +8988,7 @@ function shootBow(){
 window.addEventListener("resize",function(){
   if(currentId==="sBow"&&typeof sizeBowCanvas==="function")sizeBowCanvas()});
 function autoShoot(){
+  bowStuckReset();
   if(bowBusy)return;
   if(bowShot){ /* phir se: petals wapas dil banein, phir teer chale */
     resetBow();
@@ -8986,11 +9025,23 @@ function autoShoot(){
     var now=performance.now();
     if(now-bowHeartHintAt>900){bowHeartHintAt=now;bowHint("play")}
   }
+  /* round 56: pull ka hisaab maaf-daar — baayein ya neeche, jo bhi
+     peeche ki taraf kheecho, dono judta hai, kat-ta nahi. Pehle
+     baayein+upar kheechne par dono hisse ek dusre ko kaat dete the
+     aur teer chhoot-ta hi nahi tha. */
+  function pullFrom(e){
+    var scale=svg.getBoundingClientRect().width/560||1;
+    var dx=(bowStartX-e.clientX)/scale,dy=(bowStartY-e.clientY)/scale;
+    var back=Math.max(0,dx)*BOW_AX+Math.max(0,-dy)*(-BOW_AY);
+    return Math.max(0,Math.min(BOW_MAX_PULL,back*1.35));
+  }
   svg.addEventListener("pointerdown",function(e){
+    bowStuckReset();
     if(bowShot||bowBusy)return;
     primeSong(); /* ungli lagte hi gaana taiyaar — hit par zero delay */
     var pt=bowPoint(e);
     try{svg.setPointerCapture(e.pointerId)}catch(err){}
+    bowStartX=e.clientX;bowStartY=e.clientY;bowDragId=e.pointerId;
     if(isHeartPoint(pt)){
       /* teer se pehle dil interactive hai: yahan bow-drag shuru nahi
          hoga, petals ungli/mouse ke saath naachengi aur wapas dil
@@ -9000,7 +9051,7 @@ function autoShoot(){
       stirHeart(pt,true);pop();buzz(10);
       e.preventDefault();return;
     }
-    bowDragging=true;bowStartX=e.clientX;bowStartY=e.clientY;
+    bowDragging=true;
     if(bowAnim)cancelAnimationFrame(bowAnim);
     e.preventDefault();
   });
@@ -9023,30 +9074,50 @@ function autoShoot(){
       if(!bowHeartPlay)bowPointer.active=false;
     });
   }
-  svg.addEventListener("pointermove",function(e){
-    if(!bowDragging||bowShot||bowBusy)return;
-    var scale=svg.getBoundingClientRect().width/560||1;
-    /* peeche kheechna = dil se door: axis par projection, har direction
-       (left, neeche, diagonal) kaam karta hai */
-    var dx=(bowStartX-e.clientX)/scale,dy=(bowStartY-e.clientY)/scale;
-    var pull=Math.max(0,Math.min(BOW_MAX_PULL,(dx*BOW_AX+dy*BOW_AY)*1.2));
-    updateBow(pull);
+  /* round 56: move window par suno — ungli stage se bahar nikal
+     jaye tab bhi kheechna jaari rahe, aur dil pakad kar peeche
+     kheechne par wahi drag teer wala drag ban jaye (dil se khelna
+     chhote ghumav par waise hi chalta rahega). */
+  window.addEventListener("pointermove",function(e){
+    if(bowShot||bowBusy)return;
+    if(bowHeartPlay&&e.pointerId===bowHeartPointerId){
+      if(pullFrom(e)>=16){
+        bowHeartPlay=false;bowHeartPointerId=null;
+        var scene2=$("sBow");if(scene2)scene2.classList.remove("heart-play");
+        bowDragging=true;bowDragId=e.pointerId;
+        if(bowAnim)cancelAnimationFrame(bowAnim);
+        updateBow(pullFrom(e));
+      }
+      return;
+    }
+    if(!bowDragging)return;
+    if(bowDragId!==null&&e.pointerId!==bowDragId)return;
+    updateBow(pullFrom(e));
   });
   function release(e){
     if(bowHeartPlay&&(!e||e.pointerId===bowHeartPointerId)){
-      bowHeartPlay=false;bowHeartPointerId=null;bowPointer.active=false;
+      bowHeartPlay=false;bowHeartPointerId=null;bowDragId=null;bowPointer.active=false;
       var scene=$("sBow");if(scene)scene.classList.remove("heart-play");
       if(!bowShot&&!bowBusy)bowHint("start");
       return;
     }
-    if(!bowDragging)return;bowDragging=false;
+    if(!bowDragging)return;
+    if(bowDragId!==null&&e&&e.pointerId!==undefined&&e.pointerId!==bowDragId)return;
+    /* round 56: chhodne wali jagah se aakhri pull naapo — tez
+       kheech-chhod me aakhri pointermove chhoot jata tha, pull
+       chhota reh jata tha aur teer nahi chhoot-ta tha. */
+    if(e&&typeof e.clientX==="number")updateBow(pullFrom(e));
+    bowDragging=false;bowDragId=null;
     if(bowShot||bowBusy)return;
     if(bowPull>=BOW_MIN_SHOOT)shootBow();
-    else if(bowPull>=9)weakShot();
+    else if(bowPull>=7)weakShot();
     else animatePull(0,300);
   }
   svg.addEventListener("pointerup",release);
   svg.addEventListener("pointercancel",release);
+  /* ungli stage ke bahar chhoote tab bhi teer chhoote */
+  window.addEventListener("pointerup",release);
+  window.addEventListener("pointercancel",release);
   function bowKeys(e){
     if(currentId!=="sBow"||bowShot||bowBusy)return;
     if(e.target&&e.target.closest&&
@@ -9211,13 +9282,6 @@ function finishSinging(){
   var choir=$("miceChoir");if(choir)choir.classList.remove("singing");
   var wait=$("singWait");if(wait)wait.classList.remove("show");
   var bar=$("singBar");if(bar)bar.style.width="0%";
-  if(songWanted&&soundOn&&songEl()&&!songEl().paused)fadeSongTo(.92,1300);
-  if(musicGain&&soundOn&&actx){
-    var mt2=actx.currentTime;
-    musicGain.gain.cancelScheduledValues(mt2);
-    musicGain.gain.setValueAtTime(musicGain.gain.value,mt2);
-    musicGain.gain.linearRampToValueAtTime(1,mt2+1.2);
-  }
   if(currentId!=="sDoor")return;
   $("backBtn").classList.toggle("hidden",curIdx===0);
   /* the song is over — only NOW does the Next button appear */
@@ -9262,14 +9326,8 @@ function singHappyBirthday(){
   choir.classList.add("out","singing");
   /* lock the scene until the last note: no Next, no skip */
   showSingWait();
-  /* duck the background song/music while the mice sing */
-  if(songWanted&&songEl()&&!songEl().paused)fadeSongTo(.22,450);
-  if(musicGain&&soundOn&&actx){
-    var mt=actx.currentTime;
-    musicGain.gain.cancelScheduledValues(mt);
-    musicGain.gain.setValueAtTime(musicGain.gain.value,mt);
-    musicGain.gain.linearRampToValueAtTime(.22,mt+.4);
-  }
+  /* round 58: choohe gaayein tab bhi background music kayam —
+     dheema ya band bilkul nahi hoga */
   var beat=.42,elapsed=120;
   var totalMs=HB_MELODY.reduce(function(a,n){return a+n[1]},0)*beat*1000+120;
   var t=actx?actx.currentTime+.12:0;
@@ -9643,6 +9701,7 @@ function startPlay(){
   preloadPhotos(); /* photos pehle decode, scene me turant dikhein */
   refreshFinaleCode();
   document.body.className="play-mode"+(sharedMode?"":" preview-mode");
+  if(oldSongAdded)document.body.classList.add("old-song-added");
   currentId="";curIdx=0;
   go("s2");
 }
@@ -9696,21 +9755,21 @@ $("previewBtn").addEventListener("click",function(){
   burst(window.innerWidth/2,window.innerHeight*.35,80,10);
 });
 $("editBtn").addEventListener("click",function(){
-  stopSpeak();stopCake3D();resetBgSong();stopMusic(.5);
+  stopSpeak();stopCake3D(); /* round 58: music kayam, click par band nahi */
   stopPetalScene();stopFireworks();stopPhotos();stopSinging();stopBowPetals();
   letterToken++;if(typing)clearInterval(typing);typing=null;
   if(midTimer)clearInterval(midTimer);midTimer=null;
   currentId="";
   document.body.className="builder-mode";
+  keepBackgroundMusic();
   showStep(6);
   /* round 15: Edit button chhupte hi focus step 6 ki heading par */
   var eh=document.querySelector('.bstep[data-step="6"] h2');
   if(eh){eh.setAttribute("tabindex","-1");eh.focus({preventScroll:true})}
 });
 $("againBtn").addEventListener("click",function(){
-  resetBgSong();
   resetScenes();go("s2");
-  if(soundOn&&!userMuted)startMusic();
+  keepBackgroundMusic(); /* round 58: music kayam, band nahi */
 });
 
 /* ---- PIN lock (recipient): keypad + dots, shake on wrong PIN ---- */
@@ -9942,7 +10001,7 @@ function sanitize(d){
        wahan card wali choice hi awaaz banegi (jaisa pehle chalta tha) */
     sg:(d.sg==="g"||d.sg==="b")?d.sg:((d.g==="g"||d.g==="b")?d.g:""),
     ck:CAKES.some(function(c){return c.id===d.ck})?d.ck:"blush",
-    mu:["soft","party","stars","song","circe","tap","off"].indexOf(d.mu)>=0?d.mu:"soft",
+    mu:["soft","party","stars","song","circe","tap","off"].indexOf(d.mu)>=0?d.mu:"circe", /* bina choice wala link = default Circe */
     hf:HAND_FONTS.some(function(f){return f.id===d.hf})?d.hf:"caveat",
     rs:Array.isArray(d.rs)?d.rs.slice(0,5).map(function(x){return graphemeSlice(String(x),90)}):[],
     lt:graphemeSlice(String(d.lt||""),1200),
@@ -10059,7 +10118,7 @@ function openShared(hit){
   if(hit.blob){
     /* nothing readable until the correct PIN decrypts it */
     encryptedBlob=hit.blob;
-    D={n:"",a:"",r:"",g:"",sg:"",ck:"blush",hf:"caveat",mu:"soft",rs:[],lt:"",fr:"Dost",pin:"",
+    D={n:"",a:"",r:"",g:"",sg:"",ck:"blush",hf:"caveat",mu:"circe",rs:[],lt:"",fr:"Dost",pin:"",
        pinLen:(hit.blob.pinLen===6?6:4)};
     showPinLock(D.pinLen,"");
   }else{
