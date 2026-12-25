@@ -11,18 +11,22 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%278%27%20y%3D%2738%27%20width%3D%2748%27%20height%3D%2716%27%20rx%3D%274%27%20fill%3D%27%23ad3d5f%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%2726%27%20width%3D%2736%27%20height%3D%2714%27%20rx%3D%274%27%20fill%3D%27%23f2a7b3%27%2F%3E%3Cpath%20d%3D%27M14%2030q6%206%2012%200q6%206%2012%200q6%206%2012%200v-4H14z%27%20fill%3D%27%23fff6ea%27%2F%3E%3Crect%20x%3D%2729%27%20y%3D%2712%27%20width%3D%276%27%20height%3D%2714%27%20rx%3D%272%27%20fill%3D%27%23ffd98c%27%2F%3E%3Cpath%20d%3D%27M32%202c3%204%203%207%200%2010c-3-3-3-6%200-10z%27%20fill%3D%27%23f2a65a%27%2F%3E%3Cpath%20d%3D%27M32%2034c-4-3-6-5-5-8c1-2%204-2%205%200c1-2%204-2%205%200c1%203-1%205-5%208z%27%20fill%3D%27%23d95f72%27%2F%3E%3C%2Fsvg%3E">
 <title>Birthday Surprise</title>
-<meta name="description" content="Ek pyaara sa birthday surprise tumhare liye — light jalao, teer chalao, pankhudiyan udao aur aakhir me dil se likhi chitthi padho. Happy Birthday! 🎂💛">
+<meta name="description" content="Ek pyaara sa birthday surprise tumhare liye — light jalao, teer chalao, pankhudiyan udao aur aakhir me dil se likhi chitthi padho. Happy Birthday! 🎂❤️">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Birthday Surprise">
-<meta property="og:description" content="Ek pyaara sa birthday surprise tumhare liye — light jalao, teer chalao, pankhudiyan udao aur aakhir me dil se likhi chitthi padho. Happy Birthday! 🎂💛">
+<meta property="og:description" content="Ek pyaara sa birthday surprise tumhare liye — light jalao, teer chalao, pankhudiyan udao aur aakhir me dil se likhi chitthi padho. Happy Birthday! 🎂❤️">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Birthday Surprise">
-<meta name="twitter:description" content="Ek pyaara sa birthday surprise tumhare liye — Happy Birthday! 🎂💛">
+<meta name="twitter:description" content="Ek pyaara sa birthday surprise tumhare liye — Happy Birthday! 🎂❤️">
 <script>/* final-card link? paint the dark lock/card backdrop instantly,
    before anything else loads — no cream flash on the phone */
 try{if(/[?#&;\/]d=/.test(location.search+location.hash))document.documentElement.className="has-card"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<!-- billiyon ki photo HTML parse hote hi download shuru: loading screen
+     par hi taiyaar, andar scene me der/lag nahi (phone + laptop) -->
+<link rel="preload" as="image" href="__MUSE_ASSET_0__" fetchpriority="high">
 <!-- SAB KUCH pehle load hota hai: saare fonts, gaana, billiyon ki photo
      aur Three.js (3D) — cute interactive loading page tab tak rehta hai
      jab tak sab ready na ho jaye, phir card khulta hai.
@@ -60,7 +64,14 @@ html.has-card body{background:radial-gradient(700px 520px at 50% 38%,#33203f 0%,
   text-align:center;padding:24px;opacity:1;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;
   background:radial-gradient(560px 380px at 85% -5%,#fbd9b8 0%,transparent 62%),
     radial-gradient(520px 420px at -10% 105%,#f7c8c8 0%,transparent 60%),var(--cream);
-  animation:bootFailsafe .4s ease 17s forwards;transition:opacity .45s ease,transform .45s ease}
+  animation:bootFailsafe .4s ease 19s forwards;transition:opacity .45s ease,transform .45s ease}
+/* loading screen par hi har scene/step/Author page ek baar chhupkar
+   paint (render) ho jata hai — andar khulte hi koi pehli-baar wala
+   lag/jhatka nahi, phone par bhi laptop par bhi */
+.boot-warm{opacity:0!important;pointer-events:none!important}
+section.scene.boot-warm{display:flex!important}
+.bstep.boot-warm{display:block!important}
+#authorPage.boot-warm{display:block!important}
 html.has-card #boot{background:radial-gradient(700px 520px at 50% 38%,#33203f 0%,var(--dark) 70%);color:#f6e8dc}
 @keyframes bootFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 #boot.done{opacity:0!important;transform:scale(1.06);animation:none;pointer-events:none}
@@ -118,9 +129,9 @@ html.has-card #boot .boot-hint{color:#f2b8a0!important}
   animation:bootFloat 1.8s ease-out infinite}
 html.has-card #boot .boot-hearts i{color:#f2a7b3}
 #boot .boot-hearts i:nth-child(1){left:14px;font-size:17px;animation-delay:0s}
-#boot .boot-hearts i:nth-child(2){left:34px;font-size:12px;animation-delay:.45s;color:var(--gold)}
+#boot .boot-hearts i:nth-child(2){left:34px;font-size:12px;animation-delay:.45s;color:#ef7d97}
 #boot .boot-hearts i:nth-child(3){right:32px;font-size:13px;animation-delay:.9s}
-#boot .boot-hearts i:nth-child(4){right:12px;font-size:18px;animation-delay:1.35s;color:var(--gold)}
+#boot .boot-hearts i:nth-child(4){right:12px;font-size:18px;animation-delay:1.35s;color:#e04f6d}
 @keyframes bootFloat{0%{transform:translateY(8px) scale(.7) rotate(-8deg);opacity:0}
   25%{opacity:1}100%{transform:translateY(-46px) scale(1.1) rotate(10deg);opacity:0}}
 #boot p{margin:0;font-size:17.5px;font-weight:600;letter-spacing:.02em;color:var(--plum-soft)}
@@ -412,7 +423,7 @@ body.pin-mode #pinScreen{display:flex}
   background:var(--rust);color:#ffe9dc;display:grid;place-items:center;font-size:14px;box-shadow:0 5px 12px rgba(181,83,60,.45);z-index:2}
 .env .num{position:absolute;right:8px;bottom:5px;font-family:var(--hand);font-size:19px;color:var(--rust);z-index:2}
 .env.opened{opacity:.72}
-.env.opened .heart{background:var(--gold)}
+.env.opened .heart{background:#c9183f}
 .env.opened::after{content:"✓";position:absolute;left:8px;bottom:4px;color:var(--rust);font-weight:700;z-index:2}
 #reasonCard{margin-top:20px;max-width:520px;width:100%;min-height:104px;border-radius:18px;padding:18px 24px;
   background:var(--ivory);box-shadow:0 16px 36px rgba(61,36,54,.14);display:flex;flex-direction:column;justify-content:center;
@@ -2669,10 +2680,10 @@ html[lang="en"] .cake-opt.on::after{content:"✓ chosen!"}
    anime phir real. Sab dabte hain, badi photo khulti hai. */
 #authorPage{background:
   linear-gradient(180deg,rgba(36,22,49,.88),rgba(27,16,38,.94)),
-  url(__MUSE_ASSET_0__) left top/52% auto no-repeat,
-  url(__MUSE_ASSET_1__) right top/52% auto no-repeat,
-  url(__MUSE_ASSET_2__) left bottom/52% auto no-repeat,
-  url(__MUSE_ASSET_3__) right bottom/52% auto no-repeat,
+  url(__MUSE_ASSET_1__) left top/52% auto no-repeat,
+  url(__MUSE_ASSET_2__) right top/52% auto no-repeat,
+  url(__MUSE_ASSET_3__) left bottom/52% auto no-repeat,
+  url(__MUSE_ASSET_4__) right bottom/52% auto no-repeat,
   linear-gradient(180deg,#33203f,#1b1026);
   background-attachment:fixed}
 .author-inner{position:relative;z-index:2}
@@ -2789,10 +2800,10 @@ html.has-card #boot p{text-shadow:0 1px 0 rgba(26,15,34,.9),0 0 14px rgba(26,15,
    inspired original heroes. */
 #authorPage{background:
   linear-gradient(180deg,rgba(10,10,24,.86),rgba(10,8,20,.94)),
-  url(__MUSE_ASSET_4__) left top/52% auto no-repeat,
-  url(__MUSE_ASSET_5__) right top/52% auto no-repeat,
-  url(__MUSE_ASSET_6__) left bottom/52% auto no-repeat,
-  url(__MUSE_ASSET_0__) right bottom/52% auto no-repeat,
+  url(__MUSE_ASSET_5__) left top/52% auto no-repeat,
+  url(__MUSE_ASSET_6__) right top/52% auto no-repeat,
+  url(__MUSE_ASSET_7__) left bottom/52% auto no-repeat,
+  url(__MUSE_ASSET_1__) right bottom/52% auto no-repeat,
   linear-gradient(180deg,#14102e,#0a0a14);background-attachment:fixed}
 .hero-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 8px}
 .hero-style{position:relative;padding:0;cursor:pointer;border:4px solid #fff;border-radius:14px;overflow:visible;
@@ -3200,11 +3211,11 @@ body{overscroll-behavior:none}
   <span class="lb-globe" aria-hidden="true">🌐</span>
   <button type="button" data-lang="en" aria-pressed="false"><span class="lb-name">English</span><span class="lb-sample">Hello 👋</span></button>
   <button type="button" data-lang="hi" aria-pressed="false"><span class="lb-name">हिंदी</span><span class="lb-sample">नमस्ते 🙏</span></button>
-  <button type="button" data-lang="hinglish" class="on" aria-pressed="true"><span class="lb-name">Hindi-English</span><span class="lb-sample">Namaste dost 💛</span></button>
+  <button type="button" data-lang="hinglish" class="on" aria-pressed="true"><span class="lb-name">Hindi-English</span><span class="lb-sample">Namaste dost ❤️</span></button>
 </div>
 <div id="madeByBar" aria-label="Website made by KRRISH MAKWANA"><span class="mb-star" aria-hidden="true">✦</span><span>Website made by</span><strong>KRRISH MAKWANA</strong><span class="mb-star" aria-hidden="true">✦</span></div>
 <!-- gaana loading page par hi pura load ho jata hai (preload gate) -->
-<audio id="bgSong" src="__MUSE_ASSET_7__" preload="auto" loop></audio>
+<audio id="bgSong" src="__MUSE_ASSET_8__" preload="auto" loop></audio>
 <!-- pehli chuni awaaz me record ki gayi narration lines -->
 <audio id="voiceLine" preload="none"></audio>
 <canvas id="sparkles" aria-hidden="true"></canvas>
@@ -3247,7 +3258,7 @@ body{overscroll-behavior:none}
       <h1>Write your<br><em>birthday letter</em></h1>
       <p class="side-sub">6 chhote steps: naam, cake, paanch baatein, photos, chitthi aur PIN. Phir Craft Surprise &amp; Preview dabao — surprise craft hoga, preview apne aap chalega, aur preview khatm hote hi ek poora link aa jayega, use bhej do seedha card khulega 💌</p>
       <ol id="stepList"></ol>
-      <p class="side-note">pyaar ke saath, sirf unke liye 💛</p>
+      <p class="side-note">pyaar ke saath, sirf unke liye ❤️</p>
       <button type="button" class="float-sticker sticker" style="left:38px;bottom:78px" aria-label="Sticker, dabao dil udenge">🧁</button>
       <button type="button" class="float-sticker sticker" style="left:96px;bottom:78px;animation-delay:1.2s" aria-label="Sticker, dabao dil udenge">🎈</button>
       <button type="button" class="float-sticker sticker" style="left:154px;bottom:78px;animation-delay:2.1s" aria-label="Sticker, dabao dil udenge">⭐</button>
@@ -3324,7 +3335,7 @@ body{overscroll-behavior:none}
         <p class="bnote" id="photoCount" role="status" aria-live="polite">Abhi koi photo nahi hai — ye step optional hai.</p>
         <div class="memory-strip" aria-label="Memory lane ki jhalak, dabao dil udenge">
           <button type="button" class="memory-card" aria-label="Memory sticker, dabao dil udenge"><span class="mc-art">🎂</span><span>cake wala din</span></button>
-          <button type="button" class="memory-card" aria-label="Memory sticker, dabao dil udenge"><span class="mc-art"><img src="__MUSE_ASSET_8__" alt=""></span><span>party dost</span></button>
+          <button type="button" class="memory-card" aria-label="Memory sticker, dabao dil udenge"><span class="mc-art"><img src="__MUSE_ASSET_0__" alt=""></span><span>party dost</span></button>
           <button type="button" class="memory-card" aria-label="Memory sticker, dabao dil udenge"><span class="mc-art">💗</span><span>pyaari yaadein</span></button>
         </div>
       </div>
@@ -3399,7 +3410,7 @@ body{overscroll-behavior:none}
         <p class="pv-tag">Tumhara card aisa dikhega</p>
         <p class="pv-name" id="pvName">Naam likho…</p>
         <p class="pv-meta" id="pvMeta">Relation aur cake chuno, yahan turant dikhega</p>
-        <p class="pv-from" id="pvFrom">— tumhari taraf se 💛</p>
+        <p class="pv-from" id="pvFrom">— tumhari taraf se ❤️</p>
         <div class="pv-ready"><span class="pv-hearts" id="pvHearts" aria-hidden="true">🤍🤍🤍🤍🤍</span><span class="pv-pct" id="pvPct">0%</span><span class="pv-bar" aria-hidden="true"><i id="pvBarFill"></i></span><span class="pv-next" id="pvNext">Naam likho, dil bharna shuru hoga 💗</span></div>
       </div>
     </div>
@@ -3439,7 +3450,7 @@ body{overscroll-behavior:none}
   <h1 class="reveal" style="--d:.2s"><span class="rname">Dost</span><em>.</em></h1>
   <p class="sub reveal" style="--d:.35s">A surprise is waiting for you —<br>made only for your smile.</p>
   <button class="btn reveal" style="--d:.5s" id="unwrapBtn">Unwrap&nbsp; 🎁</button>
-  <p class="from reveal" style="--d:.65s">— from <span class="fromname">Dost</span> 💛</p>
+  <p class="from reveal" style="--d:.65s">— from <span class="fromname">Dost</span> ❤️</p>
 </section>
 
 <!-- 2 · Dark room -->
@@ -3602,7 +3613,7 @@ body{overscroll-behavior:none}
   <p class="eyebrow reveal" style="color:#f2b8a0">Memory lane</p>
   <h2 class="reveal" style="--d:.1s">Our favourite <em>moments</em></h2>
   <figure class="polaroid reveal" style="--d:.25s" id="polaroid" tabindex="0" role="button" aria-label="Agli photo dekho">
-    <img id="photoImg" src="__MUSE_ASSET_8__" alt="A favourite memory photo">
+    <img id="photoImg" src="__MUSE_ASSET_0__" alt="A favourite memory photo">
     <figcaption id="photoCap">Memory 1</figcaption>
   </figure>
   <div class="photo-dots" id="photoDots"></div>
@@ -3630,7 +3641,7 @@ body{overscroll-behavior:none}
     <span class="env-sticker" aria-hidden="true">🐶</span><span class="bowtie">🎀</span>
     <span class="big-flap"></span>
     <span class="heart">♥</span>
-    <span class="addr">for <span class="rname">Dost</span> 💛</span>
+    <span class="addr">for <span class="rname">Dost</span> ❤️</span>
   </button>
   <div class="paper" id="paper" role="button" tabindex="0" aria-label="Letter. Tap to show the full text.">
     <svg id="pencilTip" viewBox="0 0 80 80" aria-hidden="true"><g transform="rotate(38 40 40)"><rect x="32" y="4" width="16" height="42" rx="3" fill="#f2c66d" stroke="#9a7414" stroke-width="2.5"/><rect x="32" y="4" width="16" height="9" fill="#f2a7b3"/><path d="M32 46 L40 72 L48 46Z" fill="#f6e3cd" stroke="#9a7414" stroke-width="2.5"/><path d="M37 62 L40 72 L43 62Z" fill="#46313d"/></g></svg>
@@ -3660,7 +3671,7 @@ body{overscroll-behavior:none}
       <path d="M60 100 c-6-5-9-8-7-12 c1.6-3 6-2.6 7 .6 c1-3.2 5.4-3.6 7-.6 c2 4-1 7-7 12Z" fill="#ffe9a8"/>
     </svg></span>
     <div id="letterText"></div>
-    <div class="signoff" id="signoff">— <span class="fromname">Dost</span> 💛</div>
+    <div class="signoff" id="signoff">— <span class="fromname">Dost</span> ❤️</div>
   </div>
   <div class="letter-actions"><button class="btn ghost wait" id="foldBtn">↩ Fold it back</button>
   <button class="btn wait" id="s7next" data-go="sThread">Continue →</button></div>
@@ -3873,7 +3884,7 @@ body{overscroll-behavior:none}
 <section class="scene" id="sThread">
   <p class="eyebrow reveal">Tied by a red thread</p>
   <h2 class="reveal" style="--d:.1s">Stitch our hearts</h2>
-  <p class="sub reveal" style="--d:.2s">Two hearts, one red thread. 💛</p>
+  <p class="sub reveal" style="--d:.2s">Two hearts, one red thread. ❤️</p>
   <div class="thread-stage reveal" style="--d:.3s" id="threadStage" role="button" tabindex="0" aria-label="Tap to stitch the two of us together with red thread">
     <svg class="thread-heart" viewBox="0 0 380 300" aria-hidden="true">
       <ellipse cx="190" cy="282" rx="150" ry="13" fill="#f2c9d4" opacity=".65"/>
@@ -3993,7 +4004,7 @@ body{overscroll-behavior:none}
   <h2 class="reveal" style="--d:.1s">The cats came to say<br><em>Happy Birthday!</em> 🐱</h2>
   <div class="cats-stage" id="catsStage">
     <figure class="cats-anchor" aria-hidden="true">
-      <span class="anchor-frame"><img id="catsImg" src="__MUSE_ASSET_8__" alt="" width="900" height="1600" decoding="async" fetchpriority="high"></span>
+      <span class="anchor-frame"><img id="catsImg" src="__MUSE_ASSET_0__" alt="" width="900" height="1600" decoding="async" fetchpriority="high"></span>
       <span class="anchor-speech">Happy Birthday! 🎂</span>
       <span class="anchor-note" style="--nd:.2s;left:6%;top:34%">♪</span>
       <span class="anchor-note" style="--nd:1.3s;right:6%;top:28%">♫</span>
@@ -4033,7 +4044,7 @@ body{overscroll-behavior:none}
         <circle cx="124" cy="46" r="4.2" fill="#f7c8c8"/><circle cx="114" cy="44" r="3.6" fill="#f7c8c8"/></g>
         <path d="M48 112 q22 11 44 0 l5 16 H43Z" fill="#d9a441"/>
       </svg></div>
-    <div class="cat-card"><div class="speech">We love you! 💛</div>
+    <div class="cat-card"><div class="speech">We love you! ❤️</div>
       <svg viewBox="0 0 140 132" role="img" aria-label="A cute cat saying happy birthday">
         <path d="M30 48 L22 14 L56 32 M110 48 L118 14 L84 32" fill="#e8c39a" stroke="#c98a6b" stroke-width="4" stroke-linejoin="round"/>
         <path d="M34 40 L30 24 L48 34 M106 40 L110 24 L92 34" fill="#f7c8c8"/>
@@ -4094,7 +4105,7 @@ body{overscroll-behavior:none}
       <button class="btn" id="againBtn">↺ Watch it again</button>
       <button class="btn ghost" data-go="s7">Read the letter again</button>
     </div>
-    <p class="made reveal" style="--d:.6s">— <span class="fromname">Dost</span> 💛</p>
+    <p class="made reveal" style="--d:.6s">— <span class="fromname">Dost</span> ❤️</p>
     <p class="made-credit reveal" style="--d:.72s">Website made by <strong>KRRISH MAKWANA</strong></p>
     <div id="finaleShare">
       <h3>Your surprise is ready 💌</h3>
@@ -4114,7 +4125,7 @@ body{overscroll-behavior:none}
 <section class="scene" id="s9">
   <div class="inner">
     <p class="eyebrow reveal" style="color:#f2b8a0">Card khatm, pyaar nahi</p>
-    <h2 class="reveal" style="--d:.12s">Thank You,<br><em class="rname">Dost</em> 💛</h2>
+    <h2 class="reveal" style="--d:.12s">Thank You,<br><em class="rname">Dost</em> ❤️</h2>
     <p class="sub reveal" style="--d:.24s">Itna pyaara din manane ke liye dil se shukriya.<br>Cake aur stickers dabao — aakhri jashn abhi baaki hai!</p>
     <div class="ty-card reveal" style="--d:.36s">
       <div class="ty-bunting" aria-hidden="true">🎈🎉🎂⭐💗🎈🎉🎂⭐💗</div>
@@ -4141,10 +4152,10 @@ body{overscroll-behavior:none}
 <!-- ===== Author page (sabse aakhri page) ===== -->
 <div id="authorPage" role="dialog" aria-modal="true" aria-labelledby="authorTitle" aria-hidden="true">
   <div class="anime-bg" aria-hidden="false">
-    <button type="button" class="anime-char c1" data-lb="20" aria-label="Anime hero pirate style — dabao, badi khulegi"><img src="__MUSE_ASSET_4__" alt="" decoding="async"></button>
-    <button type="button" class="anime-char c2" data-lb="21" aria-label="Anime hero JoJo style pose — dabao, badi khulegi"><img src="__MUSE_ASSET_5__" alt="" decoding="async"></button>
-    <button type="button" class="anime-char c3" data-lb="22" aria-label="Anime hero JJK style sorcerer — dabao, badi khulegi"><img src="__MUSE_ASSET_6__" alt="" decoding="async"></button>
-    <button type="button" class="anime-char c4" data-lb="15" aria-label="Anime Author royal prince — dabao, badi khulegi"><img src="__MUSE_ASSET_3__" alt="" decoding="async"></button>
+    <button type="button" class="anime-char c1" data-lb="20" aria-label="Anime hero pirate style — dabao, badi khulegi"><img src="__MUSE_ASSET_5__" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" class="anime-char c2" data-lb="21" aria-label="Anime hero JoJo style pose — dabao, badi khulegi"><img src="__MUSE_ASSET_6__" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" class="anime-char c3" data-lb="22" aria-label="Anime hero JJK style sorcerer — dabao, badi khulegi"><img src="__MUSE_ASSET_7__" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" class="anime-char c4" data-lb="15" aria-label="Anime Author royal prince — dabao, badi khulegi"><img src="__MUSE_ASSET_4__" alt="" decoding="async" fetchpriority="low"></button>
     <span class="anime-spark" style="left:6%;top:6%" aria-hidden="true">🎂</span>
     <span class="anime-spark" style="right:7%;top:8%;animation-delay:.8s" aria-hidden="true">🎈</span>
     <span class="anime-spark" style="left:8%;top:48%;animation-delay:1.6s" aria-hidden="true">⭐</span>
@@ -4156,7 +4167,7 @@ body{overscroll-behavior:none}
     <div class="author-bunting" aria-hidden="true">🎂🎈⭐💗🎉🎂🎈⭐💗🎉🎂🎈</div>
     <!-- Author ki asli main photo (close-up) — dabao, badi khulegi -->
     <button type="button" class="author-photo" id="authorPhotoBtn" aria-label="Author KRRISH MAKWANA ki photo — dabao, badi khulegi">
-      <img class="ap-img" src="__MUSE_ASSET_9__" alt="KRRISH MAKWANA — Author" width="900" height="1600" decoding="async">
+      <img class="ap-img" src="__MUSE_ASSET_9__" alt="KRRISH MAKWANA — Author" width="900" height="1600" decoding="async" fetchpriority="low">
       <span class="ap-cam" aria-hidden="true">👑</span>
     </button>
     <p class="author-photo-note">👑 Ye hain Author — photo dabao, badi khulegi 💗</p>
@@ -4164,9 +4175,9 @@ body{overscroll-behavior:none}
     <p class="author-role">👑 KRRISH MAKWANA 👑</p>
     <!-- Round 38: AI se bani badi poster photo hata di (user bola) — anime hero/gallery wali rakhi -->
     <div class="hero-trio" aria-label="Teen anime hero style — dabao, badi photo khulegi">
-      <button type="button" class="hero-style" data-lb="20" aria-label="One Piece inspired pirate hero style — dabao, badi khulegi"><img src="__MUSE_ASSET_4__" alt="KRRISH MAKWANA — pirate adventure anime hero style" width="1120" height="2000" decoding="async"><span class="hs-tag">🏴‍☠️ ONE PIECE style</span></button>
-      <button type="button" class="hero-style" data-lb="21" aria-label="JoJo inspired hero pose style — dabao, badi khulegi"><img src="__MUSE_ASSET_5__" alt="KRRISH MAKWANA — flamboyant pose anime hero style" width="1120" height="2000" decoding="async"><span class="hs-tag">⭐ JOJO style</span></button>
-      <button type="button" class="hero-style" data-lb="22" aria-label="JJK inspired sorcerer hero style — dabao, badi khulegi"><img src="__MUSE_ASSET_6__" alt="KRRISH MAKWANA — dark sorcerer anime hero style" width="1120" height="2000" decoding="async"><span class="hs-tag">🔥 JJK style</span></button>
+      <button type="button" class="hero-style" data-lb="20" aria-label="One Piece inspired pirate hero style — dabao, badi khulegi"><img src="__MUSE_ASSET_5__" alt="KRRISH MAKWANA — pirate adventure anime hero style" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="hs-tag">🏴‍☠️ ONE PIECE style</span></button>
+      <button type="button" class="hero-style" data-lb="21" aria-label="JoJo inspired hero pose style — dabao, badi khulegi"><img src="__MUSE_ASSET_6__" alt="KRRISH MAKWANA — flamboyant pose anime hero style" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="hs-tag">⭐ JOJO style</span></button>
+      <button type="button" class="hero-style" data-lb="22" aria-label="JJK inspired sorcerer hero style — dabao, badi khulegi"><img src="__MUSE_ASSET_7__" alt="KRRISH MAKWANA — dark sorcerer anime hero style" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="hs-tag">🔥 JJK style</span></button>
     </div>
     <div class="author-stickers" aria-label="Author ke sticker — dabao, dil udenge">
       <button type="button" class="author-sticker" aria-label="Cake sticker dabao">🎂</button>
@@ -4187,7 +4198,7 @@ body{overscroll-behavior:none}
       <div class="author-stat"><b>25 Dec</b><span>2026 · ek hi din, lagatar loop ⏰</span></div>
     </div>
     
-    <div class="anime-strip"><button type="button" data-lb="5" aria-label="Anime bike party — dabao, badi khulegi"><img src="__MUSE_ASSET_1__" alt="KRRISH MAKWANA anime style" decoding="async"><span class="as-tag">✨ ANIME</span></button><button type="button" data-lb="1" aria-label="Real bike photo — dabao, badi khulegi"><img src="__MUSE_ASSET_10__" alt="KRRISH MAKWANA asli photo" decoding="async"><span class="as-tag">📸 REAL</span></button></div>
+    <div class="anime-strip"><button type="button" data-lb="5" aria-label="Anime bike party — dabao, badi khulegi"><img src="__MUSE_ASSET_2__" alt="KRRISH MAKWANA anime style" decoding="async" fetchpriority="low"><span class="as-tag">✨ ANIME</span></button><button type="button" data-lb="1" aria-label="Real bike photo — dabao, badi khulegi"><img src="__MUSE_ASSET_10__" alt="KRRISH MAKWANA asli photo" decoding="async" fetchpriority="low"><span class="as-tag">📸 REAL</span></button></div>
     <div class="author-filters" role="group" aria-label="Report chhano">
       <button type="button" data-afilter="all" class="on" aria-pressed="true">📋 Poori report</button>
       <button type="button" data-afilter="trials" aria-pressed="false">🧪 Trials</button>
@@ -4252,7 +4263,7 @@ body{overscroll-behavior:none}
     </div>
 
     
-    <div class="anime-strip"><button type="button" data-lb="19" aria-label="Real mirror selfie — dabao, badi khulegi"><img src="__MUSE_ASSET_11__" alt="KRRISH MAKWANA asli photo" decoding="async"><span class="as-tag">📸 REAL</span></button><button type="button" data-lb="10" aria-label="Anime paramparik look — dabao, badi khulegi"><img src="__MUSE_ASSET_2__" alt="KRRISH MAKWANA anime style" decoding="async"><span class="as-tag">✨ ANIME</span></button></div>
+    <div class="anime-strip"><button type="button" data-lb="19" aria-label="Real mirror selfie — dabao, badi khulegi"><img src="__MUSE_ASSET_11__" alt="KRRISH MAKWANA asli photo" decoding="async" fetchpriority="low"><span class="as-tag">📸 REAL</span></button><button type="button" data-lb="10" aria-label="Anime paramparik look — dabao, badi khulegi"><img src="__MUSE_ASSET_3__" alt="KRRISH MAKWANA anime style" decoding="async" fetchpriority="low"><span class="as-tag">✨ ANIME</span></button></div>
     <div class="author-vs">
       <div class="author-card">
         <h3>🌱 Starting model</h3>
@@ -4386,38 +4397,38 @@ body{overscroll-behavior:none}
       <h3>✨ Anime + 📸 Real photos</h3>
       <p style="margin:0 0 6px;line-height:1.5">Anime photo, phir real photo — 4 anime + 16 asli photos, kisi par bhi dabao, badi khulegi 💗✨</p>
       
-    <div class="anime-strip"><button type="button" data-lb="15" aria-label="Anime royal prince — dabao, badi khulegi"><img src="__MUSE_ASSET_3__" alt="KRRISH MAKWANA anime style" decoding="async"><span class="as-tag">✨ ANIME</span></button><button type="button" data-lb="14" aria-label="Real blazer royal look — dabao, badi khulegi"><img src="__MUSE_ASSET_12__" alt="KRRISH MAKWANA asli photo" decoding="async"><span class="as-tag">📸 REAL</span></button></div>
+    <div class="anime-strip"><button type="button" data-lb="15" aria-label="Anime royal prince — dabao, badi khulegi"><img src="__MUSE_ASSET_4__" alt="KRRISH MAKWANA anime style" decoding="async" fetchpriority="low"><span class="as-tag">✨ ANIME</span></button><button type="button" data-lb="14" aria-label="Real blazer royal look — dabao, badi khulegi"><img src="__MUSE_ASSET_12__" alt="KRRISH MAKWANA asli photo" decoding="async" fetchpriority="low"><span class="as-tag">📸 REAL</span></button></div>
       <div class="author-gallery">
-        <button type="button" class="gallery-hero gh1" data-lb="20" aria-label="Pirate hero photo pakde hue — dabao, badi khulegi"><img src="__MUSE_ASSET_4__" alt="" decoding="async"></button>
-        <button type="button" class="gallery-hero gh2" data-lb="21" aria-label="JoJo hero photo ke paas — dabao, badi khulegi"><img src="__MUSE_ASSET_5__" alt="" decoding="async"></button>
-        <button type="button" class="gallery-hero gh3" data-lb="22" aria-label="JJK hero photo uthaye hue — dabao, badi khulegi"><img src="__MUSE_ASSET_6__" alt="" decoding="async"></button>
-        <button type="button" class="author-tile anime-tile" data-lb="0" aria-label="Anime taaj cake — dabao, badi khulegi"><img src="__MUSE_ASSET_0__" alt="KRRISH MAKWANA — Anime taaj cake" width="1120" height="2000" decoding="async"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
-        <button type="button" class="author-tile" data-lb="1" aria-label="Author photo 1 — dabao, badi khulegi"><img src="__MUSE_ASSET_10__" alt="KRRISH MAKWANA — Bike ke saath, raat wala style" width="720" height="1280" decoding="async"><span class="at-num" aria-hidden="true">1</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="2" aria-label="Author photo 2 — dabao, badi khulegi"><img src="__MUSE_ASSET_13__" alt="KRRISH MAKWANA — Sunglasses aur bike, full swag" width="720" height="1280" decoding="async"><span class="at-num" aria-hidden="true">2</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="3" aria-label="Author photo 3 — dabao, badi khulegi"><img src="__MUSE_ASSET_9__" alt="KRRISH MAKWANA — Author ka close-up" width="900" height="1600" decoding="async"><span class="at-num" aria-hidden="true">3</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="4" aria-label="Author photo 4 — dabao, badi khulegi"><img src="__MUSE_ASSET_14__" alt="KRRISH MAKWANA — Hariyali ke saath" width="960" height="1280" decoding="async"><span class="at-num" aria-hidden="true">4</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile anime-tile" data-lb="5" aria-label="Anime bike party — dabao, badi khulegi"><img src="__MUSE_ASSET_1__" alt="KRRISH MAKWANA — Anime bike party" width="1152" height="2048" decoding="async"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
-        <button type="button" class="author-tile" data-lb="6" aria-label="Author photo 5 — dabao, badi khulegi"><img src="__MUSE_ASSET_15__" alt="KRRISH MAKWANA — The Alley ke saamne" width="960" height="1280" decoding="async"><span class="at-num" aria-hidden="true">5</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="7" aria-label="Author photo 6 — dabao, badi khulegi"><img src="__MUSE_ASSET_16__" alt="KRRISH MAKWANA — Brick wall aur bench wala style" width="960" height="1280" decoding="async"><span class="at-num" aria-hidden="true">6</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="8" aria-label="Author photo 7 — dabao, badi khulegi"><img src="__MUSE_ASSET_17__" alt="KRRISH MAKWANA — Good Times wali deewaar" width="960" height="1280" decoding="async"><span class="at-num" aria-hidden="true">7</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="9" aria-label="Author photo 8 — dabao, badi khulegi"><img src="__MUSE_ASSET_18__" alt="KRRISH MAKWANA — Royal Enfield ke saath" width="960" height="1280" decoding="async"><span class="at-num" aria-hidden="true">8</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile anime-tile" data-lb="10" aria-label="Anime paramparik — dabao, badi khulegi"><img src="__MUSE_ASSET_2__" alt="KRRISH MAKWANA — Anime paramparik" width="1408" height="1760" decoding="async"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
-        <button type="button" class="author-tile" data-lb="11" aria-label="Author photo 9 — dabao, badi khulegi"><img src="__MUSE_ASSET_19__" alt="KRRISH MAKWANA — Bench par aaram wala pose" width="960" height="1280" decoding="async"><span class="at-num" aria-hidden="true">9</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="12" aria-label="Author photo 10 — dabao, badi khulegi"><img src="__MUSE_ASSET_20__" alt="KRRISH MAKWANA — Purani kala, naya style" width="739" height="1600" decoding="async"><span class="at-num" aria-hidden="true">10</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="13" aria-label="Author photo 11 — dabao, badi khulegi"><img src="__MUSE_ASSET_21__" alt="KRRISH MAKWANA — Black and white bike wala mood" width="960" height="1280" decoding="async"><span class="at-num" aria-hidden="true">11</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="14" aria-label="Author photo 12 — dabao, badi khulegi"><img src="__MUSE_ASSET_12__" alt="KRRISH MAKWANA — Blazer aur bike, royal look" width="960" height="1280" decoding="async"><span class="at-num" aria-hidden="true">12</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile anime-tile" data-lb="15" aria-label="Anime royal prince — dabao, badi khulegi"><img src="__MUSE_ASSET_3__" alt="KRRISH MAKWANA — Anime royal prince" width="1344" height="1792" decoding="async"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
-        <button type="button" class="author-tile" data-lb="16" aria-label="Author photo 13 — dabao, badi khulegi"><img src="__MUSE_ASSET_22__" alt="KRRISH MAKWANA — Sunset wala look" width="960" height="1280" decoding="async"><span class="at-num" aria-hidden="true">13</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="17" aria-label="Author photo 14 — dabao, badi khulegi"><img src="__MUSE_ASSET_23__" alt="KRRISH MAKWANA — Rangeen paramparik look" width="1512" height="1512" decoding="async"><span class="at-num" aria-hidden="true">14</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="18" aria-label="Author photo 15 — dabao, badi khulegi"><img src="__MUSE_ASSET_24__" alt="KRRISH MAKWANA — Gym wala junoon" width="1440" height="1440" decoding="async"><span class="at-num" aria-hidden="true">15</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile" data-lb="19" aria-label="Author photo 16 — dabao, badi khulegi"><img src="__MUSE_ASSET_11__" alt="KRRISH MAKWANA — Mehnat wala mirror selfie" width="1600" height="1573" decoding="async"><span class="at-num" aria-hidden="true">16</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
-        <button type="button" class="author-tile anime-tile" data-lb="20" aria-label="One Piece style hero — dabao, badi khulegi"><img src="__MUSE_ASSET_4__" alt="KRRISH MAKWANA — One Piece inspired pirate hero" width="1120" height="2000" decoding="async"><span class="at-num" aria-hidden="true">🏴‍☠️</span><span class="at-kind" aria-hidden="true">ONE PIECE style</span></button>
-        <button type="button" class="author-tile anime-tile" data-lb="21" aria-label="JoJo style hero — dabao, badi khulegi"><img src="__MUSE_ASSET_5__" alt="KRRISH MAKWANA — JoJo inspired hero pose" width="1120" height="2000" decoding="async"><span class="at-num" aria-hidden="true">⭐</span><span class="at-kind" aria-hidden="true">JOJO style</span></button>
-        <button type="button" class="author-tile anime-tile" data-lb="22" aria-label="JJK style hero — dabao, badi khulegi"><img src="__MUSE_ASSET_6__" alt="KRRISH MAKWANA — JJK inspired sorcerer hero" width="1120" height="2000" decoding="async"><span class="at-num" aria-hidden="true">🔥</span><span class="at-kind" aria-hidden="true">JJK style</span></button>
+        <button type="button" class="gallery-hero gh1" data-lb="20" aria-label="Pirate hero photo pakde hue — dabao, badi khulegi"><img src="__MUSE_ASSET_5__" alt="" decoding="async" fetchpriority="low"></button>
+        <button type="button" class="gallery-hero gh2" data-lb="21" aria-label="JoJo hero photo ke paas — dabao, badi khulegi"><img src="__MUSE_ASSET_6__" alt="" decoding="async" fetchpriority="low"></button>
+        <button type="button" class="gallery-hero gh3" data-lb="22" aria-label="JJK hero photo uthaye hue — dabao, badi khulegi"><img src="__MUSE_ASSET_7__" alt="" decoding="async" fetchpriority="low"></button>
+        <button type="button" class="author-tile anime-tile" data-lb="0" aria-label="Anime taaj cake — dabao, badi khulegi"><img src="__MUSE_ASSET_1__" alt="KRRISH MAKWANA — Anime taaj cake" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
+        <button type="button" class="author-tile" data-lb="1" aria-label="Author photo 1 — dabao, badi khulegi"><img src="__MUSE_ASSET_10__" alt="KRRISH MAKWANA — Bike ke saath, raat wala style" width="720" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">1</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="2" aria-label="Author photo 2 — dabao, badi khulegi"><img src="__MUSE_ASSET_13__" alt="KRRISH MAKWANA — Sunglasses aur bike, full swag" width="720" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">2</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="3" aria-label="Author photo 3 — dabao, badi khulegi"><img src="__MUSE_ASSET_9__" alt="KRRISH MAKWANA — Author ka close-up" width="900" height="1600" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">3</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="4" aria-label="Author photo 4 — dabao, badi khulegi"><img src="__MUSE_ASSET_14__" alt="KRRISH MAKWANA — Hariyali ke saath" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">4</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile anime-tile" data-lb="5" aria-label="Anime bike party — dabao, badi khulegi"><img src="__MUSE_ASSET_2__" alt="KRRISH MAKWANA — Anime bike party" width="1152" height="2048" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
+        <button type="button" class="author-tile" data-lb="6" aria-label="Author photo 5 — dabao, badi khulegi"><img src="__MUSE_ASSET_15__" alt="KRRISH MAKWANA — The Alley ke saamne" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">5</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="7" aria-label="Author photo 6 — dabao, badi khulegi"><img src="__MUSE_ASSET_16__" alt="KRRISH MAKWANA — Brick wall aur bench wala style" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">6</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="8" aria-label="Author photo 7 — dabao, badi khulegi"><img src="__MUSE_ASSET_17__" alt="KRRISH MAKWANA — Good Times wali deewaar" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">7</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="9" aria-label="Author photo 8 — dabao, badi khulegi"><img src="__MUSE_ASSET_18__" alt="KRRISH MAKWANA — Royal Enfield ke saath" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">8</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile anime-tile" data-lb="10" aria-label="Anime paramparik — dabao, badi khulegi"><img src="__MUSE_ASSET_3__" alt="KRRISH MAKWANA — Anime paramparik" width="1408" height="1760" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
+        <button type="button" class="author-tile" data-lb="11" aria-label="Author photo 9 — dabao, badi khulegi"><img src="__MUSE_ASSET_19__" alt="KRRISH MAKWANA — Bench par aaram wala pose" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">9</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="12" aria-label="Author photo 10 — dabao, badi khulegi"><img src="__MUSE_ASSET_20__" alt="KRRISH MAKWANA — Purani kala, naya style" width="739" height="1600" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">10</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="13" aria-label="Author photo 11 — dabao, badi khulegi"><img src="__MUSE_ASSET_21__" alt="KRRISH MAKWANA — Black and white bike wala mood" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">11</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="14" aria-label="Author photo 12 — dabao, badi khulegi"><img src="__MUSE_ASSET_12__" alt="KRRISH MAKWANA — Blazer aur bike, royal look" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">12</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile anime-tile" data-lb="15" aria-label="Anime royal prince — dabao, badi khulegi"><img src="__MUSE_ASSET_4__" alt="KRRISH MAKWANA — Anime royal prince" width="1344" height="1792" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">✨</span><span class="at-kind" aria-hidden="true">✨ ANIME</span></button>
+        <button type="button" class="author-tile" data-lb="16" aria-label="Author photo 13 — dabao, badi khulegi"><img src="__MUSE_ASSET_22__" alt="KRRISH MAKWANA — Sunset wala look" width="960" height="1280" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">13</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="17" aria-label="Author photo 14 — dabao, badi khulegi"><img src="__MUSE_ASSET_23__" alt="KRRISH MAKWANA — Rangeen paramparik look" width="1512" height="1512" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">14</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="18" aria-label="Author photo 15 — dabao, badi khulegi"><img src="__MUSE_ASSET_24__" alt="KRRISH MAKWANA — Gym wala junoon" width="1440" height="1440" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">15</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile" data-lb="19" aria-label="Author photo 16 — dabao, badi khulegi"><img src="__MUSE_ASSET_11__" alt="KRRISH MAKWANA — Mehnat wala mirror selfie" width="1600" height="1573" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">16</span><span class="at-kind" aria-hidden="true">📸 REAL</span></button>
+        <button type="button" class="author-tile anime-tile" data-lb="20" aria-label="One Piece style hero — dabao, badi khulegi"><img src="__MUSE_ASSET_5__" alt="KRRISH MAKWANA — One Piece inspired pirate hero" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">🏴‍☠️</span><span class="at-kind" aria-hidden="true">ONE PIECE style</span></button>
+        <button type="button" class="author-tile anime-tile" data-lb="21" aria-label="JoJo style hero — dabao, badi khulegi"><img src="__MUSE_ASSET_6__" alt="KRRISH MAKWANA — JoJo inspired hero pose" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">⭐</span><span class="at-kind" aria-hidden="true">JOJO style</span></button>
+        <button type="button" class="author-tile anime-tile" data-lb="22" aria-label="JJK style hero — dabao, badi khulegi"><img src="__MUSE_ASSET_7__" alt="KRRISH MAKWANA — JJK inspired sorcerer hero" width="1120" height="2000" decoding="async" fetchpriority="low"><span class="at-num" aria-hidden="true">🔥</span><span class="at-kind" aria-hidden="true">JJK style</span></button>
       </div>
     </div>
 
-    <p class="author-role">💛 Website made by KRRISH MAKWANA 💛</p>
+    <p class="author-role">❤️ Website made by KRRISH MAKWANA ❤️</p>
     <button type="button" class="btn" id="authorBack">↩ Card par wapas</button>
   </div>
 </div>
@@ -4425,7 +4436,7 @@ body{overscroll-behavior:none}
 <!-- Author photo badi khulegi (lightbox) -->
 <div id="authorLB" role="dialog" aria-modal="true" aria-label="Author ki badi photo" aria-hidden="true">
   <button type="button" class="lb-btn" id="lbClose" aria-label="Badi photo band karo">✕</button>
-  <img id="lbImg" src="__MUSE_ASSET_0__" alt="KRRISH MAKWANA ki badi photo" decoding="async">
+  <img id="lbImg" src="__MUSE_ASSET_1__" alt="KRRISH MAKWANA ki badi photo" decoding="async" fetchpriority="low">
   <p id="lbCap" role="status" aria-live="polite"></p>
   <div class="lb-row">
     <button type="button" class="lb-btn" id="lbPrev" aria-label="Pichhli photo">←</button>
@@ -4474,8 +4485,11 @@ function loadExtraFonts(){extraFontsLoaded=true} /* saare fonts <head> me hi loa
    ki photo (decode) aur saare fonts — sab ready hone par hi card khulta
    hai. Har task ka apna timeout hai aur kul cap 8s, taaki koi ek cheez
    atke to bhi user hamesha ke liye loading par na ruke. */
-var bootTasks={song:0,three:0,cats:0,fonts:0,author:0,voice:0};
-var bootWeights={song:.45,three:.1,cats:.15,fonts:.3,author:0,voice:0}; /* Round37: Author photos+awaaz background me, loading lag nahi */
+var bootTasks={song:0,three:0,cats:0,fonts:0,author:0,voice:0,render:0};
+/* SAB kuch loading gate ke andar: gaana, 3D, billiyan, fonts, Author
+   ki saari photos, chuni awaaz ki saari lines aur har scene ka pehla
+   render — sab taiyaar hone par hi loading khulta hai, andar lag nahi */
+var bootWeights={song:.2,three:.08,cats:.06,fonts:.12,author:.3,voice:.14,render:.1};
 var bootFinished=false,bootScore=0,bootSpawner=null,bootCtx=null,bootNote=0;
 function bootSetTask(name,frac){
   bootTasks[name]=Math.max(bootTasks[name]||0,Math.min(1,frac));
@@ -4510,7 +4524,7 @@ function preloadSong(){
     el.addEventListener("error",finish);
     try{el.preload="auto";el.load()}catch(e){}
     check();
-    setTimeout(finish,4500); /* gaana der kare to bhi page atke nahi */
+    setTimeout(finish,10000); /* gaana pura buffer loading par hi; kul cap phir bhi page khol dega */
   });
 }
 function preloadThree(){ /* Round 38: saari 3D wapas (user bola) */
@@ -4521,7 +4535,7 @@ function preloadThree(){ /* Round 38: saari 3D wapas (user bola) */
            cake wale scene par baad me koi loading/rukawat na aaye */
         try{if(initCake3D()&&cakeRenderer)cakeRenderer.render(cakeScene,cakeCam)}catch(e){}}
     }),
-    bootTimeout(5000)
+    bootTimeout(7000)
   ]).then(function(){bootSetTask("three",1)});
 }
 function preloadCats(){
@@ -4548,7 +4562,7 @@ function preloadFonts(){
      .forEach(function(f){jobs.push(document.fonts.load(f).catch(function(){}))});
     jobs.push(document.fonts.ready.catch(function(){}));
   }
-  return Promise.race([Promise.all(jobs),bootTimeout(3500)])
+  return Promise.race([Promise.all(jobs),bootTimeout(5000)])
     .then(function(){bootSetTask("fonts",1)});
 }
 function preloadPhotos(){
@@ -4564,21 +4578,42 @@ function preloadPhotos(){
     bootTimeout(6000)
   ]);
 }
-var AUTHOR_SRCS=["__MUSE_ASSET_0__","__MUSE_ASSET_1__","__MUSE_ASSET_2__","__MUSE_ASSET_3__","__MUSE_ASSET_10__","__MUSE_ASSET_13__","__MUSE_ASSET_9__","__MUSE_ASSET_14__","__MUSE_ASSET_15__","__MUSE_ASSET_16__","__MUSE_ASSET_17__","__MUSE_ASSET_18__","__MUSE_ASSET_19__","__MUSE_ASSET_20__","__MUSE_ASSET_21__","__MUSE_ASSET_12__","__MUSE_ASSET_22__","__MUSE_ASSET_23__","__MUSE_ASSET_24__","__MUSE_ASSET_11__","__MUSE_ASSET_4__","__MUSE_ASSET_5__","__MUSE_ASSET_6__"];
-function preloadAuthor(){
-  /* Author ki 20 photos (4 anime + 16 real) (asli quality, bina compress) loading page par
-     hi taiyaar — Author page khulte hi gallery turant dikhegi */
+var AUTHOR_SRCS=["__MUSE_ASSET_1__","__MUSE_ASSET_2__","__MUSE_ASSET_3__","__MUSE_ASSET_4__","__MUSE_ASSET_10__","__MUSE_ASSET_13__","__MUSE_ASSET_9__","__MUSE_ASSET_14__","__MUSE_ASSET_15__","__MUSE_ASSET_16__","__MUSE_ASSET_17__","__MUSE_ASSET_18__","__MUSE_ASSET_19__","__MUSE_ASSET_20__","__MUSE_ASSET_21__","__MUSE_ASSET_12__","__MUSE_ASSET_22__","__MUSE_ASSET_23__","__MUSE_ASSET_24__","__MUSE_ASSET_11__","__MUSE_ASSET_5__","__MUSE_ASSET_6__","__MUSE_ASSET_7__"];
+/* ek saath saari files phone par bheed/lag banati thi — chhoti line
+   (queue) me load karo: loading wala khel bhi smooth, sab taiyaar bhi */
+function bootQueue(items,limit,worker,onProgress){
   return new Promise(function(res){
-    var done=0,total=AUTHOR_SRCS.length,fin=false;
-    function finish(){if(fin)return;fin=true;bootSetTask("author",1);res()}
-    AUTHOR_SRCS.forEach(function(src){
-      var im=new Image();
-      function one(){done++;bootSetTask("author",done/total);if(done>=total)finish()}
-      im.onload=function(){if(im.decode)im.decode().then(one,one);else one()};
-      im.onerror=one;im.src=src;
-    });
-    setTimeout(finish,10000);
+    var i=0,done=0,total=items.length;
+    if(!total){res();return}
+    function next(){
+      if(i>=total)return;
+      var item=items[i++];
+      var settled=false;
+      function fin(){
+        if(settled)return;settled=true;done++;
+        if(onProgress)onProgress(done/total);
+        if(done>=total)res();else next();
+      }
+      try{worker(item,fin)}catch(e){fin()}
+    }
+    for(var k=0;k<Math.min(limit,total);k++)next();
   });
+}
+var authorPreloadPromise=null;
+function preloadAuthor(){
+  /* Author ki saari photos (asli quality, bina compress) loading page
+     par hi load + decode — Author page khulte hi gallery turant,
+     andar koi lag nahi. Ek baar me sirf 3, taaki phone na atke. */
+  if(authorPreloadPromise)return authorPreloadPromise;
+  authorPreloadPromise=bootQueue(AUTHOR_SRCS,3,function(src,fin){
+    var im=new Image(),called=false;
+    function one(){if(called)return;called=true;fin()}
+    im.fetchPriority="low";
+    im.onload=function(){if(im.decode)im.decode().then(one,one);else one()};
+    im.onerror=one;im.src=src;
+    setTimeout(one,12000); /* ek photo atke to line ruke nahi */
+  },function(f){bootSetTask("author",f)}).then(function(){bootSetTask("author",1)});
+  return authorPreloadPromise;
 }
 var VOICE_KEYS=["welcome","s1","s2","s3","s4","s5","sphotos","s6","s7","smid","sday","sbow","sthread","sdoor","sbouquet","scats","s8","s9","lights","wish","midnight","heart","stitched","ready"];
 /* Round 49: ladki awaaz NAYI (purani achhi nahi lagi) — Hindi aur
@@ -4603,31 +4638,81 @@ function voiceFolderNow(){
 }
 var voicePreloaded={};
 function preloadVoice(){
+  /* chuni bhasha + chuni awaaz ki saari 24 lines loading par hi
+     download (cache me taiyaar) — voice button dabate hi turant
+     bolegi. fetch se phone (iPhone bhi) par pakka download hota hai,
+     Audio preload wahan aksar ruk jata tha. Line me 6 ek saath. */
   var folder=voiceFolderNow();
-  if(voicePreloaded[folder])return Promise.resolve();
-  voicePreloaded[folder]=true;
-  return new Promise(function(res){
-    var done=0,total=VOICE_KEYS.length,fin=false;
-    function finish(){if(fin)return;fin=true;bootSetTask("voice",1);res()}
-    VOICE_KEYS.forEach(function(k){
-      var a=new Audio(),called=false;
-      function one(){if(called)return;called=true;done++;
-        bootSetTask("voice",done/total);if(done>=total)finish()}
+  if(voicePreloaded[folder])return voicePreloaded[folder];
+  voicePreloaded[folder]=bootQueue(VOICE_KEYS,6,function(k,fin){
+    var url="assets/"+folder+"/"+k+".mp3",called=false;
+    function one(){if(called)return;called=true;fin()}
+    if(window.fetch){
+      fetch(url).then(function(r){return r.arrayBuffer()}).then(one,one);
+    }else{
+      var a=new Audio();
       a.addEventListener("canplaythrough",one);
       a.addEventListener("error",one);
-      a.preload="auto";a.src="assets/"+folder+"/"+k+".mp3";
+      a.preload="auto";a.src=url;
+    }
+    setTimeout(one,8000); /* ek line atke to baaki ruke nahi */
+  },function(f){bootSetTask("voice",f)}).then(function(){bootSetTask("voice",1)});
+  return voicePreloaded[folder];
+}
+/* har scene/step/Author page ka pehla render loading screen ke peeche
+   hi: chhupkar (opacity 0) ek-ek karke paint, chhote hisso me taaki
+   loading wala khel atke nahi. Andar scene khulte hi pehli-baar wala
+   layout/paint lag nahi aayega — phone aur laptop dono par. */
+function warmEl(el){
+  if(el.classList.contains("active")||el.classList.contains("open"))return;
+  var prevAria=el.getAttribute("aria-hidden");
+  el.setAttribute("aria-hidden","true");
+  el.classList.add("boot-warm");
+  void el.offsetHeight; /* layout abhi kar lo */
+  try{
+    if(el.id==="s3"&&typeof sizePetalCanvas==="function")sizePetalCanvas();
+    if(el.id==="sBow"&&typeof sizeBowCanvas==="function")sizeBowCanvas();
+  }catch(e){}
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    el.classList.remove("boot-warm");
+    if(prevAria===null)el.removeAttribute("aria-hidden");
+    else el.setAttribute("aria-hidden",prevAria);
+  })});
+}
+function warmRender(){
+  return new Promise(function(res){
+    var jobs=[function(){
+      try{if(typeof makePetalSprites==="function"&&typeof petalSprites!=="undefined"&&!petalSprites.length)makePetalSprites()}catch(e){}
+      try{if(typeof makeHeartSprites==="function"&&typeof bowHeartSprites!=="undefined"&&!bowHeartSprites.length)makeHeartSprites()}catch(e){}
+      try{if(typeof buildMiceChoir==="function")buildMiceChoir()}catch(e){}
+      try{if(typeof sizeBowOpenCanvas==="function")sizeBowOpenCanvas()}catch(e){}
+    }];
+    document.querySelectorAll(".scene,.bstep,#authorPage").forEach(function(el){
+      jobs.push(function(){warmEl(el)});
     });
-    setTimeout(finish,9000);
+    var i=0,total=jobs.length;
+    function step(){
+      var t0=window.performance?performance.now():0;
+      while(i<total&&((window.performance?performance.now():0)-t0)<12)jobs[i++]();
+      bootSetTask("render",total?i/total:1);
+      if(i<total)requestAnimationFrame(step);
+      else requestAnimationFrame(function(){requestAnimationFrame(function(){
+        bootSetTask("render",1);res();
+      })});
+    }
+    requestAnimationFrame(step);
   });
 }
 function preloadEverything(){
   bootSetTask("song",.02);
   try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){} /* awaaz ki list bhi pehle taiyaar */
-  /* pehle zaroori cheezein (gaana, billiyan, fonts) — Author ki 23 photos aur
-     48 awaaz files ek saath load karne se mobile lag karta tha, isliye wo
-     page khulte hi background me load hoti rahti hain, quality wahi asli */
-  whenIdle(function(){preloadAuthor();preloadVoice()},1200);
-  return Promise.all([preloadSong(),preloadThree(),preloadCats(),preloadFonts(),preloadPhotos()]);
+  /* SAB kuch loading screen par hi taiyaar: gaana, 3D cake, billiyan,
+     fonts, user photos, Author ki saari photos, chuni awaaz ki saari
+     lines aur har scene ka pehla render. Sab pura hone par hi loading
+     khulta hai — andar lag nahi, phone par bhi laptop par bhi.
+     Bheed na ho isliye photos/awaaz chhoti line me load hoti hain. */
+  return Promise.all([preloadSong(),preloadThree(),preloadCats(),preloadFonts(),
+    preloadPhotos(),preloadAuthor(),preloadVoice(),warmRender()]);
 }
 /* --- loading ke dauraan khel: cake dabao, gubbare phodo, dil udao --- */
 function bootPopSound(){
@@ -4716,11 +4801,11 @@ function startBootPlay(){
     e.stopPropagation();
     cake.classList.remove("squash");void cake.offsetWidth;cake.classList.add("squash");
     var r=cake.getBoundingClientRect();
-    bootParticles(r.left+r.width/2,r.top+r.height*.42,["💗","💛","✨","🌸","⭐"],10);
+    bootParticles(r.left+r.width/2,r.top+r.height*.42,["💗","❤️","✨","🌸","⭐"],10);
     bootPopSound();buzz(10);bootAddScore(1);
   });
   boot.addEventListener("pointerdown",function(e){
-    bootParticles(e.clientX,e.clientY,["💗","✨","💛"],5);
+    bootParticles(e.clientX,e.clientY,["💗","✨","❤️"],5);
     bootPopSound();
   });
   if(!reduced){
@@ -4731,11 +4816,11 @@ function startBootPlay(){
 function finishBoot(){
   var b=$("boot");if(!b||bootFinished)return;bootFinished=true;
   if(bootSpawner){clearInterval(bootSpawner);bootSpawner=null}
-  ["song","three","cats","fonts"].forEach(function(k){bootSetTask(k,1)});
+  ["song","three","cats","fonts","author","voice","render"].forEach(function(k){bootSetTask(k,1)});
   var cake=$("bootCake");
   if(cake){
     var r=cake.getBoundingClientRect();
-    bootParticles(r.left+r.width/2,r.top+r.height/2,["🎉","💗","⭐","✨","🎈","💛"],22);
+    bootParticles(r.left+r.width/2,r.top+r.height/2,["🎉","💗","⭐","✨","🎈","❤️"],22);
   }
   var fill=$("bootFill"),pctEl=$("bootPct");
   if(fill)fill.style.width="100%";if(pctEl)pctEl.textContent="100%";
@@ -4765,7 +4850,7 @@ function finishBoot(){
 function hideBoot(){finishBoot()}
 
 /* ================= data & presets (all original) ================= */
-var DEFAULT_LETTER="HAPPY BIRTHDAY! 🎂\n\nAaj ka din sirf tumhara hai. Tum jaise log zindagi me bahut kam milte hain — jo bina kahe sab samajh jayein, aur bina wajah hasa dein. 😊\nTumhara saath meri sabse badi khushi hai. Aise hi hasti-muskurati raho, aur apne saare sapne poore karo. ✨💛";
+var DEFAULT_LETTER="HAPPY BIRTHDAY! 🎂\n\nAaj ka din sirf tumhara hai. Tum jaise log zindagi me bahut kam milte hain — jo bina kahe sab samajh jayein, aur bina wajah hasa dein. 😊\nTumhara saath meri sabse badi khushi hai. Aise hi hasti-muskurati raho, aur apne saare sapne poore karo. ✨❤️";
 var DEFAULT_REASONS=[
   "Your laugh is my favourite sound",
   "You make ordinary days feel special",
@@ -4786,9 +4871,9 @@ var REASON_PRESETS=[
   "Tum jaise dost kismat se milte hain"
 ];
 var LETTER_PRESETS=[
-  {label:"💛 Pyaari si chitthi",text:function(n){return "HAPPY BIRTHDAY, "+n.toUpperCase()+"! 🎂\n\nAaj ka din sirf tumhara hai. Tum jaise log zindagi me bahut kam milte hain — jo bina kahe sab samajh jayein, aur bina wajah hasa dein. 😊\nTumhari dosti meri sabse badi khushi hai. Aise hi hasti-muskurati raho, aur apne saare sapne poore karo. ✨\nHamesha khush raho, "+n+"! 💛"}},
-  {label:"😂 Funny wali",text:function(n){return "HAPPY BIRTHDAY, "+n.toUpperCase()+"! 🎉\n\nEk saal aur buddhe ho gaye, lekin akal abhi bhi wahi purani wali hai! 😂\nPhir bhi sach ye hai ki tumhare bina party adhoori hai, aur meri bakwaas sunne wala bhi koi nahi.\nCake khao, party karo, aur haan — is saal thoda kam pareshan karna mujhe! 🎂💛"}},
-  {label:"🌸 Dil se",text:function(n){return "HAPPY BIRTHDAY, "+n.toUpperCase()+"! 🌸\n\nKuch log zindagi me aate hain aur sab kuch roshan kar dete hain — tum unhi me se ho.\nTumhari muskurahat, tumhari baatein, tumhara saath — sab kuch khaas hai.\nDua hai ki tumhara ye saal utna hi khoobsurat ho jitna tumhara dil hai. ✨💛"}}
+  {label:"❤️ Pyaari si chitthi",text:function(n){return "HAPPY BIRTHDAY, "+n.toUpperCase()+"! 🎂\n\nAaj ka din sirf tumhara hai. Tum jaise log zindagi me bahut kam milte hain — jo bina kahe sab samajh jayein, aur bina wajah hasa dein. 😊\nTumhari dosti meri sabse badi khushi hai. Aise hi hasti-muskurati raho, aur apne saare sapne poore karo. ✨\nHamesha khush raho, "+n+"! ❤️"}},
+  {label:"😂 Funny wali",text:function(n){return "HAPPY BIRTHDAY, "+n.toUpperCase()+"! 🎉\n\nEk saal aur buddhe ho gaye, lekin akal abhi bhi wahi purani wali hai! 😂\nPhir bhi sach ye hai ki tumhare bina party adhoori hai, aur meri bakwaas sunne wala bhi koi nahi.\nCake khao, party karo, aur haan — is saal thoda kam pareshan karna mujhe! 🎂❤️"}},
+  {label:"🌸 Dil se",text:function(n){return "HAPPY BIRTHDAY, "+n.toUpperCase()+"! 🌸\n\nKuch log zindagi me aate hain aur sab kuch roshan kar dete hain — tum unhi me se ho.\nTumhari muskurahat, tumhari baatein, tumhara saath — sab kuch khaas hai.\nDua hai ki tumhara ye saal utna hi khoobsurat ho jitna tumhara dil hai. ✨❤️"}}
 ];
 var RELS=["Best Friend","Partner","Crush","Brother","Sister","Mom","Dad","Someone Special"];
 var CAKES=[
@@ -5786,8 +5871,8 @@ function namesOk(){
   if(name&&from){if(hint)hint.style.display="none";return true}
   if(hint){
     hint.textContent=!name&&!from
-      ?"Pehle dono naam likh do — jiska birthday hai uska, aur apna bhi 💛"
-      :!name?"Jiska birthday hai, uska naam likh do 💛":"Apna naam bhi likh do — surprise tumhari taraf se jayega 💛";
+      ?"Pehle dono naam likh do — jiska birthday hai uska, aur apna bhi ❤️"
+      :!name?"Jiska birthday hai, uska naam likh do ❤️":"Apna naam bhi likh do — surprise tumhari taraf se jayega ❤️";
     hint.style.display="block";
   }
   var inp=!name?$("inName"):$("inFrom1");
@@ -5805,29 +5890,29 @@ function updateLivePreview(){
      kyunki JS use har baar waisa hi likh deta tha. Ab chuni bhasha. */
   var LM=window.__langMode||"hinglish";
   var LT={
-    hinglish:{name:"Naam likho…",fromYou:"— tumhari taraf se 💛",from:" ki taraf se 💛",
+    hinglish:{name:"Naam likho…",fromYou:"— tumhari taraf se ❤️",from:" ki taraf se ❤️",
       girl:"👧 pink titli final card",boy:"👦 neela rocket final card",
       sg:"👧 ladki awaaz 🗣️",sb:"👦 ladka awaaz 🗣️",cake:" cake 🎂",ready:"% taiyaar",
-      next:["Naam likho, dil bharna shuru hoga 💗","Apna naam likho ✍️","Rishta chuno 💛",
+      next:["Naam likho, dil bharna shuru hoga 💗","Apna naam likho ✍️","Rishta chuno ❤️",
         "Ladka ya ladki chuno 🎮","Apni awaaz chuno — ladki ya ladka 🗣️",
         "Paanch wajahen bharo 🎈","Chitthi likho 💌"],
       done:"Sab taiyaar hai — surprise banao! 🎉"},
-    en:{name:"Write a name…",fromYou:"— from you 💛",from:"",fromPre:"— from ",
+    en:{name:"Write a name…",fromYou:"— from you ❤️",from:"",fromPre:"— from ",
       girl:"👧 pink butterfly final card",boy:"👦 blue rocket final card",
       sg:"👧 girl voice 🗣️",sb:"👦 boy voice 🗣️",cake:" cake 🎂",ready:"% ready",
-      next:["Write the name, hearts will start filling 💗","Write your name ✍️","Choose the relation 💛",
+      next:["Write the name, hearts will start filling 💗","Write your name ✍️","Choose the relation ❤️",
         "Choose boy or girl 🎮","Choose your voice — girl or boy 🗣️",
         "Fill the five reasons 🎈","Write the letter 💌"],
       done:"All ready — make the surprise! 🎉"},
-    hi:{name:"नाम लिखो…",fromYou:"— तुम्हारी तरफ़ से 💛",from:" की तरफ़ से 💛",
+    hi:{name:"नाम लिखो…",fromYou:"— तुम्हारी तरफ़ से ❤️",from:" की तरफ़ से ❤️",
       girl:"👧 गुलाबी तितली फ़ाइनल कार्ड",boy:"👦 नीला रॉकेट फ़ाइनल कार्ड",
       sg:"👧 लड़की आवाज़ 🗣️",sb:"👦 लड़का आवाज़ 🗣️",cake:" केक 🎂",ready:"% तैयार",
-      next:["नाम लिखो, दिल भरना शुरू होगा 💗","अपना नाम लिखो ✍️","रिश्ता चुनो 💛",
+      next:["नाम लिखो, दिल भरना शुरू होगा 💗","अपना नाम लिखो ✍️","रिश्ता चुनो ❤️",
         "लड़का या लड़की चुनो 🎮","अपनी आवाज़ चुनो — लड़की या लड़का 🗣️",
         "पाँच वजहें भरो 🎈","चिट्ठी लिखो 💌"],
       done:"सब तैयार है — सरप्राइज़ बनाओ! 🎉"}
   }[LM]||null;
-  if(!LT)LT={name:"Naam likho…",fromYou:"— tumhari taraf se 💛",from:" ki taraf se 💛",girl:"👧 pink titli final card",boy:"👦 neela rocket final card",sg:"👧 ladki awaaz 🗣️",sb:"👦 ladka awaaz 🗣️",cake:" cake 🎂",ready:"% taiyaar",next:[],done:"Sab taiyaar hai — surprise banao! 🎉"};
+  if(!LT)LT={name:"Naam likho…",fromYou:"— tumhari taraf se ❤️",from:" ki taraf se ❤️",girl:"👧 pink titli final card",boy:"👦 neela rocket final card",sg:"👧 ladki awaaz 🗣️",sb:"👦 ladka awaaz 🗣️",cake:" cake 🎂",ready:"% taiyaar",next:[],done:"Sab taiyaar hai — surprise banao! 🎉"};
   var name=graphemeSlice($("inName").value.trim(),24),age=validAge($("inAge").value);
   var from=graphemeSlice($("inFrom1").value.trim()||$("inFrom").value.trim(),24);
   var cake=CAKES.filter(function(c){return c.id===selCake})[0]||CAKES[0];
@@ -5843,7 +5928,7 @@ function updateLivePreview(){
   else if(selSender==="b")bits.push(LT.sb);
   bits.push((CAKET[cake.name]||cake.name)+LT.cake);
   $("pvMeta").textContent=bits.join("  ·  ");
-  $("pvFrom").textContent=from?((LT.fromPre||"— ")+from+LT.from+(LT.fromPre?" 💛":"")):LT.fromYou;
+  $("pvFrom").textContent=from?((LT.fromPre||"— ")+from+LT.from+(LT.fromPre?" ❤️":"")):LT.fromYou;
   /* round 29: taiyaari dil-meter — naam, bhejne wala, rishta,
      ladka/ladki, wajahen, chitthi; jo baaki hai wahi batao */
   var reasonsFilled=0;
@@ -6721,7 +6806,7 @@ var petalGeom={cx:0,cy:0,scale:1};
 var petalCopyRect=null; /* card copy box: free petals steer around it */
 var petalPointer={x:-9999,y:-9999,tx:-9999,ty:-9999,vx:0,vy:0,strength:0,
   active:false,downX:0,downY:0,downT:0,down:false};
-var PETAL_COLS=["#f6a8bb","#ef7d97","#e04f6d","#f9c784","#c93a57","#f7b267"];
+var PETAL_COLS=["#f6a8bb","#ef7d97","#e04f6d","#f9c5d5","#c93a57","#ff8fab"];
 var PETAL_BTN=[
   {btn:"💗",aria:"Petals se dil banao"},
   {btn:"🌳",aria:"Ped ugao"},
@@ -7157,7 +7242,7 @@ $("s5").addEventListener("pointermove",function(e){
 });
 /* ---- photos · memory lane ---- */
 var photoIdx=0,photoTimer=null,photoSwapTimer=null;
-var PHOTO_CAPS=["A favourite moment 💛","Look at that smile! 😊","Best days ever ✨","Sweet memories 🌸","Golden moments 🎈","Pure happiness 💛","Unforgettable! 🎉","Forever favourites 🌟"];
+var PHOTO_CAPS=["A favourite moment ❤️","Look at that smile! 😊","Best days ever ✨","Sweet memories 🌸","Golden moments 🎈","Pure happiness ❤️","Unforgettable! 🎉","Forever favourites 🌟"];
 function showPhoto(i){
   if(!photos.length)return;
   var next=((i%photos.length)+photos.length)%photos.length;
@@ -7199,7 +7284,7 @@ var opened={};
 function buildEnvelopes(reasons){
   $("envGrid").innerHTML=reasons.map(function(_,i){
     return '<button class="env" data-i="'+i+'" style="--i:'+i+'" aria-label="Open envelope '+(i+1)+'">'+
-      '<span class="env-card">💛</span><span class="flap"></span>'+
+      '<span class="env-card">❤️</span><span class="flap"></span>'+
       '<span class="heart">♥</span><span class="num">No. '+(i+1)+'</span></button>';
   }).join("");
   document.querySelectorAll(".env").forEach(function(env){
@@ -7216,7 +7301,7 @@ function buildEnvelopes(reasons){
       var r=env.getBoundingClientRect();
       burst(r.left+r.width/2,r.top+r.height/2,30,6.5);
       if(count===5){
-        $("envCount").textContent="All five opened 💛";
+        $("envCount").textContent="All five opened ❤️";
         /* galti (round 13): replay/reset ke baad purana timer Keep going
            pehle hi dikha deta tha. Solution: paanchon khule hon tabhi. */
         setTimeout(function(){
@@ -7582,7 +7667,7 @@ $("fcReplay").addEventListener("click",function(){resetFinalCard();pop();var t=d
   });
   function flyHearts(el){
     var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-    var icons=["💗","💛","⭐","🎈","✨"],n=reduced?2:6;
+    var icons=["💗","❤️","⭐","🎈","✨"],n=reduced?2:6;
     for(var i=0;i<n;i++){
       (function(i){
         var h=document.createElement("span");h.className="author-heart";
@@ -7624,29 +7709,29 @@ $("fcReplay").addEventListener("click",function(){resetFinalCard();pop();var t=d
      focus bahar nikalna, bhasha badalne par caption purana rehna,
      swipe na chalna — sab yahan sambhala hai. */
   var LB=[
-    {src:"__MUSE_ASSET_0__",hinglish:"✨ Anime Author — taaj, cake aur gubbare 👑🎂",en:"✨ Anime Author — crown, cake and balloons 👑🎂",hi:"✨ एनीमे लेखक — ताज, केक और गुब्बारे 👑🎂"},
+    {src:"__MUSE_ASSET_1__",hinglish:"✨ Anime Author — taaj, cake aur gubbare 👑🎂",en:"✨ Anime Author — crown, cake and balloons 👑🎂",hi:"✨ एनीमे लेखक — ताज, केक और गुब्बारे 👑🎂"},
     {src:"__MUSE_ASSET_10__",hinglish:"Bike ke saath, raat wala style 🏍️",en:"With the bike, night style 🏍️",hi:"बाइक के साथ, रात वाला स्टाइल 🏍️"},
     {src:"__MUSE_ASSET_13__",hinglish:"Sunglasses + bike = full swag 😎",en:"Sunglasses + bike = full swag 😎",hi:"सनग्लासेस + बाइक = पूरा स्वैग 😎"},
     {src:"__MUSE_ASSET_9__",hinglish:"Author ka close-up 📸",en:"The Author, close-up 📸",hi:"लेखक का क्लोज़-अप 📸"},
     {src:"__MUSE_ASSET_14__",hinglish:"Hariyali ke saath 🌿",en:"With the greenery 🌿",hi:"हरियाली के साथ 🌿"},
-    {src:"__MUSE_ASSET_1__",hinglish:"✨ Anime Author — bike birthday party 🏍️🎈",en:"✨ Anime Author — bike birthday party 🏍️🎈",hi:"✨ एनीमे लेखक — बाइक बर्थडे पार्टी 🏍️🎈"},
+    {src:"__MUSE_ASSET_2__",hinglish:"✨ Anime Author — bike birthday party 🏍️🎈",en:"✨ Anime Author — bike birthday party 🏍️🎈",hi:"✨ एनीमे लेखक — बाइक बर्थडे पार्टी 🏍️🎈"},
     {src:"__MUSE_ASSET_15__",hinglish:"The Alley ke saamne ✨",en:"In front of The Alley ✨",hi:"The Alley के सामने ✨"},
     {src:"__MUSE_ASSET_16__",hinglish:"Brick wall, bench aur style 🧱",en:"Brick wall, bench and style 🧱",hi:"ईंट की दीवार, बेंच और स्टाइल 🧱"},
     {src:"__MUSE_ASSET_17__",hinglish:"Good Times wali deewaar ⭐",en:"The Good Times wall ⭐",hi:"Good Times वाली दीवार ⭐"},
     {src:"__MUSE_ASSET_18__",hinglish:"Royal Enfield ke saath 🏍️",en:"With the Royal Enfield 🏍️",hi:"Royal Enfield के साथ 🏍️"},
-    {src:"__MUSE_ASSET_2__",hinglish:"✨ Anime Author — paramparik rang 🌈🌼",en:"✨ Anime Author — traditional colours 🌈🌼",hi:"✨ एनीमे लेखक — पारंपरिक रंग 🌈🌼"},
+    {src:"__MUSE_ASSET_3__",hinglish:"✨ Anime Author — paramparik rang 🌈🌼",en:"✨ Anime Author — traditional colours 🌈🌼",hi:"✨ एनीमे लेखक — पारंपरिक रंग 🌈🌼"},
     {src:"__MUSE_ASSET_19__",hinglish:"Bench par aaram wala pose 🌤️",en:"Relaxed pose on the bench 🌤️",hi:"बेंच पर आराम वाला पोज़ 🌤️"},
     {src:"__MUSE_ASSET_20__",hinglish:"Purani kala, naya style 🏛️",en:"Old art, new style 🏛️",hi:"पुरानी कला, नया स्टाइल 🏛️"},
     {src:"__MUSE_ASSET_21__",hinglish:"Black & white bike wala mood 🖤",en:"Black & white bike mood 🖤",hi:"ब्लैक एंड व्हाइट बाइक वाला मूड 🖤"},
     {src:"__MUSE_ASSET_12__",hinglish:"Blazer + bike, royal look 👑",en:"Blazer + bike, royal look 👑",hi:"ब्लेज़र + बाइक, शाही लुक 👑"},
-    {src:"__MUSE_ASSET_3__",hinglish:"✨ Anime Author — royal prince, bada cake 👑🍰",en:"✨ Anime Author — royal prince, giant cake 👑🍰",hi:"✨ एनीमे लेखक — शाही राजकुमार, बड़ा केक 👑🍰"},
+    {src:"__MUSE_ASSET_4__",hinglish:"✨ Anime Author — royal prince, bada cake 👑🍰",en:"✨ Anime Author — royal prince, giant cake 👑🍰",hi:"✨ एनीमे लेखक — शाही राजकुमार, बड़ा केक 👑🍰"},
     {src:"__MUSE_ASSET_22__",hinglish:"Sunset wala look 🌇",en:"The sunset look 🌇",hi:"सूर्यास्त वाला लुक 🌇"},
     {src:"__MUSE_ASSET_23__",hinglish:"Rangeen paramparik look 🌈",en:"Colourful traditional look 🌈",hi:"रंगीन पारंपरिक लुक 🌈"},
     {src:"__MUSE_ASSET_24__",hinglish:"Gym wala junoon 💪",en:"Gym passion 💪",hi:"जिम वाला जुनून 💪"},
     {src:"__MUSE_ASSET_11__",hinglish:"Mehnat wala mirror selfie 🔥",en:"Hard-work mirror selfie 🔥",hi:"मेहनत वाली मिरर सेल्फी 🔥"},
-    {src:"__MUSE_ASSET_4__",hinglish:"🏴‍☠️ One Piece inspired pirate hero — frame todkar bahar!",en:"🏴‍☠️ One Piece inspired pirate hero — breaking out of the frame!",hi:"🏴‍☠️ One Piece से प्रेरित समुद्री डाकू हीरो — फ्रेम तोड़कर बाहर!"},
-    {src:"__MUSE_ASSET_5__",hinglish:"⭐ JoJo inspired hero pose — full attitude!",en:"⭐ JoJo inspired hero pose — full attitude!",hi:"⭐ JoJo से प्रेरित हीरो पोज़ — पूरा एटीट्यूड!"},
-    {src:"__MUSE_ASSET_6__",hinglish:"🔥 JJK inspired sorcerer hero — neeli aag wala jadoo!",en:"🔥 JJK inspired sorcerer hero — blue flame power!",hi:"🔥 JJK से प्रेरित जादूगर हीरो — नीली आग वाली शक्ति!"}
+    {src:"__MUSE_ASSET_5__",hinglish:"🏴‍☠️ One Piece inspired pirate hero — frame todkar bahar!",en:"🏴‍☠️ One Piece inspired pirate hero — breaking out of the frame!",hi:"🏴‍☠️ One Piece से प्रेरित समुद्री डाकू हीरो — फ्रेम तोड़कर बाहर!"},
+    {src:"__MUSE_ASSET_6__",hinglish:"⭐ JoJo inspired hero pose — full attitude!",en:"⭐ JoJo inspired hero pose — full attitude!",hi:"⭐ JoJo से प्रेरित हीरो पोज़ — पूरा एटीट्यूड!"},
+    {src:"__MUSE_ASSET_7__",hinglish:"🔥 JJK inspired sorcerer hero — neeli aag wala jadoo!",en:"🔥 JJK inspired sorcerer hero — blue flame power!",hi:"🔥 JJK से प्रेरित जादूगर हीरो — नीली आग वाली शक्ति!"}
   ];
   var lb=$("authorLB"),lbImg=$("lbImg"),lbCap=$("lbCap"),lbCount=$("lbCount"),
       lbIdx=0,lbTrigger=null;
@@ -7714,7 +7799,7 @@ $("fcReplay").addEventListener("click",function(){resetFinalCard();pop();var t=d
    chunte hi poori website/card/Thank You/Author badal jata hai.
    Naam, chitthi aur user ki likhi cheezein kabhi nahi badalti. */
 (function(){
-  var DICT={"Loading ho rahi hai, thodi der ruk jaiye": ["Loading, please wait a moment", "लोड हो रहा है, थोड़ी देर रुक जाइए"], "Website made by": ["Website made by", "वेबसाइट बनाई है"], "✎ Edit surprise": ["✎ Edit surprise", "✎ सरप्राइज़ बदलो", "✎ Surprise badlo"], "Birthday Surprise": ["Birthday Surprise", "जन्मदिन सरप्राइज़"], "Write your": ["Write your", "अपनी लिखो", "Apni"], "birthday letter": ["birthday letter", "जन्मदिन चिट्ठी", "birthday chitthi likho"], "6 chhote steps: naam, cake, paanch baatein, photos, chitthi aur PIN. Phir": ["6 small steps: name, cake, five reasons, photos, letter and PIN. Then", "6 छोटे कदम: नाम, केक, पाँच बातें, फ़ोटो, चिट्ठी और PIN। फिर"], "pyaar ke saath, sirf unke liye 💛": ["with love, just for them 💛", "प्यार के साथ, सिर्फ़ उनके लिए 💛"], "Step 1 of 6": ["Step 1 of 6", "कदम 1 / 6"], "Who is it for?": ["Who is it for?", "किसके लिए है?", "Kiske liye hai?"], "Naam likho, umar chaaho to add karo.": ["Write the name, add the age if you like.", "नाम लिखो, उम्र चाहो तो जोड़ दो।"], "Naam *": ["Name *", "नाम *"], "Umar (optional)": ["Age (optional)", "उम्र (वैकल्पिक)"], "Tumhara naam (bhejne wala) *": ["Your name (the sender) *", "तुम्हारा नाम (भेजने वाला) *"], "Tumhara naam (bhejne wala)": ["Your name (the sender)", "तुम्हारा नाम (भेजने वाला)"], "Who are they to you?": ["Who are they to you?", "वे तुम्हारे कौन हैं?", "Wo tumhare kaun hain?"], "Ladka hai ya ladki? Final card usi hisaab se khelega 🎮": ["Boy or girl? The final card game changes accordingly 🎮", "लड़का है या लड़की? फ़ाइनल कार्ड उसी हिसाब से खेलेगा 🎮"], "👧 Ladki · pink titli 🦋": ["👧 Girl · pink butterfly 🦋", "👧 लड़की · गुलाबी तितली 🦋"], "👦 Ladka · neela rocket 🚀": ["👦 Boy · blue rocket 🚀", "👦 लड़का · नीला रॉकेट 🚀"], "Pick the cake 🎂": ["Pick the cake 🎂", "केक चुनो 🎂", "Cake chuno 🎂"], "Chaar cake hain — jo sabse pyaara lage, use dabao. Candles surprise me bujhani hongi!": ["There are four cakes — tap the one you love most. The candles must be blown out in the surprise!", "चार केक हैं — जो सबसे प्यारा लगे, उसे दबा दो। मोमबत्तियाँ सरप्राइज़ में बुझानी होंगी!"], "Five little reasons 🎈": ["Five little reasons 🎈", "पाँच छोटी वजहें 🎈", "Paanch chhoti wajahen 🎈"], "Naam wale balloons ke baad har envelope me ek wajah khulegi. Khud likho, ya neeche wale ready-made preset chips tap karke bhar do.": ["After the name balloons, each envelope opens one reason. Write your own, or tap the ready-made preset chips below.", "नाम वाले गुब्बारों के बाद हर लिफ़ाफ़े में एक वजह खुलेगी। खुद लिखो, या नीचे वाले तैयार प्रीसेट दबाकर भर दो।"], "Preset ideas — tap karo, bhar jayega": ["Preset ideas — tap to fill", "तैयार आइडिया — दबाओ, भर जाएगा"], "Add your photos 📸": ["Add your photos 📸", "अपनी फ़ोटो जोड़ो 📸", "Apni photos jodo 📸"], "Chaaho to 8 photos tak add karo — surprise me ek pyaari si memory-lane slideshow banegi. Nahi chahiye to seedha aage badho.": ["Add up to 8 photos if you like — a sweet memory-lane slideshow will play in the surprise. Or just move ahead.", "चाहो तो 8 फ़ोटो तक जोड़ो — सरप्राइज़ में प्यारी सी यादों की स्लाइडशो बनेगी। नहीं चाहिए तो सीधा आगे बढ़ो।"], "Photos chuno": ["Choose photos", "फ़ोटो चुनो"], "Phone ya computer se photos select karo (zyada se zyada 8).": ["Select photos from your phone or computer (maximum 8).", "फ़ोन या कंप्यूटर से फ़ोटो चुनो (ज़्यादा से ज़्यादा 8)।"], "Photos sirf preview me dikhengi — share link me nahi jayengi, kyunki link bahut lamba ho jata hai.": ["Photos show only in the preview — they don't go in the share link, because the link would get too long.", "फ़ोटो सिर्फ़ प्रीव्यू में दिखेंगी — शेयर लिंक में नहीं जाएँगी, क्योंकि लिंक बहुत लंबा हो जाता है।"], "Abhi koi photo nahi hai — ye step optional hai.": ["No photos yet — this step is optional.", "अभी कोई फ़ोटो नहीं है — यह कदम वैकल्पिक है।"], "cake wala din": ["cake day", "केक वाला दिन"], "party dost": ["party friend", "पार्टी दोस्त"], "pyaari yaadein": ["sweet memories", "प्यारी यादें"], "Write your birthday letter 💌": ["Write your birthday letter 💌", "अपनी जन्मदिन चिट्ठी लिखो 💌", "Apni birthday chitthi likho 💌"], "Dil ki baat apne shabdon me likho, ya preset chitthi tap karke use apna bana lo.": ["Write from your heart in your own words, or tap a preset letter and make it yours.", "दिल की बात अपने शब्दों में लिखो, या तैयार चिट्ठी दबाकर उसे अपनी बना लो।"], "Tumhari chitthi": ["Your letter", "तुम्हारी चिट्ठी"], "Preset chitthiyan": ["Preset letters", "तैयार चिट्ठियाँ"], "Haath ki likhawat chuno ✍️": ["Choose the handwriting ✍️", "हाथ की लिखावट चुनो ✍️"], "Jo likhawat chunoge, poora card aur chitthi usi me dikhega.": ["The whole card and letter will appear in the handwriting you choose.", "जो लिखावट चुनोगे, पूरा कार्ड और चिट्ठी उसी में दिखेगा।"], "PIN daalo (optional) 🔐": ["Set a PIN (optional) 🔐", "PIN डालो (वैकल्पिक) 🔐"], "Chaaho to surprise par ek chhota sa lock laga do — card wala link kholne par pehle PIN manga jayega, sahi PIN par hi card khulega.": ["Add a small lock to the surprise if you like — the card link will ask for the PIN first, and the card opens only with the right PIN.", "चाहो तो सरप्राइज़ पर छोटा सा ताला लगा दो — कार्ड वाला लिंक खोलने पर पहले PIN माँगा जाएगा, सही PIN पर ही कार्ड खुलेगा।"], "Apna PIN chuno": ["Choose your PIN", "अपना PIN चुनो"], "4 ya 6 digit ka PIN rakho aur use alag se bata dena. PIN nahi chahiye to neeche skip kar do.": ["Keep a 4 or 6 digit PIN and tell it separately. Skip below if you don't want a PIN.", "4 या 6 अंकों का PIN रखो और उसे अलग से बता देना। PIN नहीं चाहिए तो नीचे छोड़ दो।"], "4 digit": ["4 digits", "4 अंक"], "6 digit": ["6 digits", "6 अंक"], "Keypad se PIN daalo, ya skip karo": ["Enter the PIN on the keypad, or skip", "कीपैड से PIN डालो, या छोड़ दो"], "🔓 PIN nahi chahiye — skip karo": ["🔓 No PIN needed — skip", "🔓 PIN नहीं चाहिए — छोड़ दो"], "Craft Surprise & Preview": ["Craft Surprise & Preview", "सरप्राइज़ बनाओ और प्रीव्यू देखो", "Surprise banao aur preview dekho"], "Ye button dabate hi tumhara surprise": ["As soon as you tap this button, your surprise will be", "यह बटन दबाते ही तुम्हारा सरप्राइज़"], "craft": ["crafted", "बनेगा"], "hoga aur uske saath-saath": ["and along with it the", "और उसके साथ-साथ"], "preview": ["preview", "प्रीव्यू"], "Naam sajaya ja raha hai": ["Decorating the name", "नाम सजाया जा रहा है"], "Cake taiyaar ho raha hai": ["Preparing the cake", "केक तैयार हो रहा है"], "Balloons phulaye ja rahe hain": ["Blowing up the balloons", "गुब्बारे फुलाए जा रहे हैं"], "Paanch envelopes band ho rahe hain": ["Sealing the five envelopes", "पाँच लिफ़ाफ़े बंद हो रहे हैं"], "Chitthi par bow lag raha hai": ["Tying a bow on the letter", "चिट्ठी पर बो लगाया जा रहा है"], "Fireworks set ho rahe hain": ["Setting up the fireworks", "आतिशबाज़ी तैयार हो रही है"], "▶ Preview dekho": ["▶ Watch the preview", "▶ प्रीव्यू देखो"], "← Back": ["← Back", "← पीछे"], "Let's begin →": ["Let's begin →", "शुरू करें →", "Shuru karein →"], "Continue →": ["Continue →", "आगे बढ़ो →", "Aage badho →"], "Upar right wale buttons se background music 🔊 aur voice narration 🗣️ chalegi.": ["The top-right buttons control background music 🔊 and voice narration 🗣️.", "ऊपर दाएँ वाले बटनों से बैकग्राउंड संगीत 🔊 और आवाज़ 🗣️ चलेगी।"], "Tumhara card aisa dikhega": ["Your card will look like this", "तुम्हारा कार्ड ऐसा दिखेगा"], "Naam likho…": ["Write a name…", "नाम लिखो…"], "Relation aur cake chuno, yahan turant dikhega": ["Choose the relation and cake, it shows here instantly", "रिश्ता और केक चुनो, यहाँ तुरंत दिखेगा"], "— tumhari taraf se 💛": ["— from you 💛", "— तुम्हारी तरफ़ से 💛"], "Ek chhota sa lock hai": ["There is a small lock", "एक छोटा सा ताला है"], "Surprise locked hai": ["The surprise is locked", "सरप्राइज़ बंद है"], "PIN daalo, phir surprise khulega.": ["Enter the PIN, then the surprise will open.", "PIN डालो, फिर सरप्राइज़ खुलेगा।"], "Surprise kholo 🎁": ["Open the surprise 🎁", "सरप्राइज़ खोलो 🎁"], "For": ["For", "के लिए", "Ke liye"], "A surprise is waiting for you —": ["A surprise is waiting for you —", "एक सरप्राइज़ तुम्हारा इंतज़ार कर रहा है —", "Ek surprise tumhara intezaar kar raha hai —"], "made only for your smile.": ["made only for your smile.", "सिर्फ़ तुम्हारी मुस्कान के लिए बनाया है।", "sirf tumhari muskurahat ke liye banaya hai."], "Unwrap 🎁": ["Unwrap 🎁", "खोलो 🎁", "Kholo 🎁"], "— from": ["— from", "— की तरफ़ से", "— ki taraf se"], "psst…": ["psst…", "सुनो…", "suno…"], "hit the lights": ["turn on the lights", "बत्ती जलाओ", "batti jalao"], "Something is hiding in the dark…": ["Something is hiding in the dark…", "अँधेरे में कुछ छिपा है…", "Andhere me kuch chhupa hai…"], "There you are! The room was": ["There you are! The room was", "मिल गए! कमरा", "Mil gaye! Kamra"], "waiting just for you. 🎉": ["waiting just for you. 🎉", "सिर्फ़ तुम्हारा इंतज़ार कर रहा था। 🎉", "sirf tumhara intezaar kar raha tha. 🎉"], "🔊 sound on": ["🔊 sound on", "🔊 आवाज़ चालू", "🔊 awaaz chalu"], "Unwrap it 🎁": ["Unwrap it 🎁", "इसे खोलो 🎁", "Ise kholo 🎁"], "✨ make a wish ✨": ["✨ make a wish ✨", "✨ मनोकामना करो ✨", "✨ wish maango ✨"], "Happy Birthday to": ["Happy Birthday to", "जन्मदिन मुबारक", "Janamdin mubarak"], "someone worth": ["someone worth", "उस ख़ास इंसान को", "us khaas insaan ko"], "celebrating": ["celebrating", "जिसका जश्न बनता है", "jiska jashn banta hai"], "Petals ko haath se ghumao — tap karo to dil banega 💗": ["Drag through the petals — tap and a heart will form 💗", "पंखुड़ियों को हाथ से घुमाओ — दबाओ तो दिल बनेगा 💗"], "🎂 The cake": ["🎂 The cake", "🎂 केक", "🎂 Cake"], "Make a wish": ["Make a wish", "मनोकामना करो", "Wish maango"], "Aankhein band karo… dil se wish maango, phir cake dabao 🕯️": ["Close your eyes… wish from your heart, then tap the cake 🕯️", "आँखें बंद करो… दिल से मनोकामना करो, फिर केक दबाओ 🕯️"], "✨ Wish granted ✨": ["✨ Wish granted ✨", "✨ मनोकामना पूरी ✨", "✨ Wish poori ✨"], "Make a wish ✨": ["Make a wish ✨", "मनोकामना करो ✨", "Wish maango ✨"], "Your wish is on its way →": ["Your wish is on its way →", "तुम्हारी मनोकामना रास्ते में है →", "Tumhari wish raaste me hai →"], "Light the candles again": ["Light the candles again", "मोमबत्तियाँ फिर जलाओ", "Candles phir jalao"], "Look up": ["Look up", "ऊपर देखो", "Upar dekho"], "Your name, in balloons": ["Your name, in balloons", "तुम्हारा नाम, गुब्बारों में", "Tumhara naam, gubbaron me"], "Birthday post for you →": ["Birthday post for you →", "तुम्हारे लिए जन्मदिन डाक →", "Tumhare liye birthday post →"], "Memory lane": ["Memory lane", "यादों की गली", "Yaadon ki gali"], "Our favourite": ["Our favourite", "हमारे पसंदीदा", "Hamare pasandeeda"], "moments": ["moments", "पल", "pal"], "One last letter →": ["One last letter →", "एक आख़िरी चिट्ठी →", "Ek aakhri chitthi →"], "Birthday post": ["Birthday post", "जन्मदिन डाक"], "Five little reasons": ["Five little reasons", "पाँच छोटी वजहें", "Paanch chhoti wajahen"], "Your first envelope is calling… 💌": ["Your first envelope is calling… 💌", "तुम्हारा पहला लिफ़ाफ़ा बुला रहा है… 💌", "Tumhara pehla lifafa bula raha hai… 💌"], "Keep going →": ["Keep going →", "आगे बढ़ते रहो →", "Aage badhte raho →"], "And finally": ["And finally", "और आख़िर में", "Aur aakhir me"], "A letter, just for you": ["A letter, just for you", "एक चिट्ठी, सिर्फ़ तुम्हारे लिए", "Ek chitthi, sirf tumhare liye"], "↩ Fold it back": ["↩ Fold it back", "↩ वापस मोड़ो", "↩ Wapas modo"], "Almost midnight": ["Almost midnight", "आधी रात होने वाली है", "Aadhi raat hone wali hai"], "Wait for": ["Wait for", "इंतज़ार करो", "Intezaar karo"], "the moment…": ["the moment…", "उस पल का…", "us pal ka…"], "Three seconds to your day,": ["Three seconds to your day,", "तुम्हारे दिन में तीन सेकंड,", "Tumhare din me teen second,"], "Gift unwrap karo →": ["Unwrap the gift →", "तोहफ़ा खोलो →"], "By royal decree of friendship": ["By royal decree of friendship", "दोस्ती के शाही फ़रमान से", "Dosti ke shaahi farmaan se"], "Officially": ["Officially", "आधिकारिक रूप से", "Pakka taur par"], "your day": ["your day", "तुम्हारा दिन", "tumhara din"], "Certificate of": ["Certificate of", "प्रमाणपत्र", "Certificate"], "Birthday Awesomeness": ["Birthday Awesomeness", "जन्मदिन की शान", "Birthday ki shaan"], "This certifies that": ["This certifies that", "यह प्रमाणित करता है कि", "Ye pakka hai ki"], "is officially the star of today — entitled to cake, hugs, and unlimited smiles.": ["is officially the star of today — entitled to cake, hugs, and unlimited smiles.", "आज का आधिकारिक सितारा है — केक, गले लगने और अनगिनत मुस्कानों का हक़दार।", "aaj ka pakka sitaara hai — cake, gale lagne aur anginat muskurahaton ka haqdaar."], "Your Day": ["Your Day", "तुम्हारा दिन", "Tumhara Din"], "Cake time →": ["Cake time →", "केक का समय →", "Cake ka time →"], "Pull… and let go": ["Pull… and let go", "खींचो… और छोड़ दो", "Kheecho… aur chhod do"], "Shoot the heart 💘": ["Shoot the heart 💘", "दिल पर निशाना लगाओ 💘", "Dil par nishaana lagao 💘"], ", dil ko chhoo kar khelo — phir dori kheech kar chhod do, dil khul jayega 💓": [", touch the heart and play — then pull the string, let go, and the heart will open 💓", ", दिल को छूकर खेलो — फिर डोरी खींचकर छोड़ दो, दिल खुल जाएगा 💓"], "💘 Dil khul gaya, petals naach uthe!": ["💘 The heart opened, the petals are dancing!", "💘 दिल खुल गया, पंखुड़ियाँ नाच उठीं!"], "Dil ko chhoo kar ghumao, phir dori kheech kar chhod do 🌸": ["Touch and swirl the heart, then pull the string and let go 🌸", "दिल को छूकर घुमाओ, फिर डोरी खींचकर छोड़ दो 🌸"], "🏹 Shoot": ["🏹 Shoot", "🏹 चलाओ", "🏹 Chalao"], "🌸 Aage →": ["🌸 Next →", "🌸 आगे →"], "Tied by a red thread": ["Tied by a red thread", "लाल धागे से बँधे", "Laal dhaage se bandhe"], "Stitch our hearts": ["Stitch our hearts", "हमारे दिल जोड़ो", "Hamare dil jodo"], "Two hearts, one red thread. 💛": ["Two hearts, one red thread. 💛", "दो दिल, एक लाल धागा। 💛", "Do dil, ek laal dhaaga. 💛"], "🧵 Stitch": ["🧵 Stitch", "🧵 जोड़ो", "🧵 Jodo"], "Tied together →": ["Tied together →", "साथ बँध गए →", "Saath bandh gaye →"], "Knock knock…": ["Knock knock…", "खट खट…", "Khat khat…"], "Someone's at the door": ["Someone's at the door", "दरवाज़े पर कोई है", "Darwaze par koi hai"], "A tiny mouse has a delivery for you. 🐭": ["A tiny mouse has a delivery for you. 🐭", "एक छोटा चूहा तुम्हारे लिए कुछ लाया है। 🐭", "Ek chhota chooha tumhare liye kuch laya hai. 🐭"], "Knock knock! 🐭": ["Knock knock! 🐭", "खट खट! 🐭", "Khat khat! 🐭"], "🎵 The mice are singing… listen till the song ends 🐭": ["🎵 The mice are singing… listen till the song ends 🐭", "🎵 चूहे गा रहे हैं… गाना खत्म होने तक सुनो 🐭", "🎵 Choohe gaa rahe hain… gaana khatm hone tak suno 🐭"], "✊ Knock knock": ["✊ Knock knock", "✊ खट खटाओ", "✊ Khat khatao"], "Open it! →": ["Open it! →", "खोलो! →", "Kholo! →"], "🐭 Sing again": ["🐭 Sing again", "🐭 फिर गाओ", "🐭 Phir gao"], "Just for you": ["Just for you", "सिर्फ़ तुम्हारे लिए", "Sirf tumhare liye"], "Flowers for": ["Flowers for", "फूल", "Phool"], "you": ["you", "तुम्हारे लिए", "tumhare liye"], "💐 Shake bouquet": ["💐 Shake bouquet", "💐 गुलदस्ता हिलाओ", "💐 Guldasta hilao"], "One last thing →": ["One last thing →", "एक आख़िरी चीज़ →", "Ek aakhri cheez →"], "Knock knock… meow!": ["Knock knock… meow!", "खट खट… म्याऊँ!", "Khat khat… meow!"], "The cats came to say": ["The cats came to say", "बिल्लियाँ कहने आई हैं", "Billiyan kehne aayi hain"], "Happy Birthday!": ["Happy Birthday!", "जन्मदिन मुबारक!", "Janamdin mubarak!"], "Yay, party time! 🎉": ["Yay, party time! 🎉", "वाह, पार्टी का समय! 🎉", "Wah, party ka time! 🎉"], "We love you! 💛": ["We love you! 💛", "हम तुमसे प्यार करते हैं! 💛", "Hum tumse pyaar karte hain! 💛"], "Cake, cake! 🍰": ["Cake, cake! 🍰", "केक, केक! 🍰"], "One last sky →": ["One last sky →", "एक आख़िरी आसमान →", "Ek aakhri aasmaan →"], "For you, always": ["For you, always", "तुम्हारे लिए, हमेशा", "Tumhare liye, hamesha"], "Happy Birthday,": ["Happy Birthday,", "जन्मदिन मुबारक,", "Janamdin mubarak,"], "Made with love, just for you.": ["Made with love, just for you.", "प्यार से बनाया, सिर्फ़ तुम्हारे लिए।", "Pyaar se banaya, sirf tumhare liye."], "May your year sparkle like tonight's sky.": ["May your year sparkle like tonight's sky.", "तुम्हारा साल आज के आसमान की तरह चमके।", "Tumhara saal aaj ke aasmaan ki tarah chamke."], "🎉 Sticker Party!": ["🎉 Sticker Party!", "🎉 स्टिकर पार्टी!"], "Stickers ko dabao, maza aayega!": ["Tap the stickers, it's fun!", "स्टिकर दबाओ, मज़ा आएगा!"], "↺ Phir khelo": ["↺ Play again", "↺ फिर खेलो"], "↺ Watch it again": ["↺ Watch it again", "↺ फिर से देखो", "↺ Phir se dekho"], "Read the letter again": ["Read the letter again", "चिट्ठी फिर पढ़ो", "Chitthi phir padho"], "Your surprise is ready 💌": ["Your surprise is ready 💌", "तुम्हारा सरप्राइज़ तैयार है 💌", "Tumhara surprise taiyaar hai 💌"], "⏳ Poora link ban raha hai…": ["⏳ Making your full link…", "⏳ पूरा लिंक बन रहा है…"], "Kuch badalna ho to": ["To change anything, go back to the builder with", "कुछ बदलना हो तो"], "se builder me wapas jao.": [".", "से बिल्डर में वापस जाओ।"], "💌 Thank You — aakhri card kholo →": ["💌 Thank You — open the last card →", "💌 धन्यवाद — आख़िरी कार्ड खोलो →"], "Card khatm, pyaar nahi": ["The card ends, the love doesn't", "कार्ड खत्म, प्यार नहीं"], "Thank You,": ["Thank You,", "धन्यवाद,", "Dhanyavaad,"], "Itna pyaara din manane ke liye dil se shukriya.": ["Thank you from the heart for celebrating such a lovely day.", "इतना प्यारा दिन मनाने के लिए दिल से शुक्रिया।"], "Cake aur stickers dabao — aakhri jashn abhi baaki hai!": ["Tap the cake and stickers — the last celebration is still left!", "केक और स्टिकर दबाओ — आख़िरी जश्न अभी बाकी है!"], "Cake dabao, dil udenge 💗": ["Tap the cake, hearts will fly 💗", "केक दबाओ, दिल उड़ेंगे 💗"], "← Aasmaan phir dekho": ["← See the sky again", "← आसमान फिर देखो"], "↺ Card phir se": ["↺ Card from the start", "↺ कार्ड फिर से"], "👑 Author — Made by Makwana Krish": ["👑 Author — Made by Makwana Krish", "👑 लेखक — मकवाना कृष द्वारा बनाया गया"], "📸 Author ki photo ki jagah ready hai — photo baad me yahan lagegi · dabakar dekho 💗": ["📸 The Author's photo spot is ready — the photo will go here · tap it 💗", "📸 लेखक की फ़ोटो की जगह तैयार है — फ़ोटो बाद में यहाँ लगेगी · दबाकर देखो 💗"], "Made by": ["Made by", "बनाया है"], "Author": ["Author", "लेखक"], "Sticker dabao, Author ko dil bhejo 💌": ["Tap a sticker, send the Author a heart 💌", "स्टिकर दबाओ, लेखक को दिल भेजो 💌"], "loop rounds / trials 🔁": ["loop rounds / trials 🔁", "लूप राउंड / ट्रायल 🔁"], "interactive scenes + Thank You 🎂": ["interactive scenes + Thank You 🎂", "इंटरैक्टिव सीन + धन्यवाद 🎂"], "bhasha — English · हिंदी · Hindi-English 🌐": ["languages — English · Hindi · Hindi-English 🌐", "भाषाएँ — English · हिंदी · Hindi-English 🌐"], "2026 · ek hi din, lagatar loop ⏰": ["2026 · one day, non-stop loops ⏰", "2026 · एक ही दिन, लगातार लूप ⏰"], "📋 Poori report": ["📋 Full report", "📋 पूरी रिपोर्ट"], "🧪 Trials": ["🧪 Trials", "🧪 ट्रायल"], "🐛 Galtiyan": ["🐛 Mistakes", "🐛 गलतियाँ"], "✨ Improvement": ["✨ Improvement", "✨ सुधार"], "🧪 Trials — loop rounds ki list": ["🧪 Trials — the loop rounds list", "🧪 ट्रायल — लूप राउंड की सूची"], "🌱 Starting model": ["🌱 Starting model", "🌱 शुरुआती मॉडल"], "🏆 End model (ab wala)": ["🏆 End model (current)", "🏆 अंतिम मॉडल (अब वाला)"], "✨ Improvements": ["✨ Improvements", "✨ सुधार"], "🐛 Galtiyan aur unka solution": ["🐛 Mistakes and their solutions", "🐛 गलतियाँ और उनका समाधान"], "🕰️ Version safar aur time": ["🕰️ Version journey and time", "🕰️ वर्शन का सफ़र और समय"], "✨ Anime + 📸 Real photos ki jagah": ["📸 Spots for the Author's photos", "📸 लेखक की फ़ोटो की जगह"], "Author ki asli photos aane par in teen jagah par achhe se set hongi — abhi dabakar dekho, dil udenge 💗": ["When the Author's real photos arrive, they will be set nicely in these three spots — tap them now, hearts will fly 💗", "लेखक की असली फ़ोटो आने पर इन तीन जगहों पर अच्छे से लगेंगी — अभी दबाकर देखो, दिल उड़ेंगे 💗"], "Photo 1": ["Photo 1", "फ़ोटो 1"], "Photo 2": ["Photo 2", "फ़ोटो 2"], "Photo 3": ["Photo 3", "फ़ोटो 3"], "yahan lagegi": ["will go here", "यहाँ लगेगी"], "↩ Card par wapas": ["↩ Back to the card", "↩ कार्ड पर वापस"], "🎲 Kuch naya bhar do": ["🎲 Fill something new", "🎲 कुछ नया भर दो"], "🎲 Random chitthi": ["🎲 Random letter", "🎲 कोई भी चिट्ठी"]};
+  var DICT={"Loading ho rahi hai, thodi der ruk jaiye": ["Loading, please wait a moment", "लोड हो रहा है, थोड़ी देर रुक जाइए"], "Website made by": ["Website made by", "वेबसाइट बनाई है"], "✎ Edit surprise": ["✎ Edit surprise", "✎ सरप्राइज़ बदलो", "✎ Surprise badlo"], "Birthday Surprise": ["Birthday Surprise", "जन्मदिन सरप्राइज़"], "Write your": ["Write your", "अपनी लिखो", "Apni"], "birthday letter": ["birthday letter", "जन्मदिन चिट्ठी", "birthday chitthi likho"], "6 chhote steps: naam, cake, paanch baatein, photos, chitthi aur PIN. Phir": ["6 small steps: name, cake, five reasons, photos, letter and PIN. Then", "6 छोटे कदम: नाम, केक, पाँच बातें, फ़ोटो, चिट्ठी और PIN। फिर"], "pyaar ke saath, sirf unke liye ❤️": ["with love, just for them ❤️", "प्यार के साथ, सिर्फ़ उनके लिए ❤️"], "Step 1 of 6": ["Step 1 of 6", "कदम 1 / 6"], "Who is it for?": ["Who is it for?", "किसके लिए है?", "Kiske liye hai?"], "Naam likho, umar chaaho to add karo.": ["Write the name, add the age if you like.", "नाम लिखो, उम्र चाहो तो जोड़ दो।"], "Naam *": ["Name *", "नाम *"], "Umar (optional)": ["Age (optional)", "उम्र (वैकल्पिक)"], "Tumhara naam (bhejne wala) *": ["Your name (the sender) *", "तुम्हारा नाम (भेजने वाला) *"], "Tumhara naam (bhejne wala)": ["Your name (the sender)", "तुम्हारा नाम (भेजने वाला)"], "Who are they to you?": ["Who are they to you?", "वे तुम्हारे कौन हैं?", "Wo tumhare kaun hain?"], "Ladka hai ya ladki? Final card usi hisaab se khelega 🎮": ["Boy or girl? The final card game changes accordingly 🎮", "लड़का है या लड़की? फ़ाइनल कार्ड उसी हिसाब से खेलेगा 🎮"], "👧 Ladki · pink titli 🦋": ["👧 Girl · pink butterfly 🦋", "👧 लड़की · गुलाबी तितली 🦋"], "👦 Ladka · neela rocket 🚀": ["👦 Boy · blue rocket 🚀", "👦 लड़का · नीला रॉकेट 🚀"], "Pick the cake 🎂": ["Pick the cake 🎂", "केक चुनो 🎂", "Cake chuno 🎂"], "Chaar cake hain — jo sabse pyaara lage, use dabao. Candles surprise me bujhani hongi!": ["There are four cakes — tap the one you love most. The candles must be blown out in the surprise!", "चार केक हैं — जो सबसे प्यारा लगे, उसे दबा दो। मोमबत्तियाँ सरप्राइज़ में बुझानी होंगी!"], "Five little reasons 🎈": ["Five little reasons 🎈", "पाँच छोटी वजहें 🎈", "Paanch chhoti wajahen 🎈"], "Naam wale balloons ke baad har envelope me ek wajah khulegi. Khud likho, ya neeche wale ready-made preset chips tap karke bhar do.": ["After the name balloons, each envelope opens one reason. Write your own, or tap the ready-made preset chips below.", "नाम वाले गुब्बारों के बाद हर लिफ़ाफ़े में एक वजह खुलेगी। खुद लिखो, या नीचे वाले तैयार प्रीसेट दबाकर भर दो।"], "Preset ideas — tap karo, bhar jayega": ["Preset ideas — tap to fill", "तैयार आइडिया — दबाओ, भर जाएगा"], "Add your photos 📸": ["Add your photos 📸", "अपनी फ़ोटो जोड़ो 📸", "Apni photos jodo 📸"], "Chaaho to 8 photos tak add karo — surprise me ek pyaari si memory-lane slideshow banegi. Nahi chahiye to seedha aage badho.": ["Add up to 8 photos if you like — a sweet memory-lane slideshow will play in the surprise. Or just move ahead.", "चाहो तो 8 फ़ोटो तक जोड़ो — सरप्राइज़ में प्यारी सी यादों की स्लाइडशो बनेगी। नहीं चाहिए तो सीधा आगे बढ़ो।"], "Photos chuno": ["Choose photos", "फ़ोटो चुनो"], "Phone ya computer se photos select karo (zyada se zyada 8).": ["Select photos from your phone or computer (maximum 8).", "फ़ोन या कंप्यूटर से फ़ोटो चुनो (ज़्यादा से ज़्यादा 8)।"], "Photos sirf preview me dikhengi — share link me nahi jayengi, kyunki link bahut lamba ho jata hai.": ["Photos show only in the preview — they don't go in the share link, because the link would get too long.", "फ़ोटो सिर्फ़ प्रीव्यू में दिखेंगी — शेयर लिंक में नहीं जाएँगी, क्योंकि लिंक बहुत लंबा हो जाता है।"], "Abhi koi photo nahi hai — ye step optional hai.": ["No photos yet — this step is optional.", "अभी कोई फ़ोटो नहीं है — यह कदम वैकल्पिक है।"], "cake wala din": ["cake day", "केक वाला दिन"], "party dost": ["party friend", "पार्टी दोस्त"], "pyaari yaadein": ["sweet memories", "प्यारी यादें"], "Write your birthday letter 💌": ["Write your birthday letter 💌", "अपनी जन्मदिन चिट्ठी लिखो 💌", "Apni birthday chitthi likho 💌"], "Dil ki baat apne shabdon me likho, ya preset chitthi tap karke use apna bana lo.": ["Write from your heart in your own words, or tap a preset letter and make it yours.", "दिल की बात अपने शब्दों में लिखो, या तैयार चिट्ठी दबाकर उसे अपनी बना लो।"], "Tumhari chitthi": ["Your letter", "तुम्हारी चिट्ठी"], "Preset chitthiyan": ["Preset letters", "तैयार चिट्ठियाँ"], "Haath ki likhawat chuno ✍️": ["Choose the handwriting ✍️", "हाथ की लिखावट चुनो ✍️"], "Jo likhawat chunoge, poora card aur chitthi usi me dikhega.": ["The whole card and letter will appear in the handwriting you choose.", "जो लिखावट चुनोगे, पूरा कार्ड और चिट्ठी उसी में दिखेगा।"], "PIN daalo (optional) 🔐": ["Set a PIN (optional) 🔐", "PIN डालो (वैकल्पिक) 🔐"], "Chaaho to surprise par ek chhota sa lock laga do — card wala link kholne par pehle PIN manga jayega, sahi PIN par hi card khulega.": ["Add a small lock to the surprise if you like — the card link will ask for the PIN first, and the card opens only with the right PIN.", "चाहो तो सरप्राइज़ पर छोटा सा ताला लगा दो — कार्ड वाला लिंक खोलने पर पहले PIN माँगा जाएगा, सही PIN पर ही कार्ड खुलेगा।"], "Apna PIN chuno": ["Choose your PIN", "अपना PIN चुनो"], "4 ya 6 digit ka PIN rakho aur use alag se bata dena. PIN nahi chahiye to neeche skip kar do.": ["Keep a 4 or 6 digit PIN and tell it separately. Skip below if you don't want a PIN.", "4 या 6 अंकों का PIN रखो और उसे अलग से बता देना। PIN नहीं चाहिए तो नीचे छोड़ दो।"], "4 digit": ["4 digits", "4 अंक"], "6 digit": ["6 digits", "6 अंक"], "Keypad se PIN daalo, ya skip karo": ["Enter the PIN on the keypad, or skip", "कीपैड से PIN डालो, या छोड़ दो"], "🔓 PIN nahi chahiye — skip karo": ["🔓 No PIN needed — skip", "🔓 PIN नहीं चाहिए — छोड़ दो"], "Craft Surprise & Preview": ["Craft Surprise & Preview", "सरप्राइज़ बनाओ और प्रीव्यू देखो", "Surprise banao aur preview dekho"], "Ye button dabate hi tumhara surprise": ["As soon as you tap this button, your surprise will be", "यह बटन दबाते ही तुम्हारा सरप्राइज़"], "craft": ["crafted", "बनेगा"], "hoga aur uske saath-saath": ["and along with it the", "और उसके साथ-साथ"], "preview": ["preview", "प्रीव्यू"], "Naam sajaya ja raha hai": ["Decorating the name", "नाम सजाया जा रहा है"], "Cake taiyaar ho raha hai": ["Preparing the cake", "केक तैयार हो रहा है"], "Balloons phulaye ja rahe hain": ["Blowing up the balloons", "गुब्बारे फुलाए जा रहे हैं"], "Paanch envelopes band ho rahe hain": ["Sealing the five envelopes", "पाँच लिफ़ाफ़े बंद हो रहे हैं"], "Chitthi par bow lag raha hai": ["Tying a bow on the letter", "चिट्ठी पर बो लगाया जा रहा है"], "Fireworks set ho rahe hain": ["Setting up the fireworks", "आतिशबाज़ी तैयार हो रही है"], "▶ Preview dekho": ["▶ Watch the preview", "▶ प्रीव्यू देखो"], "← Back": ["← Back", "← पीछे"], "Let's begin →": ["Let's begin →", "शुरू करें →", "Shuru karein →"], "Continue →": ["Continue →", "आगे बढ़ो →", "Aage badho →"], "Upar right wale buttons se background music 🔊 aur voice narration 🗣️ chalegi.": ["The top-right buttons control background music 🔊 and voice narration 🗣️.", "ऊपर दाएँ वाले बटनों से बैकग्राउंड संगीत 🔊 और आवाज़ 🗣️ चलेगी।"], "Tumhara card aisa dikhega": ["Your card will look like this", "तुम्हारा कार्ड ऐसा दिखेगा"], "Naam likho…": ["Write a name…", "नाम लिखो…"], "Relation aur cake chuno, yahan turant dikhega": ["Choose the relation and cake, it shows here instantly", "रिश्ता और केक चुनो, यहाँ तुरंत दिखेगा"], "— tumhari taraf se ❤️": ["— from you ❤️", "— तुम्हारी तरफ़ से ❤️"], "Ek chhota sa lock hai": ["There is a small lock", "एक छोटा सा ताला है"], "Surprise locked hai": ["The surprise is locked", "सरप्राइज़ बंद है"], "PIN daalo, phir surprise khulega.": ["Enter the PIN, then the surprise will open.", "PIN डालो, फिर सरप्राइज़ खुलेगा।"], "Surprise kholo 🎁": ["Open the surprise 🎁", "सरप्राइज़ खोलो 🎁"], "For": ["For", "के लिए", "Ke liye"], "A surprise is waiting for you —": ["A surprise is waiting for you —", "एक सरप्राइज़ तुम्हारा इंतज़ार कर रहा है —", "Ek surprise tumhara intezaar kar raha hai —"], "made only for your smile.": ["made only for your smile.", "सिर्फ़ तुम्हारी मुस्कान के लिए बनाया है।", "sirf tumhari muskurahat ke liye banaya hai."], "Unwrap 🎁": ["Unwrap 🎁", "खोलो 🎁", "Kholo 🎁"], "— from": ["— from", "— की तरफ़ से", "— ki taraf se"], "psst…": ["psst…", "सुनो…", "suno…"], "hit the lights": ["turn on the lights", "बत्ती जलाओ", "batti jalao"], "Something is hiding in the dark…": ["Something is hiding in the dark…", "अँधेरे में कुछ छिपा है…", "Andhere me kuch chhupa hai…"], "There you are! The room was": ["There you are! The room was", "मिल गए! कमरा", "Mil gaye! Kamra"], "waiting just for you. 🎉": ["waiting just for you. 🎉", "सिर्फ़ तुम्हारा इंतज़ार कर रहा था। 🎉", "sirf tumhara intezaar kar raha tha. 🎉"], "🔊 sound on": ["🔊 sound on", "🔊 आवाज़ चालू", "🔊 awaaz chalu"], "Unwrap it 🎁": ["Unwrap it 🎁", "इसे खोलो 🎁", "Ise kholo 🎁"], "✨ make a wish ✨": ["✨ make a wish ✨", "✨ मनोकामना करो ✨", "✨ wish maango ✨"], "Happy Birthday to": ["Happy Birthday to", "जन्मदिन मुबारक", "Janamdin mubarak"], "someone worth": ["someone worth", "उस ख़ास इंसान को", "us khaas insaan ko"], "celebrating": ["celebrating", "जिसका जश्न बनता है", "jiska jashn banta hai"], "Petals ko haath se ghumao — tap karo to dil banega 💗": ["Drag through the petals — tap and a heart will form 💗", "पंखुड़ियों को हाथ से घुमाओ — दबाओ तो दिल बनेगा 💗"], "🎂 The cake": ["🎂 The cake", "🎂 केक", "🎂 Cake"], "Make a wish": ["Make a wish", "मनोकामना करो", "Wish maango"], "Aankhein band karo… dil se wish maango, phir cake dabao 🕯️": ["Close your eyes… wish from your heart, then tap the cake 🕯️", "आँखें बंद करो… दिल से मनोकामना करो, फिर केक दबाओ 🕯️"], "✨ Wish granted ✨": ["✨ Wish granted ✨", "✨ मनोकामना पूरी ✨", "✨ Wish poori ✨"], "Make a wish ✨": ["Make a wish ✨", "मनोकामना करो ✨", "Wish maango ✨"], "Your wish is on its way →": ["Your wish is on its way →", "तुम्हारी मनोकामना रास्ते में है →", "Tumhari wish raaste me hai →"], "Light the candles again": ["Light the candles again", "मोमबत्तियाँ फिर जलाओ", "Candles phir jalao"], "Look up": ["Look up", "ऊपर देखो", "Upar dekho"], "Your name, in balloons": ["Your name, in balloons", "तुम्हारा नाम, गुब्बारों में", "Tumhara naam, gubbaron me"], "Birthday post for you →": ["Birthday post for you →", "तुम्हारे लिए जन्मदिन डाक →", "Tumhare liye birthday post →"], "Memory lane": ["Memory lane", "यादों की गली", "Yaadon ki gali"], "Our favourite": ["Our favourite", "हमारे पसंदीदा", "Hamare pasandeeda"], "moments": ["moments", "पल", "pal"], "One last letter →": ["One last letter →", "एक आख़िरी चिट्ठी →", "Ek aakhri chitthi →"], "Birthday post": ["Birthday post", "जन्मदिन डाक"], "Five little reasons": ["Five little reasons", "पाँच छोटी वजहें", "Paanch chhoti wajahen"], "Your first envelope is calling… 💌": ["Your first envelope is calling… 💌", "तुम्हारा पहला लिफ़ाफ़ा बुला रहा है… 💌", "Tumhara pehla lifafa bula raha hai… 💌"], "Keep going →": ["Keep going →", "आगे बढ़ते रहो →", "Aage badhte raho →"], "And finally": ["And finally", "और आख़िर में", "Aur aakhir me"], "A letter, just for you": ["A letter, just for you", "एक चिट्ठी, सिर्फ़ तुम्हारे लिए", "Ek chitthi, sirf tumhare liye"], "↩ Fold it back": ["↩ Fold it back", "↩ वापस मोड़ो", "↩ Wapas modo"], "Almost midnight": ["Almost midnight", "आधी रात होने वाली है", "Aadhi raat hone wali hai"], "Wait for": ["Wait for", "इंतज़ार करो", "Intezaar karo"], "the moment…": ["the moment…", "उस पल का…", "us pal ka…"], "Three seconds to your day,": ["Three seconds to your day,", "तुम्हारे दिन में तीन सेकंड,", "Tumhare din me teen second,"], "Gift unwrap karo →": ["Unwrap the gift →", "तोहफ़ा खोलो →"], "By royal decree of friendship": ["By royal decree of friendship", "दोस्ती के शाही फ़रमान से", "Dosti ke shaahi farmaan se"], "Officially": ["Officially", "आधिकारिक रूप से", "Pakka taur par"], "your day": ["your day", "तुम्हारा दिन", "tumhara din"], "Certificate of": ["Certificate of", "प्रमाणपत्र", "Certificate"], "Birthday Awesomeness": ["Birthday Awesomeness", "जन्मदिन की शान", "Birthday ki shaan"], "This certifies that": ["This certifies that", "यह प्रमाणित करता है कि", "Ye pakka hai ki"], "is officially the star of today — entitled to cake, hugs, and unlimited smiles.": ["is officially the star of today — entitled to cake, hugs, and unlimited smiles.", "आज का आधिकारिक सितारा है — केक, गले लगने और अनगिनत मुस्कानों का हक़दार।", "aaj ka pakka sitaara hai — cake, gale lagne aur anginat muskurahaton ka haqdaar."], "Your Day": ["Your Day", "तुम्हारा दिन", "Tumhara Din"], "Cake time →": ["Cake time →", "केक का समय →", "Cake ka time →"], "Pull… and let go": ["Pull… and let go", "खींचो… और छोड़ दो", "Kheecho… aur chhod do"], "Shoot the heart 💘": ["Shoot the heart 💘", "दिल पर निशाना लगाओ 💘", "Dil par nishaana lagao 💘"], ", dil ko chhoo kar khelo — phir dori kheech kar chhod do, dil khul jayega 💓": [", touch the heart and play — then pull the string, let go, and the heart will open 💓", ", दिल को छूकर खेलो — फिर डोरी खींचकर छोड़ दो, दिल खुल जाएगा 💓"], "💘 Dil khul gaya, petals naach uthe!": ["💘 The heart opened, the petals are dancing!", "💘 दिल खुल गया, पंखुड़ियाँ नाच उठीं!"], "Dil ko chhoo kar ghumao, phir dori kheech kar chhod do 🌸": ["Touch and swirl the heart, then pull the string and let go 🌸", "दिल को छूकर घुमाओ, फिर डोरी खींचकर छोड़ दो 🌸"], "🏹 Shoot": ["🏹 Shoot", "🏹 चलाओ", "🏹 Chalao"], "🌸 Aage →": ["🌸 Next →", "🌸 आगे →"], "Tied by a red thread": ["Tied by a red thread", "लाल धागे से बँधे", "Laal dhaage se bandhe"], "Stitch our hearts": ["Stitch our hearts", "हमारे दिल जोड़ो", "Hamare dil jodo"], "Two hearts, one red thread. ❤️": ["Two hearts, one red thread. ❤️", "दो दिल, एक लाल धागा। ❤️", "Do dil, ek laal dhaaga. ❤️"], "🧵 Stitch": ["🧵 Stitch", "🧵 जोड़ो", "🧵 Jodo"], "Tied together →": ["Tied together →", "साथ बँध गए →", "Saath bandh gaye →"], "Knock knock…": ["Knock knock…", "खट खट…", "Khat khat…"], "Someone's at the door": ["Someone's at the door", "दरवाज़े पर कोई है", "Darwaze par koi hai"], "A tiny mouse has a delivery for you. 🐭": ["A tiny mouse has a delivery for you. 🐭", "एक छोटा चूहा तुम्हारे लिए कुछ लाया है। 🐭", "Ek chhota chooha tumhare liye kuch laya hai. 🐭"], "Knock knock! 🐭": ["Knock knock! 🐭", "खट खट! 🐭", "Khat khat! 🐭"], "🎵 The mice are singing… listen till the song ends 🐭": ["🎵 The mice are singing… listen till the song ends 🐭", "🎵 चूहे गा रहे हैं… गाना खत्म होने तक सुनो 🐭", "🎵 Choohe gaa rahe hain… gaana khatm hone tak suno 🐭"], "✊ Knock knock": ["✊ Knock knock", "✊ खट खटाओ", "✊ Khat khatao"], "Open it! →": ["Open it! →", "खोलो! →", "Kholo! →"], "🐭 Sing again": ["🐭 Sing again", "🐭 फिर गाओ", "🐭 Phir gao"], "Just for you": ["Just for you", "सिर्फ़ तुम्हारे लिए", "Sirf tumhare liye"], "Flowers for": ["Flowers for", "फूल", "Phool"], "you": ["you", "तुम्हारे लिए", "tumhare liye"], "💐 Shake bouquet": ["💐 Shake bouquet", "💐 गुलदस्ता हिलाओ", "💐 Guldasta hilao"], "One last thing →": ["One last thing →", "एक आख़िरी चीज़ →", "Ek aakhri cheez →"], "Knock knock… meow!": ["Knock knock… meow!", "खट खट… म्याऊँ!", "Khat khat… meow!"], "The cats came to say": ["The cats came to say", "बिल्लियाँ कहने आई हैं", "Billiyan kehne aayi hain"], "Happy Birthday!": ["Happy Birthday!", "जन्मदिन मुबारक!", "Janamdin mubarak!"], "Yay, party time! 🎉": ["Yay, party time! 🎉", "वाह, पार्टी का समय! 🎉", "Wah, party ka time! 🎉"], "We love you! ❤️": ["We love you! ❤️", "हम तुमसे प्यार करते हैं! ❤️", "Hum tumse pyaar karte hain! ❤️"], "Cake, cake! 🍰": ["Cake, cake! 🍰", "केक, केक! 🍰"], "One last sky →": ["One last sky →", "एक आख़िरी आसमान →", "Ek aakhri aasmaan →"], "For you, always": ["For you, always", "तुम्हारे लिए, हमेशा", "Tumhare liye, hamesha"], "Happy Birthday,": ["Happy Birthday,", "जन्मदिन मुबारक,", "Janamdin mubarak,"], "Made with love, just for you.": ["Made with love, just for you.", "प्यार से बनाया, सिर्फ़ तुम्हारे लिए।", "Pyaar se banaya, sirf tumhare liye."], "May your year sparkle like tonight's sky.": ["May your year sparkle like tonight's sky.", "तुम्हारा साल आज के आसमान की तरह चमके।", "Tumhara saal aaj ke aasmaan ki tarah chamke."], "🎉 Sticker Party!": ["🎉 Sticker Party!", "🎉 स्टिकर पार्टी!"], "Stickers ko dabao, maza aayega!": ["Tap the stickers, it's fun!", "स्टिकर दबाओ, मज़ा आएगा!"], "↺ Phir khelo": ["↺ Play again", "↺ फिर खेलो"], "↺ Watch it again": ["↺ Watch it again", "↺ फिर से देखो", "↺ Phir se dekho"], "Read the letter again": ["Read the letter again", "चिट्ठी फिर पढ़ो", "Chitthi phir padho"], "Your surprise is ready 💌": ["Your surprise is ready 💌", "तुम्हारा सरप्राइज़ तैयार है 💌", "Tumhara surprise taiyaar hai 💌"], "⏳ Poora link ban raha hai…": ["⏳ Making your full link…", "⏳ पूरा लिंक बन रहा है…"], "Kuch badalna ho to": ["To change anything, go back to the builder with", "कुछ बदलना हो तो"], "se builder me wapas jao.": [".", "से बिल्डर में वापस जाओ।"], "💌 Thank You — aakhri card kholo →": ["💌 Thank You — open the last card →", "💌 धन्यवाद — आख़िरी कार्ड खोलो →"], "Card khatm, pyaar nahi": ["The card ends, the love doesn't", "कार्ड खत्म, प्यार नहीं"], "Thank You,": ["Thank You,", "धन्यवाद,", "Dhanyavaad,"], "Itna pyaara din manane ke liye dil se shukriya.": ["Thank you from the heart for celebrating such a lovely day.", "इतना प्यारा दिन मनाने के लिए दिल से शुक्रिया।"], "Cake aur stickers dabao — aakhri jashn abhi baaki hai!": ["Tap the cake and stickers — the last celebration is still left!", "केक और स्टिकर दबाओ — आख़िरी जश्न अभी बाकी है!"], "Cake dabao, dil udenge 💗": ["Tap the cake, hearts will fly 💗", "केक दबाओ, दिल उड़ेंगे 💗"], "← Aasmaan phir dekho": ["← See the sky again", "← आसमान फिर देखो"], "↺ Card phir se": ["↺ Card from the start", "↺ कार्ड फिर से"], "👑 Author — Made by Makwana Krish": ["👑 Author — Made by Makwana Krish", "👑 लेखक — मकवाना कृष द्वारा बनाया गया"], "📸 Author ki photo ki jagah ready hai — photo baad me yahan lagegi · dabakar dekho 💗": ["📸 The Author's photo spot is ready — the photo will go here · tap it 💗", "📸 लेखक की फ़ोटो की जगह तैयार है — फ़ोटो बाद में यहाँ लगेगी · दबाकर देखो 💗"], "Made by": ["Made by", "बनाया है"], "Author": ["Author", "लेखक"], "Sticker dabao, Author ko dil bhejo 💌": ["Tap a sticker, send the Author a heart 💌", "स्टिकर दबाओ, लेखक को दिल भेजो 💌"], "loop rounds / trials 🔁": ["loop rounds / trials 🔁", "लूप राउंड / ट्रायल 🔁"], "interactive scenes + Thank You 🎂": ["interactive scenes + Thank You 🎂", "इंटरैक्टिव सीन + धन्यवाद 🎂"], "bhasha — English · हिंदी · Hindi-English 🌐": ["languages — English · Hindi · Hindi-English 🌐", "भाषाएँ — English · हिंदी · Hindi-English 🌐"], "2026 · ek hi din, lagatar loop ⏰": ["2026 · one day, non-stop loops ⏰", "2026 · एक ही दिन, लगातार लूप ⏰"], "📋 Poori report": ["📋 Full report", "📋 पूरी रिपोर्ट"], "🧪 Trials": ["🧪 Trials", "🧪 ट्रायल"], "🐛 Galtiyan": ["🐛 Mistakes", "🐛 गलतियाँ"], "✨ Improvement": ["✨ Improvement", "✨ सुधार"], "🧪 Trials — loop rounds ki list": ["🧪 Trials — the loop rounds list", "🧪 ट्रायल — लूप राउंड की सूची"], "🌱 Starting model": ["🌱 Starting model", "🌱 शुरुआती मॉडल"], "🏆 End model (ab wala)": ["🏆 End model (current)", "🏆 अंतिम मॉडल (अब वाला)"], "✨ Improvements": ["✨ Improvements", "✨ सुधार"], "🐛 Galtiyan aur unka solution": ["🐛 Mistakes and their solutions", "🐛 गलतियाँ और उनका समाधान"], "🕰️ Version safar aur time": ["🕰️ Version journey and time", "🕰️ वर्शन का सफ़र और समय"], "✨ Anime + 📸 Real photos ki jagah": ["📸 Spots for the Author's photos", "📸 लेखक की फ़ोटो की जगह"], "Author ki asli photos aane par in teen jagah par achhe se set hongi — abhi dabakar dekho, dil udenge 💗": ["When the Author's real photos arrive, they will be set nicely in these three spots — tap them now, hearts will fly 💗", "लेखक की असली फ़ोटो आने पर इन तीन जगहों पर अच्छे से लगेंगी — अभी दबाकर देखो, दिल उड़ेंगे 💗"], "Photo 1": ["Photo 1", "फ़ोटो 1"], "Photo 2": ["Photo 2", "फ़ोटो 2"], "Photo 3": ["Photo 3", "फ़ोटो 3"], "yahan lagegi": ["will go here", "यहाँ लगेगी"], "↩ Card par wapas": ["↩ Back to the card", "↩ कार्ड पर वापस"], "🎲 Kuch naya bhar do": ["🎲 Fill something new", "🎲 कुछ नया भर दो"], "🎲 Random chitthi": ["🎲 Random letter", "🎲 कोई भी चिट्ठी"]};
   Object.assign(DICT,{"Round 48: Dil page phir banaya — square box/frame bilkul gayab, dil bilkul beech me, bow-teer door neeche-baayein se, teer sunehri lakeer aur dil-trail ke saath udta hua saaf dikhta hai. Lagte hi bada pankhudi blast poori screen, phir petals ghoomta circle banati hain, beech me gol Happy Birthday, circle phailkar seamless next page khul jata hai 💘🌸 Phone + PC phir check 📱💻":["Round 48: The heart page is remade — no square box or frame at all, the heart is right in the center, the bow and arrow start far at the bottom-left, and the arrow visibly flies with a golden streak and heart trail. On hit, a big petal blast fills the whole screen, then the petals form a rotating circle with a round Happy Birthday in the middle, and the circle expands into a seamless next page 💘🌸 Checked again on phone + PC 📱💻","राउंड 48: दिल वाला पेज फिर बनाया — square box/frame बिल्कुल गायब, दिल बिल्कुल बीच में, धनुष-तीर दूर नीचे-बाएँ से, तीर सुनहरी लकीर और दिल-trail के साथ उड़ता हुआ साफ़ दिखता है। लगते ही बड़ा पंखुड़ी blast पूरी screen, फिर पंखुड़ियाँ घूमता circle बनाती हैं, बीच में गोल जन्मदिन मुबारक, circle फैलकर seamless अगला पेज खुल जाता है 💘🌸 फ़ोन + PC फिर जाँच 📱💻"]});
   Object.assign(DICT,{"Round 49: Dono loop aage — ladki awaaz nayi: Hindi/Hindi-English me nayi friendly ladki awaaz, English me asli ladki jaisi aur ladka bhi native asli aadmi jaisi awaaz, AI jaisi bilkul nahi; ladke ki pasandida Hindi awaaz wahi rakhi 🗣️👧👦 Dil page par teer aur door se, lambi udaan ke saath; phoolon ka circle khulta hai aur usi ke andar naya page aata hai — petals naye page ke upar ghoomti screen se bahar, cut bilkul nahi, seamless 💘🌸 Phone + PC phir check 📱💻":["Round 49: Both loops move ahead — a new girl voice: a new friendly girl voice in Hindi/Hindi-English, a real-sounding girl in English and the boy in a native real-man voice too, not AI-like at all; the boy's liked Hindi voice is kept as it was 🗣️👧👦 On the heart page the arrow starts even farther with a longer flight; the flower circle opens and the new page arrives inside it — petals swirl over the new page and out of the screen, no cut at all, seamless 💘🌸 Checked again on phone + PC 📱💻","राउंड 49: दोनों लूप आगे — लड़की आवाज़ नई: हिंदी/Hindi-English में नई friendly लड़की आवाज़, English में असली लड़की जैसी और लड़का भी native असली आदमी जैसी आवाज़, AI जैसी बिल्कुल नहीं; लड़के की पसंदीदा हिंदी आवाज़ वही रखी 🗣️👧👦 दिल वाले पेज पर तीर और दूर से, लंबी उड़ान के साथ; फूलों का circle खुलता है और उसी के अंदर नया पेज आता है — पंखुड़ियाँ नए पेज के ऊपर घूमती screen से बाहर, cut बिल्कुल नहीं, seamless 💘🌸 फ़ोन + PC फिर जाँच 📱💻"]});
   Object.assign(DICT,{"Round 51: Final refine, naya kuch nahi — phone par step chip aur naam wale dabbe bade taaki ungli se aaram se dab sakein, PC par upar ki khaali jagah kam, photo kheenchne par ghost-drag band, button dabane ki der (double-tap zoom) hatayi. Phone + PC phir check 📱💻":["Round 51: Final refine, nothing new — bigger step chips and name boxes on the phone so fingers tap easily, less empty space at the top on PC, no ghost-drag when pulling a photo, and the button tap delay (double-tap zoom) removed. Checked again on phone + PC 📱💻","राउंड 51: अंतिम refine, नया कुछ नहीं — फ़ोन पर step chip और नाम वाले डब्बे बड़े ताकि उँगली से आराम से दब सकें, PC पर ऊपर की खाली जगह कम, फ़ोटो खींचने पर ghost-drag बंद, बटन दबाने की देर (double-tap zoom) हटाई। फ़ोन + PC फिर जाँच 📱💻"],
@@ -8190,7 +8275,7 @@ var bowPetals=[],bowAmbient=[],bowTrail=[],bowPetalRaf=null;
 var bowPointer={x:-9999,y:-9999,vx:0,vy:0,active:false},bowPetalLastT=0,bowBeatPh=0;
 var bowHeartSprites=[];
 function makeHeartSprites(){
-  bowHeartSprites=["#e04f6d","#ef7d97","#f2a7b3","#d9a441"].map(function(col){
+  bowHeartSprites=["#e04f6d","#ef7d97","#f2a7b3","#c9183f"].map(function(col){
     var s=64,cv=document.createElement("canvas");cv.width=cv.height=s*2;
     var g=cv.getContext("2d");g.translate(s,s);g.scale(s/34,s/34);
     g.fillStyle=col;g.beginPath();
@@ -8803,7 +8888,7 @@ function stitch(){
   }
   pop();
   var msgs=["One stitch… the heart appears 🧵","Two stitches… that's you","Three stitches… almost whole",
-            "Four stitches… and that's me","Five stitches… hands together","Stitched together, forever 💛"];
+            "Four stitches… and that's me","Five stitches… hands together","Stitched together, forever ❤️"];
   $("threadCount").textContent=msgs[stitches-1];
   var r=$("threadStage").getBoundingClientRect();
   burst(r.left+r.width/2,r.top+r.height/2,24,6);
@@ -9526,7 +9611,7 @@ addDoodle("#pinScreen","heart","width:48px;right:6%;bottom:14%;animation-delay:.
    ["#sCats","🐱","right:5%;top:12%;--sr:10deg;--sd:.7s"],
    ["#s2","🎈","left:5%;top:13%;--sr:-9deg"],["#s2","⭐","right:5%;bottom:15%;--sr:9deg;--sd:.5s"],
    ["#sMid","🌙","left:5%;top:13%;--sr:-8deg"],["#sMid","💗","right:5%;bottom:15%;--sr:8deg;--sd:.6s"],
-   ["#s1","💛","left:5%;bottom:14%;--sr:-10deg;--sd:.4s"],
+   ["#s1","❤️","left:5%;bottom:14%;--sr:-10deg;--sd:.4s"],
    ["#s3","🦋","right:5%;top:12%;--sr:10deg;--sd:.3s"],
    ["#sDay","☀️","left:5%;top:13%;--sr:-9deg"],["#sDay","🎂","right:5%;bottom:15%;--sr:9deg;--sd:.5s"],
    ["#s5","🎈","left:5%;top:12%;--sr:-9deg"],["#s5","💗","right:5%;bottom:14%;--sr:9deg;--sd:.6s"],
@@ -9807,30 +9892,36 @@ window.addEventListener("pageshow",function(e){
   clearBuilderInputs();
   renderPhotos();
   showStep(1);
-  /* SAB KUCH load karo pehle: gaana, 3D, photo, fonts. Loading page par
-     tab tak khel chalta hai; sab ready (ya 8s cap) par hi khulta hai.
-     Kam se kam ~1.4s dikhta hai taaki khel ek jhalak mil jaye. */
   startBootPlay();
+  /* pehle card/builder loading ke peeche render kar lo: sahi bhasha +
+     sahi awaaz pakki ho jati hai, pehla scene bhi taiyaar rehta hai */
+  var openedCard=startFromShareParam();
+  if(!openedCard){
+    /* No card data reached us: this is the creator link, so show the
+       builder (never a paste gate). Keep hunting for a few seconds in
+       case the wrapper injects the final link's data late — if it
+       arrives, the lock/card replaces the builder by itself. */
+    showBuilder();
+    requestParentLink();
+    [400,1200,2500].forEach(function(ms){
+      setTimeout(function(){
+        if(!awaitingShare)return;
+        if(!startFromShareParam())requestParentLink();
+      },ms);
+    });
+  }
+  /* SAB KUCH loading screen par hi taiyaar: gaana, 3D, photos, fonts,
+     Author photos, awaaz ki lines aur har scene ka pehla render.
+     Loading par khel chalta hai; sab ready hone par hi khulta hai,
+     andar lag nahi — phone par bhi laptop par bhi. Bahut dheema net
+     ho to cap page khol dega, baaki peeche load hota rahega. */
   var bootT0=window.performance?performance.now():0;
-  /* round 18 galti: loading wala cake 99% par der tak atka rehta tha,
-     aage badh hi nahi paate the. solution: kul cap 8s — baaki cheezein
-     peeche load hoti rahengi, page hamesha khulega. */
-  Promise.race([preloadEverything(),bootTimeout(7000)]).then(function(){
+  var conn=navigator.connection||{};
+  var bootCap=(conn.saveData||/2g/.test(conn.effectiveType||""))?9000:
+    (conn.effectiveType==="3g"?12000:15000);
+  Promise.race([preloadEverything(),bootTimeout(bootCap)]).then(function(){
     var wait=Math.max(0,900-((window.performance?performance.now():900)-bootT0));
     setTimeout(finishBoot,wait);
-  });
-  if(startFromShareParam())return; /* final link: lock/card seedha, loading ke peeche taiyaar */
-  /* No card data reached us: this is the creator link, so show the
-     builder (never a paste gate). Keep hunting for a few seconds in
-     case the wrapper injects the final link's data late — if it
-     arrives, the lock/card replaces the builder by itself. */
-  showBuilder();
-  requestParentLink();
-  [400,1200,2500].forEach(function(ms){
-    setTimeout(function(){
-      if(!awaitingShare)return;
-      if(!startFromShareParam())requestParentLink();
-    },ms);
   });
 
 /* ===== improvement: variety shuffle + tap stickers + Enter = next ===== */
