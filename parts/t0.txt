@@ -3233,6 +3233,28 @@ html,body{height:100dvh}
 body{overscroll-behavior:none}
 #boot,#builder{height:100dvh}
 :fullscreen body,:-webkit-full-screen body{height:100%}
+/* ===== cake button fix: phone + browser dono par button dikhe =====
+   GALTI: #s4 par overflow:hidden tha aur cake scene ki kul unchai
+   phone/browser ki screen se zyada thi — candles bujhne ke baad
+   "Your wish is on its way" button screen ke neeche kat jata tha
+   aur scroll bhi nahi hota tha, isliye button aata hi nahi tha.
+   SOLUTION: scene upar-neeche scroll ho sakti hai (side me nahi),
+   cake screen ki unchai ke hisaab se chhota hota hai, aur wish
+   message/button ke beech ki khaali jagah kam hai — button ab
+   bina scroll kiye phone aur browser dono par dikhta hai. */
+#s4{overflow-x:hidden;overflow-y:auto;justify-content:safe center;
+  padding-top:calc(108px + env(safe-area-inset-top,0px));
+  padding-bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.preview-mode #s4{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#s4 .eyebrow{margin-bottom:6px}
+#s4 h2{font-size:clamp(32px,8vw,48px)}
+#s4 .wish-hint{margin-top:4px;font-size:clamp(20px,5vw,25px);max-width:92vw}
+#s4 .cake-btn{margin-top:2px;padding:4px;flex:none}
+#s4 #cake3d{height:min(320px,36dvh,78vw)}
+#s4 .cake-svg{width:min(282px,72vw,38dvh)}
+#s4 #wishMsg{min-height:40px;margin:2px 0 0;font-size:clamp(28px,6.4vw,38px);line-height:1.15}
+#s4 #s4next{margin-top:12px;flex:none}
+#s4 .relight{margin-top:2px;min-height:40px;flex:none}
 </style>
 
 
@@ -7440,7 +7462,16 @@ $("candles").innerHTML=candleX.map(function(x,i){
 var blown=false;
 $("cakeBtn").addEventListener("click",function(){
   if(Date.now()-cakeDragEnd<250&&cakeDragDist>12)return;
-  if(blown)return;blown=true;
+  if(blown){$("s4next").classList.remove("wait");$("relightBtn").hidden=false;return}
+  blown=true;
+  /* button ka timer sabse pehle: koi effect atke bhi to aage wala
+     button pakka aayega, aur screen me laakar dikhayega */
+  setTimeout(function(){
+    var nb=$("s4next");
+    nb.classList.remove("wait");
+    $("relightBtn").hidden=false;
+    nb.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+  },reduced?60:700);
   this.classList.add("blown");
   setFlames3D(false);
   if(voiceOn)speakKey("wish");
@@ -7458,10 +7489,6 @@ $("cakeBtn").addEventListener("click",function(){
     petalBurstAt(window.innerWidth*.24,window.innerHeight*.34,reduced?5:22);
     petalBurstAt(window.innerWidth*.76,window.innerHeight*.34,reduced?5:22);
   },reduced?40:260);
-  setTimeout(function(){
-    $("s4next").classList.remove("wait");
-    $("relightBtn").hidden=false;
-  },reduced?60:700);
 });
 $("relightBtn").addEventListener("click",function(){
   blown=false;$("cakeBtn").classList.remove("blown");setFlames3D(true);
